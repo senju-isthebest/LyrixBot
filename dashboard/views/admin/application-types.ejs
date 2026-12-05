@@ -1,0 +1,113 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title">🗂️ <%= t('admin.applicationTypes.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.applicationTypes.intro') %></p>
+
+<% if (apiError) { %>
+  <div class="card glass callout-danger">⚠️ <%= t('admin.applicationTypes.discordError') %> <%= apiError %></div>
+<% } %>
+
+<% if (usingDefaults) { %>
+  <div class="card glass">
+    <p class="text-sm"><%= t('admin.applicationTypes.defaultsNotice') %></p>
+    <form method="POST" action="/admin/application-types/adopt-defaults">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn" type="submit"><%= t('admin.applicationTypes.adoptBtn') %></button>
+    </form>
+  </div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.applicationTypes.addTitle') %></h3>
+  <form method="POST" action="/admin/application-types/create" class="grid grid-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div>
+      <label for="at-key"><%= t('admin.applicationTypes.keyLabel') %></label>
+      <input type="text" id="at-key" name="type_key" pattern="[a-z][a-z0-9_]{1,23}" maxlength="24" required dir="ltr">
+      <span class="text-muted text-xs"><%= t('admin.applicationTypes.keyHint') %></span>
+    </div>
+    <div>
+      <label for="at-label"><%= t('admin.applicationTypes.labelLabel') %></label>
+      <input type="text" id="at-label" name="label" maxlength="40" required>
+    </div>
+    <div>
+      <label for="at-button"><%= t('admin.applicationTypes.buttonLabel') %></label>
+      <input type="text" id="at-button" name="button_label" maxlength="80">
+    </div>
+    <div>
+      <label for="at-modal"><%= t('admin.applicationTypes.modalLabel') %></label>
+      <input type="text" id="at-modal" name="modal_title" maxlength="45">
+    </div>
+    <div>
+      <label for="at-channel"><%= t('admin.applicationTypes.channelLabel') %></label>
+      <select id="at-channel" name="review_channel_id">
+        <option value="">— <%= t('admin.applicationTypes.channelNone') %> —</option>
+        <% channels.forEach(function(c) { %><option value="<%= c.id %>">#<%= c.name %></option><% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="at-roles"><%= t('admin.applicationTypes.rolesLabel') %></label>
+      <select id="at-roles" name="role_ids" multiple size="4">
+        <% roles.forEach(function(r) { %><option value="<%= r.id %>"><%= r.name %></option><% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="at-approvers"><%= t('admin.applicationTypes.approversLabel') %></label>
+      <select id="at-approvers" name="approver_role_ids" multiple size="4" aria-describedby="at-approvers-h">
+        <% roles.forEach(function(r) { %><option value="<%= r.id %>"><%= r.name %></option><% }) %>
+      </select>
+      <small id="at-approvers-h" class="text-muted text-xs"><%= t('admin.applicationTypes.approversHint') %></small>
+    </div>
+    <div>
+      <label for="at-cooldown"><%= t('admin.applicationTypes.cooldownLabel') %></label>
+      <input type="number" id="at-cooldown" name="cooldown_days" min="0" max="365" step="1" aria-describedby="at-cooldown-h">
+      <small id="at-cooldown-h" class="text-muted text-xs"><%= t('admin.applicationTypes.cooldownHint') %></small>
+    </div>
+    <div class="span-all"><button class="btn primary" type="submit"><%= t('admin.applicationTypes.addBtn') %></button>
+      <span class="text-muted text-xs"><%= t('admin.applicationTypes.limitNote') %> <%= maxTypes %></span></div>
+  </form>
+</div>
+
+<% types.forEach(function(ty) { %>
+<div class="card glass">
+  <h3 class="card-title"><%= ty.label %> <small class="text-muted" dir="ltr">(<%= ty.key %>)</small>
+    <span class="badge <%= ty.active ? 'success' : 'muted' %>"><%= ty.active ? t('admin.applicationTypes.active') : t('admin.applicationTypes.inactive') %></span></h3>
+  <p class="text-muted text-xs"><%= t('admin.applicationTypes.questionsCount') %>: <%= ty.questionCount %> · <a href="/admin/form-builder"><%= t('nav.formBuilder') %></a></p>
+  <% if (ty.custom) { %>
+  <form method="POST" action="/admin/application-types/<%= ty.key %>/update" class="grid grid-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div><label for="l-<%= ty.key %>"><%= t('admin.applicationTypes.labelLabel') %></label><input type="text" id="l-<%= ty.key %>" name="label" value="<%= ty.label %>" maxlength="40" required></div>
+    <div><label for="b-<%= ty.key %>"><%= t('admin.applicationTypes.buttonLabel') %></label><input type="text" id="b-<%= ty.key %>" name="button_label" value="<%= ty.buttonLabel %>" maxlength="80"></div>
+    <div><label for="m-<%= ty.key %>"><%= t('admin.applicationTypes.modalLabel') %></label><input type="text" id="m-<%= ty.key %>" name="modal_title" value="<%= ty.modalTitle %>" maxlength="45"></div>
+    <div><label for="c-<%= ty.key %>"><%= t('admin.applicationTypes.channelLabel') %></label>
+      <select id="c-<%= ty.key %>" name="review_channel_id">
+        <option value="">— <%= t('admin.applicationTypes.channelNone') %> —</option>
+        <% channels.forEach(function(c) { %><option value="<%= c.id %>" <%= c.id === ty.reviewChannelId ? 'selected' : '' %>>#<%= c.name %></option><% }) %>
+      </select></div>
+    <div><label for="r-<%= ty.key %>"><%= t('admin.applicationTypes.rolesLabel') %></label>
+      <select id="r-<%= ty.key %>" name="role_ids" multiple size="4">
+        <% roles.forEach(function(r) { %><option value="<%= r.id %>" <%= (ty.roleIds || []).includes(r.id) ? 'selected' : '' %>><%= r.name %></option><% }) %>
+      </select></div>
+    <div><label for="ap-<%= ty.key %>"><%= t('admin.applicationTypes.approversLabel') %></label>
+      <select id="ap-<%= ty.key %>" name="approver_role_ids" multiple size="4">
+        <% roles.forEach(function(r) { %><option value="<%= r.id %>" <%= (ty.approverRoleIds || []).includes(r.id) ? 'selected' : '' %>><%= r.name %></option><% }) %>
+      </select><small class="text-muted text-xs"><%= t('admin.applicationTypes.approversHint') %></small></div>
+    <div><label for="cd-<%= ty.key %>"><%= t('admin.applicationTypes.cooldownLabel') %></label>
+      <input type="number" id="cd-<%= ty.key %>" name="cooldown_days" min="0" max="365" step="1" value="<%= ty.cooldownDays == null ? '' : ty.cooldownDays %>">
+      <small class="text-muted text-xs"><%= t('admin.applicationTypes.cooldownHint') %></small></div>
+    <div class="self-end"><button class="btn primary" type="submit"><%= t('admin.applicationTypes.saveBtn') %></button></div>
+  </form>
+  <form method="POST" action="/admin/application-types/<%= ty.key %>/toggle" class="mt-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="state" value="<%= ty.active ? 'off' : 'on' %>">
+    <button class="btn small <%= ty.active ? 'danger' : '' %>" type="submit"><%= ty.active ? t('admin.applicationTypes.disableBtn') : t('admin.applicationTypes.enableBtn') %></button>
+  </form>
+  <% } %>
+</div>
+<% }) %>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,150 @@
+<%
+  var url = (locals.baseUrl || '') + '/features/' + page.slug;
+  var ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url + '#webpage',
+        'name': page.title,
+        'description': page.metaDescription,
+        'url': url,
+        'isPartOf': { '@id': (locals.baseUrl || '') + '/#website' },
+        'about': { '@id': (locals.baseUrl || '') + '/#software' },
+        'breadcrumb': { '@id': url + '#breadcrumb' },
+        'inLanguage': 'en'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'LyrixBot', 'item': (locals.baseUrl || '') + '/' },
+          { '@type': 'ListItem', 'position': 2, 'name': page.navName, 'item': url }
+        ]
+      }
+    ]
+  };
+%><!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+
+  <title><%= page.title %></title>
+  <meta name="description" content="<%= page.metaDescription %>">
+  <meta name="application-name" content="LyrixBot">
+  <meta name="author" content="LyrixBot">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="<%= url %>">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=multi-guild">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LyrixBot">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="<%= page.title %>">
+  <meta property="og:description" content="<%= page.metaDescription %>">
+  <meta property="og:url" content="<%= url %>">
+  <meta property="og:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+  <meta property="og:image:alt" content="<%= page.h1 %> - LyrixBot">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= page.title %>">
+  <meta name="twitter:description" content="<%= page.metaDescription %>">
+  <meta name="twitter:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+
+  <script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+
+  <%- include('../partials/public-head') %>
+
+  <style>
+    .feature-page { max-width: 900px; margin: 0 auto; padding: 48px 22px; }
+    .feature-hero { text-align: center; margin-bottom: 36px; }
+    .feature-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin: 18px 0 14px; }
+    .feature-hero p { color: var(--text-muted, #aaa); line-height: 1.8; }
+    .feature-section { margin: 30px 0; }
+    .feature-section h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .feature-section p { color: var(--text-muted, #aaa); line-height: 1.8; }
+    .feature-section ul { margin: 10px 0 0; padding-inline-start: 22px; line-height: 1.9; }
+    .feature-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0; }
+    .feature-grid-cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .feature-cmd { padding: 14px; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: rgba(255,255,255,.035); }
+    .feature-cmd b { color: #c5adff; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .feature-cmd span { display: block; margin-top: 6px; color: var(--text-muted, #aaa); font-size: .85rem; line-height: 1.6; }
+    .feature-links { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
+    .feature-links a { text-decoration: none; }
+    @media (max-width: 600px) { .feature-page { padding: 32px 16px; } .feature-grid-cmds { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<main class="feature-page">
+
+  <header class="feature-hero">
+    <a href="/" style="text-decoration:none">✦ Lyrix</a>
+    <h1 class="gradient-text-animated"><%= page.h1 %></h1>
+    <p><%= page.intro %></p>
+  </header>
+
+  <div class="feature-cta">
+    <a class="btn primary" href="<%= locals.inviteUrl %>"
+       target="_blank" rel="noopener noreferrer">Add LyrixBot to Discord</a>
+    <a class="btn" href="/commands">Browse all commands</a>
+  </div>
+
+  <% page.sections.forEach(function(section) { %>
+    <section class="feature-section">
+      <h2><%= section.heading %></h2>
+      <p><%= section.body %></p>
+      <% if (section.items && section.items.length) { %>
+        <ul>
+          <% section.items.forEach(function(item) { %><li><%= item %></li><% }) %>
+        </ul>
+      <% } %>
+    </section>
+  <% }) %>
+
+  <% groups.forEach(function(group) { %>
+    <section class="feature-section">
+      <h2><%= group.name %> commands</h2>
+      <div class="feature-grid-cmds">
+        <% group.commands.forEach(function(command) { %>
+          <div class="feature-cmd">
+            <b>/<%= command.name %></b>
+            <% if (command.description) { %><span><%= command.description %></span><% } %>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% }) %>
+
+  <section class="feature-section">
+    <h2>About LyrixBot</h2>
+    <p>
+      LyrixBot is a Discord bot with a web dashboard for moderation, server management,
+      tickets, automation and community tools, with separate settings for every server you manage.
+      <a href="/about">Learn more about LyrixBot</a>.
+    </p>
+  </section>
+
+  <nav class="feature-links" aria-label="More LyrixBot features">
+    <% pages.forEach(function(p) { if (p.slug !== page.slug) { %>
+      <a href="/features/<%= p.slug %>"><%= p.navName %></a>
+    <% } }) %>
+    <a href="/commands">Commands</a>
+    <a href="/">Home</a>
+  </nav>
+
+  <p class="text-center text-muted" style="margin-top:25px">
+    © <%= new Date().getFullYear() %> LyrixBot
+  </p>
+
+</main>
+
+<%- include('../partials/public-studio') %>
+</body>
+</html>

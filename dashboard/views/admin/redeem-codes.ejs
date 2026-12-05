@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title">🎁 <%= t('admin.redeemCodes.title') %></h2>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.redeemCodes.createNewTitle') %></h3>
+  <form method="POST" action="/admin/redeem-codes/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="rc-code"><%= t('admin.redeemCodes.customCodeLabel') %></label>
+        <input type="text" id="rc-code" name="code" placeholder="<%= t('admin.redeemCodes.customCodePlaceholder') %>">
+      </div>
+      <div>
+        <label for="rc-points"><%= t('admin.redeemCodes.pointsValueLabel') %></label>
+        <input type="number" id="rc-points" name="points" required min="1">
+      </div>
+      <div>
+        <label for="rc-max-uses"><%= t('admin.redeemCodes.maxUsesLabel') %></label>
+        <input type="number" id="rc-max-uses" name="max_uses" value="1" min="1">
+      </div>
+      <div>
+        <label for="rc-expires"><%= t('admin.redeemCodes.expiresInLabel') %></label>
+        <input type="number" id="rc-expires" name="expires_in_days" min="1">
+      </div>
+    </div>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.redeemCodes.createBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.redeemCodes.thCode') %></th><th scope="col"><%= t('admin.redeemCodes.thPoints') %></th><th scope="col"><%= t('admin.redeemCodes.thUsage') %></th><th scope="col"><%= t('admin.redeemCodes.thExpiry') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% codes.forEach(function(c) { %>
+        <tr>
+          <td><code><%= c.code %></code></td>
+          <td><%= c.points %></td>
+          <td><%= c.uses %>/<%= c.max_uses %></td>
+          <td class="text-xs text-muted"><%= c.expires_at || t('admin.redeemCodes.noExpiry') %></td>
+          <td>
+            <form method="POST" action="/admin/redeem-codes/<%= c.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.redeemCodes.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (codes.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.redeemCodes.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

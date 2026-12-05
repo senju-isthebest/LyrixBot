@@ -1,0 +1,94 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title">🔍 <%= t('admin.search.title') %></h2>
+</div>
+
+<div class="card glass">
+  <form method="GET" action="/admin/search" class="flex gap-2">
+    <input type="text" name="q" value="<%= query %>" placeholder="<%= t('admin.search.placeholder') %>" class="flex-1" autofocus>
+    <button class="btn primary" type="submit"><%= t('admin.search.searchBtn') %></button>
+  </form>
+</div>
+
+<% if (query.length >= 2) { %>
+
+  <% if (results.byUserId) { %>
+    <div class="card glass">
+      <h3 class="card-title">👤 <%= t('admin.search.memberSummary') %> <code><%= results.byUserId.userId %></code></h3>
+      <div class="grid grid-2">
+        <div>🏆 <%= t('admin.search.points') %>: <b><%= results.byUserId.user ? results.byUserId.user.points : '—' %></b></div>
+        <div>⚠️ <%= t('admin.search.activeWarnings') %>: <b><%= results.byUserId.warningCount %></b></div>
+        <div>🔗 <%= t('admin.search.successfulInvites') %>: <b><%= results.byUserId.inviteCount %></b></div>
+        <div>📋 <%= t('admin.search.modCases') %>: <b><%= results.byUserId.modCases.length %></b></div>
+      </div>
+    </div>
+  <% } %>
+
+  <div class="card glass">
+    <h3 class="card-title">⚠️ <%= t('admin.search.warnings') %> (<%= results.warnings.length %>)</h3>
+    <table class="data-table">
+      <tbody>
+        <% results.warnings.forEach(function(w) { %>
+          <tr><td>#<%= w.id %></td><td><code><%= w.user_id %></code></td><td><%= w.reason %></td><td class="text-muted text-xs"><%= w.created_at %></td></tr>
+        <% }); %>
+        <% if (results.warnings.length === 0) { %><tr><td class="text-muted"><%= t('admin.search.noResults') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">💡 <%= t('admin.search.suggestions') %> (<%= results.suggestions.length %>)</h3>
+    <table class="data-table">
+      <tbody>
+        <% results.suggestions.forEach(function(s) { %>
+          <tr><td>#<%= s.id %></td><td><code><%= s.user_id %></code></td><td class="max-w-md"><%= s.content %></td><td><%= s.status %></td></tr>
+        <% }); %>
+        <% if (results.suggestions.length === 0) { %><tr><td class="text-muted"><%= t('admin.search.noResults') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">🎫 <%= t('admin.search.tickets') %> (<%= results.tickets.length %>)</h3>
+    <table class="data-table">
+      <tbody>
+        <% results.tickets.forEach(function(t) { %>
+          <tr><td>#<%= t.id %></td><td><code><%= t.user_id %></code></td><td><%= t.subject || '—' %></td><td><%= t.status %></td></tr>
+        <% }); %>
+        <% if (results.tickets.length === 0) { %><tr><td class="text-muted"><%= t('admin.search.noResults') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">📋 <%= t('admin.search.modCases') %> (<%= results.modCases.length %>)</h3>
+    <table class="data-table">
+      <tbody>
+        <% results.modCases.forEach(function(c) { %>
+          <tr><td>#<%= c.case_number %></td><td><%= c.action_type %></td><td><code><%= c.user_id %></code></td><td class="max-w-sm"><%= c.reason || '—' %></td></tr>
+        <% }); %>
+        <% if (results.modCases.length === 0) { %><tr><td class="text-muted"><%= t('admin.search.noResults') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">🤫 <%= t('admin.search.confessions') %> (<%= results.confessions.length %>)</h3>
+    <table class="data-table">
+      <tbody>
+        <% results.confessions.forEach(function(c) { %>
+          <tr><td>#<%= c.id %></td><td><code><%= c.user_id %></code></td><td class="max-w-md"><%= c.content %></td></tr>
+        <% }); %>
+        <% if (results.confessions.length === 0) { %><tr><td class="text-muted"><%= t('admin.search.noResults') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+<% } else { %>
+  <div class="card glass"><p class="text-muted"><%= t('admin.search.minChars') %></p></div>
+<% } %>
+
+<%- include('../partials/foot') %>

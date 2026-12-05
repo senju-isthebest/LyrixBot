@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title"><%= t('nav.giveaways') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.giveaways.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.giveaways.thPrize') %></th><th scope="col"><%= t('admin.giveaways.thWinners') %></th><th scope="col"><%= t('admin.giveaways.thEntries') %></th><th scope="col"><%= t('admin.giveaways.thStatus') %></th><th scope="col"><%= t('admin.giveaways.thEnds') %></th></tr></thead>
+    <tbody>
+      <% giveaways.forEach(function(g) { %>
+        <tr>
+          <td>#<%= g.id %></td>
+          <td><%= g.prize %></td>
+          <td><%= g.winner_count %></td>
+          <td><%= g.entryCount %></td>
+          <td><span class="badge <%= g.status === 'active' ? 'on' : 'off' %>"><%= g.status === 'active' ? t('admin.giveaways.active') : t('admin.giveaways.ended') %></span></td>
+          <td class="text-muted text-sm"><%= new Date(g.ends_at).toLocaleString(lang) %></td>
+        </tr>
+      <% }); %>
+      <% if (giveaways.length === 0) { %><tr><td colspan="6" class="text-muted"><%= t('admin.giveaways.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

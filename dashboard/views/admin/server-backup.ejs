@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">🏗️ <%= t('admin.serverBackup.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.serverBackup.intro1') %>
+</p>
+<p class="text-muted text-sm">
+  <%- t('admin.serverBackup.intro2') %>
+</p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.serverBackup.thLabel') %></th><th scope="col"><%= t('admin.serverBackup.thBy') %></th><th scope="col"><%= t('admin.serverBackup.thDate') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% backups.forEach(function(b) { %>
+        <tr>
+          <td>#<%= b.id %></td>
+          <td><%= b.label || '—' %></td>
+          <td><code><%= b.created_by || '—' %></code></td>
+          <td class="text-muted text-xs"><%= b.created_at %></td>
+          <td>
+            <form method="POST" action="/admin/server-backup/<%= b.id %>/delete" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.serverBackup.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (backups.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.serverBackup.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

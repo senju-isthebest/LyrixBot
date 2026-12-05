@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "Sistem pelacakan absensi staf"
+  },
+  "achievements": {
+    "description": "Lihat pencapaianmu atau pencapaian anggota lain"
+  },
+  "addpoints": {
+    "description": "Tambah poin ke staf"
+  },
+  "afk": {
+    "description": "Atur status AFK — bot membalas otomatis saat kamu di-mention"
+  },
+  "appeal-review": {
+    "description": "Tinjau permintaan banding ban"
+  },
+  "apply-blacklist": {
+    "description": "Kelola daftar hitam sistem pendaftaran"
+  },
+  "apply-publish": {
+    "description": "Terbitkan pengumuman berkala pendaftar yang baru diterima"
+  },
+  "apply-toggle": {
+    "description": "Buka atau tutup pendaftaran"
+  },
+  "result": {
+    "description": "Terima atau tolak pendaftaran"
+  },
+  "setup-apply": {
+    "description": "Kirim panel pendaftaran ke sebuah channel"
+  },
+  "autoresponder": {
+    "description": "Kelola balasan otomatis"
+  },
+  "birthday": {
+    "description": "Ulang tahunmu"
+  },
+  "points-bonus-status": {
+    "description": "Tampilkan status pengali poin saat ini"
+  },
+  "points-bonus-stop": {
+    "description": "Hentikan pengali poin saat ini segera"
+  },
+  "points-bonus": {
+    "description": "Aktifkan atau jadwalkan pengali poin sementara"
+  },
+  "case": {
+    "description": "Lihat dan ubah kasus moderasi terpadu"
+  },
+  "confess": {
+    "description": "Kirim pengakuan anonim ke server"
+  },
+  "daily": {
+    "description": "Klaim hadiah harian dan jaga streak-mu"
+  },
+  "demote": {
+    "description": "Turunkan pangkat staf satu tingkat"
+  },
+  "giveaway": {
+    "description": "Kelola giveaway"
+  },
+  "help": {
+    "description": "Daftar semua perintah bot"
+  },
+  "invites": {
+    "description": "Tampilkan jumlah undangan"
+  },
+  "azkar": {
+    "description": "Tampilkan zikir atau doa acak"
+  },
+  "list-reciters": {
+    "description": "Daftar semua qari yang tersedia beserta infonya"
+  },
+  "play-quran": {
+    "description": "Putar surah dengan suara qari terkenal"
+  },
+  "prayer": {
+    "description": "Tampilkan jadwal salat untuk kota mana pun"
+  },
+  "quran-queue": {
+    "description": "Kelola antrean bacaan"
+  },
+  "quran-skip": {
+    "description": "Lewati surah saat ini dan lanjut ke berikutnya di antrean"
+  },
+  "quran-stop": {
+    "description": "Hentikan bacaan dan keluar dari voice channel"
+  },
+  "quran": {
+    "description": "Tampilkan ayat Al-Qur'an beserta tafsirnya"
+  },
+  "radio": {
+    "description": "Buka panel kontrol radio Al-Qur'an"
+  },
+  "setup-islamic": {
+    "description": "Atur fitur Islami (radio, azkar, azan)"
+  },
+  "leaderboard": {
+    "description": "Peringkat semua staf berdasarkan poin"
+  },
+  "levelroles": {
+    "description": "Kelola role hadiah otomatis pada poin tertentu"
+  },
+  "ban": {
+    "description": "Ban anggota dari server"
+  },
+  "kick": {
+    "description": "Kick anggota dari server"
+  },
+  "purge": {
+    "description": "Hapus beberapa pesan di channel sekaligus"
+  },
+  "timeout": {
+    "description": "Beri timeout pada anggota"
+  },
+  "unban": {
+    "description": "Cabut ban akun"
+  },
+  "untimeout": {
+    "description": "Cabut timeout anggota"
+  },
+  "warn": {
+    "description": "Beri peringatan pada anggota"
+  },
+  "warnings": {
+    "description": "Kelola peringatan anggota"
+  },
+  "note": {
+    "description": "Catatan pribadi staf tentang anggota (tidak terlihat olehnya)"
+  },
+  "points": {
+    "description": "Lihat poinmu atau poin staf lain"
+  },
+  "poll": {
+    "description": "Buat polling"
+  },
+  "profile": {
+    "description": "Lihat profilmu atau profil staf lain"
+  },
+  "quests": {
+    "description": "Progres quest harianmu"
+  },
+  "rank": {
+    "description": "Kartu peringkat visualmu"
+  },
+  "reaction-roles": {
+    "description": "Kelola reaction role"
+  },
+  "redeem-admin": {
+    "description": "Kelola kode tukar"
+  },
+  "redeem": {
+    "description": "Tukarkan kode poin"
+  },
+  "remind": {
+    "description": "Minta bot mengingatkanmu nanti"
+  },
+  "removepoints": {
+    "description": "Kurangi poin staf"
+  },
+  "request-promotion": {
+    "description": "Ajukan promosi jika memenuhi syarat"
+  },
+  "resetpoints": {
+    "description": "Reset seluruh poin staf"
+  },
+  "season": {
+    "description": "Kelola musim (papan peringkat musiman)"
+  },
+  "server-backup": {
+    "description": "Cadangan struktur server (role dan channel) untuk keadaan darurat"
+  },
+  "setpoints": {
+    "description": "Atur jumlah poin tertentu untuk staf"
+  },
+  "settings": {
+    "description": "Pengaturan pribadimu dengan bot"
+  },
+  "setup-ticket-departments": {
+    "description": "Kelola departemen tiket (dukungan, laporan, kemitraan…)"
+  },
+  "setup-tickets": {
+    "description": "Kirim panel pembuka tiket"
+  },
+  "setup-verification": {
+    "description": "Atur gerbang verifikasi untuk anggota baru"
+  },
+  "shop": {
+    "description": "Jelajahi toko server"
+  },
+  "snipe": {
+    "description": "Tampilkan pesan terakhir yang dihapus di channel ini"
+  },
+  "suggest": {
+    "description": "Kirim saran untuk memperbaiki server"
+  },
+  "suggestion": {
+    "description": "Kelola sebuah saran"
+  },
+  "tag": {
+    "description": "Balasan siap pakai untuk mempercepat tiket"
+  },
+  "temprole": {
+    "description": "Kelola role sementara"
+  },
+  "ticket": {
+    "description": "Kelola tiket (untuk staf tiket)"
+  },
+  "ticketstaff": {
+    "description": "Kelola staf tiket (akses individu tanpa role)"
+  },
+  "translate": {
+    "description": "Terjemahkan teks"
+  },
+  "watchlist": {
+    "description": "Daftar pantauan anggota mencurigakan"
+  },
+  "settings.language.language#default": {
+    "name": "Default server"
+  }
+}

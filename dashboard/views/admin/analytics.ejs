@@ -1,0 +1,166 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title">📊 <%= t('admin.analytics.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.analytics.subtitle') %></p>
+
+<div class="card glass row-center">
+  <span class="text-muted text-sm"><%= t('admin.analytics.rangeLabel') %>:</span>
+  <a class="btn small <%= rangeDays === 7 ? 'primary' : '' %>" href="?days=7"><%= t('admin.analytics.range7') %></a>
+  <a class="btn small <%= rangeDays === 30 ? 'primary' : '' %>" href="?days=30"><%= t('admin.analytics.range30') %></a>
+  <a class="btn small <%= rangeDays === 90 ? 'primary' : '' %>" href="?days=90"><%= t('admin.analytics.range90') %></a>
+</div>
+
+
+<div class="card glass">
+  <h3 class="card-title">⚖️ <%= t('admin.analytics.compareTitle') %>
+    <a class="btn small" style="float:left" href="/admin/analytics/export/period-comparison.csv?days=<%= rangeDays %>">⬇️ CSV</a>
+  </h3>
+  <p class="text-muted text-xs"><%= t('admin.analytics.compareNote') %> (<%= rangeDays %>)</p>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.analytics.thMetric') %></th><th scope="col"><%= t('admin.analytics.thCurrent') %></th><th scope="col"><%= t('admin.analytics.thPrevious') %></th><th scope="col"><%= t('admin.analytics.thChange') %></th></tr></thead>
+    <tbody>
+      <% comparison.forEach(function(m) { %>
+        <tr>
+          <td><%= t('admin.analytics.metric.' + m.key) %></td>
+          <td><b><%= m.current %></b></td>
+          <td><%= m.previous %></td>
+          <td dir="ltr"><%= m.change === null ? '—' : (m.change > 0 ? '▲ +' + m.change + '%' : (m.change < 0 ? '▼ ' + m.change + '%' : '＝ 0%')) %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass text-center">
+    <div class="stat-number-lg gradient-text-animated"><%= retention.current === null ? '—' : retention.current + '%' %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.retention') %></div>
+    <div class="text-muted text-xs"><%= t('admin.analytics.thPrevious') %>: <%= retention.previous === null ? '—' : retention.previous + '%' %></div>
+  </div>
+  <div class="card glass text-center">
+    <div class="stat-number-lg gradient-text-animated"><%= engagement.avgMessagesPerDay %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.avgMessagesPerDay') %></div>
+  </div>
+  <div class="card glass text-center">
+    <div class="stat-number-lg gradient-text-animated"><%= engagement.activeDaysPct %>%</div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.activeDays') %> (<%= engagement.activeDays %>/<%= rangeDays %>)</div>
+  </div>
+  <div class="card glass text-center">
+    <div class="stat-number-lg gradient-text-animated"><%= engagement.messagesPerNewMember === null ? '—' : engagement.messagesPerNewMember %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.messagesPerNewMember') %></div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalMembers %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.totalMembers') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalJoins30d %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.joins30d') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalLeaves30d %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.leaves30d') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalModActions30d %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.modActions30d') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalTickets.open %> / <%= stats.totalTickets.total %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.openTotalTickets') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= stats.totalSuggestions %></div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.totalSuggestions') %></div>
+  </div>
+  <div class="card glass text-center" >
+    <div class="stat-number-lg gradient-text-animated"><%= ticketRating.average ?? '—' %> ⭐</div>
+    <div class="text-muted text-sm"><%= t('admin.analytics.avgTicketRating') %> (<%= ticketRating.count %> <%= t('admin.analytics.ratingsCount') %>)</div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🏅 <%= t('admin.analytics.staffPerformanceTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.analytics.thStaff') %></th><th scope="col"><%= t('admin.analytics.thCaseCount') %></th></tr></thead>
+    <tbody>
+      <% staffPerformance.forEach(function(s, i) { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><code><%= s.staffId %></code></td>
+          <td><b><%= s.casesHandled %></b></td>
+        </tr>
+      <% }); %>
+      <% if (staffPerformance.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.analytics.noDataYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📈 <%= t('admin.analytics.growthChartTitle') %></h3>
+  <%- growthSVG %>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3 class="card-title">📥 <%= t('admin.analytics.dailyJoinsTitle') %></h3>
+    <%- joinsSVG %>
+    <a class="btn small" href="/admin/analytics/export/growth.csv?days=<%= rangeDays %>">⬇️ CSV</a>
+  </div>
+  <div class="card glass">
+    <h3 class="card-title">📤 <%= t('admin.analytics.dailyLeavesTitle') %></h3>
+    <%- leavesSVG %>
+  </div>
+  <div class="card glass">
+    <h3 class="card-title">🛡️ <%= t('admin.analytics.dailyModActionsTitle') %></h3>
+    <%- modActionsSVG %>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3 class="card-title">💬 <%= t('admin.analytics.dailyMessagesTitle') %>
+      <a class="btn small" style="float:left" href="/admin/analytics/export/daily-activity.csv?days=<%= rangeDays %>">⬇️ CSV</a>
+    </h3>
+    <% if (hasActivityData) { %><%- messagesSVG %><% } else { %>
+      <p class="text-muted text-sm"><%= t('admin.analytics.noActivityDataYet') %></p>
+    <% } %>
+  </div>
+  <div class="card glass">
+    <h3 class="card-title">🎙️ <%= t('admin.analytics.dailyVoiceTitle') %></h3>
+    <% if (hasActivityData) { %><%- voiceSVG %><% } else { %>
+      <p class="text-muted text-sm"><%= t('admin.analytics.noActivityDataYet') %></p>
+    <% } %>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3 class="card-title">🛡️ <%= t('admin.analytics.modActionsByTypeTitle') %>
+      <a class="btn small" style="float:left" href="/admin/analytics/export/mod-actions-by-type.csv?days=<%= rangeDays %>">⬇️ CSV</a>
+    </h3>
+    <%- modActionsByTypeSVG %>
+  </div>
+  <div class="card glass">
+    <h3 class="card-title">🎫 <%= t('admin.analytics.ticketsByDepartmentTitle') %>
+      <a class="btn small float-left" href="/admin/analytics/export/tickets-by-department.csv">⬇️ CSV</a>
+    </h3>
+    <%- ticketsByDepartmentSVG %>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">⭐ <%= t('admin.analytics.pointsDistributionTitle') %>
+    <a class="btn small float-left" href="/admin/analytics/export/points-distribution.csv">⬇️ CSV</a>
+  </h3>
+  <%- pointsDistributionSVG %>
+</div>
+
+<%- include('../partials/foot') %>

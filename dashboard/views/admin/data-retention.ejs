@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🗄️ <%= t('admin.dataRetention.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.dataRetention.intro') %>
+</p>
+
+<div class="card glass">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('admin.dataRetention.thMember') %></th>
+        <th scope="col"><%= t('admin.dataRetention.thRequestDate') %></th>
+        <th scope="col"><%= t('admin.dataRetention.thAction') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (requests.length === 0) { %>
+        <tr><td colspan="3" class="text-center text-muted"><%= t('admin.dataRetention.noneYet') %></td></tr>
+      <% } %>
+      <% requests.forEach(function(r) { %>
+        <tr>
+          <td><code><%= r.user_id %></code></td>
+          <td><%= r.created_at %></td>
+          <td>
+            <form method="POST" action="/admin/data-retention/<%= r.id %>/approve" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.dataRetention.confirmApprove') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.dataRetention.approveBtn') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

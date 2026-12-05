@@ -1,0 +1,70 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">📢 <%= t('admin.announcements.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.announcements.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.announcements.scheduleNewTitle') %></h3>
+  <form method="POST" action="/admin/announcements/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label for="an-channel"><%= t('admin.announcements.channelLabel') %></label>
+    <input type="text" id="an-channel" name="channel_id" placeholder="Channel ID" required>
+
+    <label for="an-title"><%= t('admin.announcements.titleLabelOptional') %></label>
+    <input type="text" id="an-title" name="title" placeholder="<%= t('admin.announcements.titlePlaceholder') %>">
+
+    <label for="an-desc"><%= t('admin.announcements.contentLabel') %></label>
+    <textarea id="an-desc" name="description" rows="4" required placeholder="<%= t('admin.announcements.contentPlaceholder') %>"></textarea>
+
+    <div class="grid grid-2 gap-2" >
+      <div>
+        <label for="an-color"><%= t('admin.announcements.colorLabel') %></label>
+        <input type="text" id="an-color" name="color" value="5865F2" maxlength="6">
+      </div>
+      <div>
+        <label for="an-send-at"><%= t('admin.announcements.sendTimeLabel') %></label>
+        <input type="datetime-local" id="an-send-at" name="send_at" required>
+      </div>
+    </div>
+
+    <label for="an-repeat"><%= t('admin.announcements.repeatLabel') %></label>
+    <select id="an-repeat" name="repeat_rule">
+      <option value=""><%= t('admin.announcements.repeatOnce') %></option>
+      <option value="daily"><%= t('admin.announcements.repeatDaily') %></option>
+      <option value="weekly"><%= t('admin.announcements.repeatWeekly') %></option>
+      <option value="monthly"><%= t('admin.announcements.repeatMonthly') %></option>
+    </select>
+
+    <button class="btn primary mt-4" type="submit" ><%= t('admin.announcements.scheduleBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.announcements.thChannel') %></th><th scope="col"><%= t('admin.announcements.thContent') %></th><th scope="col"><%= t('admin.announcements.thWhen') %></th><th scope="col"><%= t('admin.announcements.thRepeat') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% announcements.forEach(function(a) { %>
+        <tr>
+          <td>#<%= a.channel_id %></td>
+          <td class="max-w-sm"><%= a.title ? `**${a.title}** — ` : '' %><%= a.description %></td>
+          <td class="text-xs"><%= a.send_at %></td>
+          <td><%= a.repeat_rule || '—' %></td>
+          <td>
+            <form method="POST" action="/admin/announcements/<%= a.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.announcements.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (announcements.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.announcements.noneScheduled') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

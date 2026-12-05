@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "Sistema di tracciamento delle assenze dello staff"
+  },
+  "achievements": {
+    "description": "Vedi i tuoi traguardi o quelli di un altro membro"
+  },
+  "addpoints": {
+    "description": "Aggiungi punti a un membro dello staff"
+  },
+  "afk": {
+    "description": "Imposta lo stato AFK — il bot risponde automaticamente alle menzioni"
+  },
+  "appeal-review": {
+    "description": "Esamina le richieste di appello al ban"
+  },
+  "apply-blacklist": {
+    "description": "Gestisci la blacklist del sistema di candidature"
+  },
+  "apply-publish": {
+    "description": "Pubblica l'annuncio periodico dei nuovi candidati accettati"
+  },
+  "apply-toggle": {
+    "description": "Apri o chiudi le candidature"
+  },
+  "result": {
+    "description": "Accetta o rifiuta una candidatura"
+  },
+  "setup-apply": {
+    "description": "Invia il pannello di candidatura in un canale"
+  },
+  "autoresponder": {
+    "description": "Gestisci le risposte automatiche"
+  },
+  "birthday": {
+    "description": "Il tuo compleanno"
+  },
+  "points-bonus-status": {
+    "description": "Mostra lo stato del moltiplicatore di punti attuale"
+  },
+  "points-bonus-stop": {
+    "description": "Interrompi subito il moltiplicatore di punti attuale"
+  },
+  "points-bonus": {
+    "description": "Attiva o pianifica un moltiplicatore di punti temporaneo"
+  },
+  "case": {
+    "description": "Visualizza e modifica i casi di moderazione unificati"
+  },
+  "confess": {
+    "description": "Invia una confessione anonima al server"
+  },
+  "daily": {
+    "description": "Riscuoti la ricompensa giornaliera e mantieni la serie"
+  },
+  "demote": {
+    "description": "Retrocedi un membro dello staff di un grado"
+  },
+  "giveaway": {
+    "description": "Gestisci i giveaway"
+  },
+  "help": {
+    "description": "Elenco di tutti i comandi del bot"
+  },
+  "invites": {
+    "description": "Mostra il numero di inviti"
+  },
+  "azkar": {
+    "description": "Mostra un dhikr o una supplica casuale"
+  },
+  "list-reciters": {
+    "description": "Elenca tutti i recitatori disponibili con i dettagli"
+  },
+  "play-quran": {
+    "description": "Riproduci una sura con la voce di un recitatore famoso"
+  },
+  "prayer": {
+    "description": "Mostra gli orari di preghiera di qualsiasi città"
+  },
+  "quran-queue": {
+    "description": "Gestisci la coda di recitazione"
+  },
+  "quran-skip": {
+    "description": "Salta la sura corrente e passa alla successiva in coda"
+  },
+  "quran-stop": {
+    "description": "Ferma la recitazione ed esci dal canale vocale"
+  },
+  "quran": {
+    "description": "Mostra un versetto del Corano con il tafsir"
+  },
+  "radio": {
+    "description": "Apri il pannello di controllo della radio del Sacro Corano"
+  },
+  "setup-islamic": {
+    "description": "Configura le funzioni islamiche (radio, azkar, adhan)"
+  },
+  "leaderboard": {
+    "description": "Classifica di tutto lo staff per punti"
+  },
+  "levelroles": {
+    "description": "Gestisci i ruoli premio automatici a soglie di punti"
+  },
+  "ban": {
+    "description": "Banna un membro dal server"
+  },
+  "kick": {
+    "description": "Espelli un membro dal server"
+  },
+  "purge": {
+    "description": "Elimina più messaggi dal canale in una volta"
+  },
+  "timeout": {
+    "description": "Metti un membro in timeout"
+  },
+  "unban": {
+    "description": "Rimuovi il ban a un account"
+  },
+  "untimeout": {
+    "description": "Rimuovi il timeout a un membro"
+  },
+  "warn": {
+    "description": "Avvisa un membro"
+  },
+  "warnings": {
+    "description": "Gestisci gli avvisi dei membri"
+  },
+  "note": {
+    "description": "Note private dello staff su un membro (invisibili a lui)"
+  },
+  "points": {
+    "description": "Vedi i tuoi punti o quelli di un altro membro dello staff"
+  },
+  "poll": {
+    "description": "Crea un sondaggio"
+  },
+  "profile": {
+    "description": "Vedi il tuo profilo o quello di un altro membro dello staff"
+  },
+  "quests": {
+    "description": "I tuoi progressi nelle missioni giornaliere"
+  },
+  "rank": {
+    "description": "La tua carta del rango visiva"
+  },
+  "reaction-roles": {
+    "description": "Gestisci i ruoli reazione"
+  },
+  "redeem-admin": {
+    "description": "Gestisci i codici riscattabili"
+  },
+  "redeem": {
+    "description": "Riscatta un codice punti"
+  },
+  "remind": {
+    "description": "Fai ricordare qualcosa al bot più tardi"
+  },
+  "removepoints": {
+    "description": "Rimuovi punti a un membro dello staff"
+  },
+  "request-promotion": {
+    "description": "Richiedi una promozione se ne hai diritto"
+  },
+  "resetpoints": {
+    "description": "Azzera completamente i punti di un membro dello staff"
+  },
+  "season": {
+    "description": "Gestisci le stagioni (classifiche stagionali)"
+  },
+  "server-backup": {
+    "description": "Backup della struttura del server (ruoli e canali) per le emergenze"
+  },
+  "setpoints": {
+    "description": "Imposta un numero preciso di punti per un membro dello staff"
+  },
+  "settings": {
+    "description": "Le tue impostazioni personali con il bot"
+  },
+  "setup-ticket-departments": {
+    "description": "Gestisci i reparti ticket (supporto, segnalazioni, partnership…)"
+  },
+  "setup-tickets": {
+    "description": "Invia il pannello per aprire i ticket"
+  },
+  "setup-verification": {
+    "description": "Configura il portale di verifica per i nuovi membri"
+  },
+  "shop": {
+    "description": "Sfoglia il negozio del server"
+  },
+  "snipe": {
+    "description": "Mostra l'ultimo messaggio eliminato in questo canale"
+  },
+  "suggest": {
+    "description": "Invia un suggerimento per migliorare il server"
+  },
+  "suggestion": {
+    "description": "Gestisci un suggerimento"
+  },
+  "tag": {
+    "description": "Risposte predefinite per velocizzare i ticket"
+  },
+  "temprole": {
+    "description": "Gestisci i ruoli temporanei"
+  },
+  "ticket": {
+    "description": "Gestisci il ticket (per lo staff dei ticket)"
+  },
+  "ticketstaff": {
+    "description": "Gestisci lo staff dei ticket (accesso individuale senza ruolo)"
+  },
+  "translate": {
+    "description": "Traduci un testo"
+  },
+  "watchlist": {
+    "description": "Lista di controllo dei membri sospetti"
+  },
+  "settings.language.language#default": {
+    "name": "Predefinito del server"
+  }
+}

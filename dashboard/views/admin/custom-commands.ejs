@@ -1,0 +1,109 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🧩 <%= t('admin.customCommands.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.customCommands.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.customCommands.addCommand') %></h3>
+  <form method="POST" action="/admin/custom-commands/create">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="cc-trigger"><%= t('admin.customCommands.triggerLabel') %></label>
+    <input type="text" id="cc-trigger" name="trigger_word" placeholder="rules" pattern="[a-z0-9_\-]+" required maxlength="32">
+    <p class="text-muted text-sm mt-1"><%= t('admin.customCommands.triggerHelp') %></p>
+
+    <label for="cc-response-type" class="mt-3 block"><%= t('admin.customCommands.responseTypeLabel') %></label>
+    <select id="cc-response-type" name="response_type" onchange="document.getElementById('newCmdTextFields').style.display = this.value === 'text' ? 'block' : 'none'; document.getElementById('newCmdEmbedFields').style.display = this.value === 'embed' ? 'block' : 'none';">
+      <option value="text"><%= t('admin.customCommands.typeText') %></option>
+      <option value="embed"><%= t('admin.customCommands.typeEmbed') %></option>
+    </select>
+
+    <div id="newCmdTextFields" class="mt-3">
+      <label for="cc-response-text"><%= t('admin.customCommands.responseTextLabel') %></label>
+      <textarea id="cc-response-text" name="response_text" rows="3" placeholder="أهلاً {user}! 👋"></textarea>
+    </div>
+
+    <div id="newCmdEmbedFields" class="mt-3" style="display:none">
+      <label for="cc-embed-title"><%= t('admin.customCommands.embedTitleLabel') %></label>
+      <input type="text" id="cc-embed-title" name="embed_title" maxlength="256">
+      <label for="cc-embed-desc" class="mt-2 block"><%= t('admin.customCommands.embedDescLabel') %></label>
+      <textarea id="cc-embed-desc" name="embed_description" rows="3"></textarea>
+      <label for="cc-embed-color" class="mt-2 block"><%= t('admin.customCommands.embedColorLabel') %></label>
+      <input class="w-px-120" type="text" id="cc-embed-color" name="embed_color" placeholder="5865F2" maxlength="6">
+    </div>
+
+    <p class="text-muted text-sm mt-3"><%= t('admin.customCommands.varsHelp') %></p>
+
+    <div class="grid grid-2 mt-3">
+      <div>
+        <label for="cc-allowed-channels"><%= t('admin.customCommands.allowedChannelsLabel') %></label>
+        <input type="text" id="cc-allowed-channels" name="allowed_channel_ids" placeholder="<%= t('admin.customCommands.idsPlaceholder') %>">
+      </div>
+      <div>
+        <label for="cc-allowed-roles"><%= t('admin.customCommands.allowedRolesLabel') %></label>
+        <input type="text" id="cc-allowed-roles" name="allowed_role_ids" placeholder="<%= t('admin.customCommands.idsPlaceholder') %>">
+      </div>
+    </div>
+
+    <label class="mt-3 flex items-center gap-2">
+      <input type="checkbox" name="enabled" checked class="w-auto"> <%= t('admin.customCommands.enabledLabel') %>
+    </label>
+    <button class="btn primary mt-3" type="submit"><%= t('admin.customCommands.addCommand') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📋 <%= t('admin.customCommands.listTitle') %></h3>
+  <% if (commands.length === 0) { %>
+    <p class="text-muted"><%= t('admin.customCommands.noCommands') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t('admin.customCommands.triggerLabel') %></th>
+          <th scope="col"><%= t('admin.customCommands.responseTypeLabel') %></th>
+          <th scope="col"><%= t('admin.customCommands.usesCol') %></th>
+          <th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th>
+          <th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% commands.forEach(function(c) { %>
+          <tr>
+            <td><code>!<%= c.trigger_word %></code> <% if (!c.enabled) { %><span class="badge off"><%= t('admin.shop.disabledBadge') %></span><% } %></td>
+            <td><%= c.response_type === 'embed' ? t('admin.customCommands.typeEmbed') : t('admin.customCommands.typeText') %></td>
+            <td><%= c.uses_count %></td>
+            <td>
+              <form method="POST" action="/admin/custom-commands/<%= c.id %>/update" style="display:inline">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="trigger_word" value="<%= c.trigger_word %>">
+                <input type="hidden" name="response_type" value="<%= c.response_type %>">
+                <input type="hidden" name="response_text" value="<%= c.response_text || '' %>">
+                <input type="hidden" name="embed_title" value="<%= c.embed_title || '' %>">
+                <input type="hidden" name="embed_description" value="<%= c.embed_description || '' %>">
+                <input type="hidden" name="embed_color" value="<%= c.embed_color || '' %>">
+                <input type="hidden" name="allowed_channel_ids" value="<%= c.allowed_channel_ids.join(',') %>">
+                <input type="hidden" name="allowed_role_ids" value="<%= c.allowed_role_ids.join(',') %>">
+                <input type="hidden" name="enabled" value="<%= c.enabled ? '' : 'on' %>">
+                <button class="btn small <%= c.enabled ? '' : 'primary' %>" type="submit">
+                  <%= c.enabled ? t('admin.shop.disableBtn') : t('admin.shop.enableBtn') %>
+                </button>
+              </form>
+            </td>
+            <td>
+              <form method="POST" action="/admin/custom-commands/<%= c.id %>/delete" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.customCommands.confirmDelete') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit"><%= t('admin.shop.deleteBtn') %></button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

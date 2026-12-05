@@ -1,0 +1,91 @@
+<% var cfg = rule ? rule.trigger_config : {}; var acts = rule ? rule.actions : []; %>
+<div class="grid grid-2">
+  <div>
+    <label for="n-<%= uid %>"><%= t('admin.automations.nameLabel') %></label>
+    <input type="text" id="n-<%= uid %>" name="name" maxlength="60" required value="<%= rule ? rule.name : '' %>">
+  </div>
+  <div>
+    <label for="t-<%= uid %>"><%= t('admin.automations.triggerLabel') %></label>
+    <select id="t-<%= uid %>" name="trigger_type">
+      <% ['member_join','member_leave','message_keyword','role_added','role_removed','voice_join','voice_leave','level_role_earned','ticket_opened','ticket_closed','giveaway_ended'].forEach(function(tr) { %>
+        <option value="<%= tr %>" <%= rule && rule.trigger_type === tr ? 'selected' : '' %>><%= t('admin.automations.trigger.' + tr) %></option>
+      <% }) %>
+    </select>
+    <span class="text-muted text-xs"><%= t('admin.automations.triggerHint') %></span>
+  </div>
+  <div>
+    <label for="k-<%= uid %>"><%= t('admin.automations.keywordLabel') %></label>
+    <input type="text" id="k-<%= uid %>" name="keyword" maxlength="50" value="<%= cfg.keyword || '' %>">
+  </div>
+  <div>
+    <label for="m-<%= uid %>"><%= t('admin.automations.matchModeLabel') %></label>
+    <select id="m-<%= uid %>" name="match_mode">
+      <option value="contains" <%= cfg.matchMode !== 'whole' ? 'selected' : '' %>><%= t('admin.automations.matchContains') %></option>
+      <option value="whole" <%= cfg.matchMode === 'whole' ? 'selected' : '' %>><%= t('admin.automations.matchWhole') %></option>
+    </select>
+  </div>
+  <div>
+    <label for="tc-<%= uid %>"><%= t('admin.automations.triggerChannelLabel') %></label>
+    <select id="tc-<%= uid %>" name="trigger_channel">
+      <option value="">— <%= t('admin.automations.anyChannel') %> —</option>
+      <% channels.forEach(function(c) { %><option value="<%= c.id %>" <%= cfg.channelId === c.id ? 'selected' : '' %>>#<%= c.name %></option><% }) %>
+      <% (typeof voiceChannels !== 'undefined' ? voiceChannels : []).forEach(function(c) { %><option value="<%= c.id %>" <%= cfg.channelId === c.id ? 'selected' : '' %>>🔊 <%= c.name %></option><% }) %>
+    </select>
+  </div>
+  <div>
+    <label for="tr-<%= uid %>"><%= t('admin.automations.triggerRoleLabel') %></label>
+    <select id="tr-<%= uid %>" name="trigger_role">
+      <option value="">—</option>
+      <% (typeof allRoles !== 'undefined' ? allRoles : []).forEach(function(r) { %><option value="<%= r.id %>" <%= cfg.roleId === r.id ? 'selected' : '' %>><%= r.name %></option><% }) %>
+    </select>
+    <span class="text-muted text-xs"><%= t('admin.automations.triggerRoleHint') %></span>
+  </div>
+  <div>
+    <label for="cd-<%= uid %>"><%= t('admin.automations.cooldownLabel') %></label>
+    <input type="number" id="cd-<%= uid %>" name="cooldown_seconds" min="0" max="86400" value="<%= rule ? rule.cooldown_seconds : '' %>" placeholder="0 / 60">
+  </div>
+</div>
+<% for (var i = 1; i <= maxActions; i++) { var a = acts[i - 1] || {}; %>
+<fieldset class="mt-2">
+  <legend class="text-sm"><%= t('admin.automations.actionN') %> <%= i %></legend>
+  <div class="grid grid-2">
+    <div>
+      <label for="a<%= i %>t-<%= uid %>"><%= t('admin.automations.actionType') %></label>
+      <select id="a<%= i %>t-<%= uid %>" name="a<%= i %>_type">
+        <option value="">— <%= t('admin.automations.none') %> —</option>
+        <% ['add_role','remove_role','send_channel_message','send_dm'].forEach(function(at) { %>
+          <option value="<%= at %>" <%= a.type === at ? 'selected' : '' %>><%= t('admin.automations.action.' + at) %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="a<%= i %>r-<%= uid %>"><%= t('admin.automations.roleLabel') %></label>
+      <select id="a<%= i %>r-<%= uid %>" name="a<%= i %>_role">
+        <option value="">—</option>
+        <% roles.forEach(function(r) { %><option value="<%= r.id %>" <%= a.roleId === r.id ? 'selected' : '' %>><%= r.name %></option><% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="a<%= i %>c-<%= uid %>"><%= t('admin.automations.channelLabel') %></label>
+      <select id="a<%= i %>c-<%= uid %>" name="a<%= i %>_channel">
+        <option value="">—</option>
+        <% channels.forEach(function(c) { %><option value="<%= c.id %>" <%= a.channelId === c.id ? 'selected' : '' %>>#<%= c.name %></option><% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="a<%= i %>d-<%= uid %>"><%= t('admin.automations.delayLabel') %></label>
+      <% var presets = [0, 60, 300, 600, 1800, 3600, 21600, 86400, 259200, 604800]; var curDelay = Number(a.delaySeconds || 0); %>
+      <select id="a<%= i %>d-<%= uid %>" name="a<%= i %>_delay">
+        <% presets.forEach(function(sec) { %><option value="<%= sec %>" <%= curDelay === sec ? 'selected' : '' %>><%= sec === 0 ? t('admin.automations.delayNone') : t('admin.automations.delay.' + sec) %></option><% }) %>
+        <% if (presets.indexOf(curDelay) === -1) { %><option value="<%= curDelay %>" selected><%= curDelay %>s</option><% } %>
+      </select>
+      <span class="text-muted text-xs"><%= t('admin.automations.delayHint') %></span>
+    </div>
+    <div>
+      <label for="a<%= i %>x-<%= uid %>"><%= t('admin.automations.textLabel') %></label>
+      <textarea id="a<%= i %>x-<%= uid %>" name="a<%= i %>_text" maxlength="1500" rows="2"><%= a.text || '' %></textarea>
+    </div>
+  </div>
+</fieldset>
+<% } %>
+<p class="text-muted text-xs"><%= t('admin.automations.placeholdersHint') %></p>

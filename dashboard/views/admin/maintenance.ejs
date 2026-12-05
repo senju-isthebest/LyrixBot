@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">🛠️ <%= t('nav.maintenance') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.maintenance.intro') %></p>
+
+<div class="card glass" style="<%= maintenance.enabled ? 'border-color:var(--danger)' : '' %>">
+  <form method="POST" action="/admin/maintenance/settings">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="flex items-center gap-2">
+      <input type="checkbox" name="enabled" <%= maintenance.enabled ? 'checked' : '' %> class="w-auto">
+      🛠️ <%= t('admin.maintenance.enableLabel') %>
+    </label>
+    <label for="mnt-message" class="mt-3 block"><%= t('admin.maintenance.messageLabel') %></label>
+    <textarea id="mnt-message" name="message" rows="3"><%= maintenance.message %></textarea>
+    <button class="btn <%= maintenance.enabled ? 'danger' : 'primary' %> mt-3" type="submit" ><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass" style="<%= dashboardNotice.enabled ? 'border-color:var(--warning)' : '' %>">
+  <h3 class="card-title"><%= t('admin.maintenance.noticeTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.maintenance.noticeIntro') %></p>
+  <form method="POST" action="/admin/maintenance/notice">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="flex items-center gap-2">
+      <input type="checkbox" name="enabled" <%= dashboardNotice.enabled ? 'checked' : '' %> class="w-auto">
+      <%= t('admin.maintenance.noticeShow') %>
+    </label>
+    <label for="mnt-severity" class="mt-3 block"><%= t('admin.maintenance.severityLabel') %></label>
+    <select id="mnt-severity" name="severity">
+      <option value="info" <%= dashboardNotice.severity === 'info' ? 'selected' : '' %>><%= t('admin.maintenance.sevInfo') %></option>
+      <option value="warning" <%= dashboardNotice.severity === 'warning' ? 'selected' : '' %>><%= t('admin.maintenance.sevWarning') %></option>
+      <option value="critical" <%= dashboardNotice.severity === 'critical' ? 'selected' : '' %>><%= t('admin.maintenance.sevCritical') %></option>
+    </select>
+    <label for="mnt-notice-message" class="mt-3 block"><%= t('admin.maintenance.noticeMessageLabel') %></label>
+    <textarea id="mnt-notice-message" name="message" rows="2" placeholder="<%= t('admin.maintenance.noticePlaceholder') %>"><%= dashboardNotice.message %></textarea>
+    <button class="btn primary mt-3" type="submit"><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.maintenance.flagsTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.maintenance.flagsIntro') %></p>
+  <form method="POST" action="/admin/maintenance/feature-flags">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="flex-col gap-10 my-10">
+      <% featureFlags.forEach(function(f) { %>
+        <label class="flex items-start gap-2 fw-normal">
+          <input type="checkbox" name="enabled_features" value="<%= f.key %>" <%= f.enabled ? 'checked' : '' %> class="w-auto" style="margin-top:3px">
+          <span>
+            <strong><%= f.label %></strong><br>
+            <span class="text-muted text-sm"><%= f.description %></span>
+          </span>
+        </label>
+      <% }); %>
+    </div>
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

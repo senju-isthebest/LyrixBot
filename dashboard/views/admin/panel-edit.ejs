@@ -1,0 +1,139 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🧩 <%= panel.name %></h2>
+</div>
+<p><a href="/admin/panels" class="text-muted text-sm"><%= t('admin.panelEdit.backLink') %></a></p>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3 class="card-title">✉️ <%= t('admin.panelEdit.embedContent') %></h3>
+    <form method="POST" action="/admin/panels/<%= panel.id %>/update">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="pe-name"><%= t('admin.panelEdit.panelNameLabel') %></label>
+      <input type="text" id="pe-name" name="name" value="<%= panel.name %>">
+
+      <label for="pe-title"><%= t('admin.panelEdit.titleLabel') %></label>
+      <input type="text" id="pe-title" name="title" value="<%= panel.title || '' %>" placeholder="<%= t('admin.panelEdit.titlePlaceholder') %>">
+
+      <label for="pe-desc"><%= t('admin.panelEdit.descLabel') %></label>
+      <textarea id="pe-desc" name="description" rows="5" placeholder="<%= t('admin.panelEdit.descPlaceholder') %>"><%= panel.description || '' %></textarea>
+
+      <label for="colorText"><%= t('admin.panelEdit.colorLabel') %></label>
+      <div class="row-center">
+        <input type="text" name="color" id="colorText" value="<%= panel.color || '5865F2' %>" maxlength="6" class="flex-1">
+        <input type="color" id="colorPicker" value="#<%= panel.color || '5865F2' %>" style="width:44px;height:38px;padding:2px;border-radius:8px" aria-label="<%= t('admin.panelEdit.colorLabel') %>">
+      </div>
+
+      <label for="pe-footer"><%= t('admin.panelEdit.footerLabel') %></label>
+      <input type="text" id="pe-footer" name="footer" value="<%= panel.footer || '' %>">
+
+      <label for="pe-image"><%= t('admin.panelEdit.imageLabel') %></label>
+      <input type="text" id="pe-image" name="image_url" value="<%= panel.image_url || '' %>" placeholder="https://...">
+
+      <label for="pe-thumb"><%= t('admin.panelEdit.thumbnailLabel') %></label>
+      <input type="text" id="pe-thumb" name="thumbnail_url" value="<%= panel.thumbnail_url || '' %>" placeholder="https://...">
+
+      <label for="pe-channel"><%= t('admin.panelEdit.channelLabel') %></label>
+      <input type="text" id="pe-channel" name="channel_id" value="<%= panel.channel_id || '' %>" placeholder="Channel ID">
+
+      <button class="btn primary mt-3" type="submit" ><%= t('common.save') %></button>
+    </form>
+
+    <form method="POST" action="/admin/panels/<%= panel.id %>/send" class="mt-3">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn success w-full" type="submit" >
+        <%= panel.message_id ? t('admin.panelEdit.updateMsgBtn') : t('admin.panelEdit.sendPanelBtn') %>
+      </button>
+    </form>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">🔘 <%= t('admin.panelEdit.buttonsTitle') %></h3>
+    <form method="POST" action="/admin/panels/<%= panel.id %>/buttons/add" style="margin-bottom:16px">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="pe-btn-text"><%= t('admin.panelEdit.buttonTextLabel') %></label>
+      <input type="text" id="pe-btn-text" name="label" placeholder="<%= t('admin.panelEdit.buttonTextPlaceholder') %>" required maxlength="80">
+
+      <div class="grid grid-2 gap-2" >
+        <div>
+          <label for="pe-btn-emoji"><%= t('admin.panelEdit.emojiLabel') %></label>
+          <input type="text" id="pe-btn-emoji" name="emoji" placeholder="🎫" maxlength="4">
+        </div>
+        <div>
+          <label for="pe-btn-style"><%= t('admin.panelEdit.styleLabel') %></label>
+          <select id="pe-btn-style" name="style">
+            <option value="Primary"><%= t('admin.panelEdit.styleBlue') %></option>
+            <option value="Secondary"><%= t('admin.panelEdit.styleGray') %></option>
+            <option value="Success"><%= t('admin.panelEdit.styleGreen') %></option>
+            <option value="Danger"><%= t('admin.panelEdit.styleRed') %></option>
+          </select>
+        </div>
+      </div>
+
+      <label for="actionTypeSelect"><%= t('admin.panelEdit.actionLabel') %></label>
+      <select name="action_type" id="actionTypeSelect" onchange="toggleActionValueHint()">
+        <option value="add_role"><%= t('admin.panelEdit.actionAddRole') %></option>
+        <option value="remove_role"><%= t('admin.panelEdit.actionRemoveRole') %></option>
+        <option value="toggle_role"><%= t('admin.panelEdit.actionToggleRole') %></option>
+        <option value="open_ticket"><%= t('admin.panelEdit.actionOpenTicket') %></option>
+        <option value="send_message"><%= t('admin.panelEdit.actionSendMessage') %></option>
+      </select>
+
+      <label id="actionValueLabel" for="actionValueInput"><%= t('admin.panelEdit.roleIdLabel') %></label>
+      <input type="text" name="action_value" id="actionValueInput" placeholder="Role ID">
+
+      <button class="btn primary mt-3" type="submit" ><%= t('admin.panelEdit.addButtonBtn') %></button>
+    </form>
+
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.panelEdit.thButton') %></th><th scope="col"><%= t('admin.panelEdit.thAction') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+      <tbody>
+        <% buttons.forEach(function(b) { %>
+          <tr>
+            <td><%= b.emoji ? b.emoji + ' ' : '' %><%= b.label %></td>
+            <td class="text-xs"><%= actionTypeLabels[b.action_type] %><% if (b.action_value) { %> — <code><%= b.action_value %></code><% } %></td>
+            <td>
+              <form method="POST" action="/admin/panels/<%= panel.id %>/buttons/<%= b.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.panelEdit.confirmDeleteButton') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit">🗑️</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+        <% if (buttons.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.panelEdit.noButtonsYet') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const colorText = document.getElementById('colorText');
+  const colorPicker = document.getElementById('colorPicker');
+  colorPicker.addEventListener('input', () => { colorText.value = colorPicker.value.replace('#', ''); });
+  colorText.addEventListener('input', () => {
+    const v = colorText.value.replace('#', '');
+    if (/^[0-9a-fA-F]{6}$/.test(v)) colorPicker.value = '#' + v;
+  });
+
+  function toggleActionValueHint() {
+    const type = document.getElementById('actionTypeSelect').value;
+    const label = document.getElementById('actionValueLabel');
+    const input = document.getElementById('actionValueInput');
+    if (type === 'add_role' || type === 'remove_role' || type === 'toggle_role') {
+      label.textContent = '<%= t('admin.panelEdit.roleIdLabel') %>';
+      input.placeholder = 'Role ID';
+    } else if (type === 'send_message') {
+      label.textContent = '<%= t('admin.panelEdit.messageTextLabel') %>';
+      input.placeholder = '<%= t('admin.panelEdit.messagePlaceholder') %>';
+    } else {
+      label.textContent = '<%= t('admin.panelEdit.notRequired') %>';
+      input.placeholder = '<%= t('admin.panelEdit.leaveEmpty') %>';
+    }
+  }
+</script>
+
+<%- include('../partials/foot') %>

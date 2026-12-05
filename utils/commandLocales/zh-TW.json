@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "員工缺勤追蹤系統"
+  },
+  "achievements": {
+    "description": "查看你或其他成員的成就"
+  },
+  "addpoints": {
+    "description": "為員工增加點數"
+  },
+  "afk": {
+    "description": "設定 AFK 狀態 —— 機器人會自動回覆提及你的訊息"
+  },
+  "appeal-review": {
+    "description": "審核封鎖申訴請求"
+  },
+  "apply-blacklist": {
+    "description": "管理申請系統黑名單"
+  },
+  "apply-publish": {
+    "description": "發布新通過申請者的定期公告"
+  },
+  "apply-toggle": {
+    "description": "開啟或關閉申請"
+  },
+  "result": {
+    "description": "通過或拒絕一份申請"
+  },
+  "setup-apply": {
+    "description": "在頻道中發送申請面板"
+  },
+  "autoresponder": {
+    "description": "管理自動回覆"
+  },
+  "birthday": {
+    "description": "你的生日"
+  },
+  "points-bonus-status": {
+    "description": "查看目前點數倍率狀態"
+  },
+  "points-bonus-stop": {
+    "description": "立即停止目前點數倍率"
+  },
+  "points-bonus": {
+    "description": "啟用或排程臨時點數倍率"
+  },
+  "case": {
+    "description": "查看並編輯統一的管理案件"
+  },
+  "confess": {
+    "description": "向伺服器發送匿名告白"
+  },
+  "daily": {
+    "description": "領取每日獎勵並保持連續簽到"
+  },
+  "demote": {
+    "description": "將一名員工降一級"
+  },
+  "giveaway": {
+    "description": "管理抽獎活動"
+  },
+  "help": {
+    "description": "所有機器人指令清單"
+  },
+  "invites": {
+    "description": "查看邀請人數"
+  },
+  "azkar": {
+    "description": "隨機顯示一則讚念或祈禱詞"
+  },
+  "list-reciters": {
+    "description": "列出所有可用誦讀者及其資訊"
+  },
+  "play-quran": {
+    "description": "以知名誦讀者的聲音播放一章古蘭經"
+  },
+  "prayer": {
+    "description": "查看任一城市的禱告時間"
+  },
+  "quran-queue": {
+    "description": "管理誦讀佇列"
+  },
+  "quran-skip": {
+    "description": "跳過目前章節並播放佇列中的下一章"
+  },
+  "quran-stop": {
+    "description": "停止誦讀並離開語音頻道"
+  },
+  "quran": {
+    "description": "查看一節古蘭經及其注釋"
+  },
+  "radio": {
+    "description": "開啟古蘭經電台控制面板"
+  },
+  "setup-islamic": {
+    "description": "設定伊斯蘭功能（電台、讚念、喚拜）"
+  },
+  "leaderboard": {
+    "description": "依點數排列的全體員工排行榜"
+  },
+  "levelroles": {
+    "description": "管理達到指定點數時自動發放的獎勵身分組"
+  },
+  "ban": {
+    "description": "封鎖伺服器成員"
+  },
+  "kick": {
+    "description": "踢出伺服器成員"
+  },
+  "purge": {
+    "description": "一次刪除頻道中的多則訊息"
+  },
+  "timeout": {
+    "description": "禁言成員（逾時）"
+  },
+  "unban": {
+    "description": "解除帳號封鎖"
+  },
+  "untimeout": {
+    "description": "解除成員的禁言"
+  },
+  "warn": {
+    "description": "警告成員"
+  },
+  "warnings": {
+    "description": "管理成員警告"
+  },
+  "note": {
+    "description": "關於成員的員工私密備註（對其不可見）"
+  },
+  "points": {
+    "description": "查看你或其他員工的點數"
+  },
+  "poll": {
+    "description": "建立投票"
+  },
+  "profile": {
+    "description": "查看你或其他員工的個人檔案"
+  },
+  "quests": {
+    "description": "你的每日任務進度"
+  },
+  "rank": {
+    "description": "你的視覺化等級卡"
+  },
+  "reaction-roles": {
+    "description": "管理反應身分組"
+  },
+  "redeem-admin": {
+    "description": "管理兌換碼"
+  },
+  "redeem": {
+    "description": "兌換點數碼"
+  },
+  "remind": {
+    "description": "讓機器人在一段時間後提醒你"
+  },
+  "removepoints": {
+    "description": "扣除員工點數"
+  },
+  "request-promotion": {
+    "description": "符合資格時申請晉升"
+  },
+  "resetpoints": {
+    "description": "完全重設員工的點數"
+  },
+  "season": {
+    "description": "管理賽季（賽季排行榜）"
+  },
+  "server-backup": {
+    "description": "備份伺服器結構（身分組和頻道），用於緊急還原"
+  },
+  "setpoints": {
+    "description": "為員工設定指定點數"
+  },
+  "settings": {
+    "description": "你的個人機器人設定"
+  },
+  "setup-ticket-departments": {
+    "description": "管理客服單部門（支援、檢舉、合作等）"
+  },
+  "setup-tickets": {
+    "description": "發送開啟客服單的面板"
+  },
+  "setup-verification": {
+    "description": "為新成員設定驗證關卡"
+  },
+  "shop": {
+    "description": "瀏覽伺服器商店"
+  },
+  "snipe": {
+    "description": "顯示此頻道最後被刪除的訊息"
+  },
+  "suggest": {
+    "description": "提交改善伺服器的建議"
+  },
+  "suggestion": {
+    "description": "管理一則建議"
+  },
+  "tag": {
+    "description": "用於加快客服單回覆的預設回覆"
+  },
+  "temprole": {
+    "description": "管理臨時身分組"
+  },
+  "ticket": {
+    "description": "管理客服單（供客服單員工使用）"
+  },
+  "ticketstaff": {
+    "description": "管理客服單員工（無需身分組的個人權限）"
+  },
+  "translate": {
+    "description": "翻譯文字"
+  },
+  "watchlist": {
+    "description": "可疑成員觀察名單"
+  },
+  "settings.language.language#default": {
+    "name": "伺服器預設"
+  }
+}

@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🚨 <%= t('admin.antiraid.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.antiraid.subtitle') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.antiraid.presetsTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.antiraid.presetsHint') %></p>
+  <form method="POST" action="/admin/antiraid/preset" class="flex gap-2 flex-wrap">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn small" type="submit" name="preset" value="relaxed"><%= t('admin.antiraid.presetRelaxed') %></button>
+    <button class="btn small" type="submit" name="preset" value="standard"><%= t('admin.antiraid.presetStandard') %></button>
+    <button class="btn small" type="submit" name="preset" value="strict"><%= t('admin.antiraid.presetStrict') %></button>
+    <button class="btn small danger" type="submit" name="preset" value="panic"><%= t('admin.antiraid.presetPanic') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <form method="POST" action="/admin/antiraid/settings">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label class="flex items-center gap-2">
+      <input type="checkbox" name="enabled" <%= settings.enabled ? 'checked' : '' %> class="w-auto">
+      <%= t('admin.antiraid.enableLabel') %>
+    </label>
+
+    <div class="grid grid-2 mt-4" >
+      <div>
+        <label for="raid-join-threshold"><%= t('admin.antiraid.thresholdLabel') %></label>
+        <input id="raid-join-threshold" type="number" name="join_threshold" value="<%= settings.joinThreshold %>" min="3">
+      </div>
+      <div>
+        <label for="raid-window-seconds"><%= t('admin.antiraid.windowLabel') %></label>
+        <input id="raid-window-seconds" type="number" name="window_seconds" value="<%= settings.windowSeconds %>" min="3">
+      </div>
+    </div>
+
+    <label for="raid-action" class="mt-3 block"><%= t('admin.antiraid.actionLabel') %></label>
+    <select id="raid-action" name="action">
+      <option value="lockdown" <%= settings.action === 'lockdown' ? 'selected' : '' %>><%= t('admin.antiraid.actionLockdown') %></option>
+      <option value="kick_new" <%= settings.action === 'kick_new' ? 'selected' : '' %>><%= t('admin.antiraid.actionKickNew') %></option>
+      <option value="verification_required" <%= settings.action === 'verification_required' ? 'selected' : '' %>><%= t('admin.antiraid.actionVerification') %></option>
+    </select>
+
+    <label for="raid-min-account-age-hours" class="mt-3 block"><%= t('admin.antiraid.minAgeLabel') %></label>
+    <input id="raid-min-account-age-hours" type="number" name="min_account_age_hours" value="<%= settings.minAccountAgeHours %>" min="0">
+
+    <button class="btn primary mt-4" type="submit" ><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📋 <%= t('admin.antiraid.incidentLogTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.antiraid.thJoinCount') %></th><th scope="col"><%= t('admin.antiraid.thWithinSeconds') %></th><th scope="col"><%= t('admin.antiraid.thAction') %></th><th scope="col"><%= t('admin.antiraid.thTime') %></th></tr></thead>
+    <tbody>
+      <% incidents.forEach(function(i) { %>
+        <tr>
+          <td><%= i.join_count %></td>
+          <td><%= i.window_seconds %></td>
+          <td><%= i.action_taken %></td>
+          <td class="text-muted text-xs"><%= i.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (incidents.length === 0) { %><tr><td colspan="4" class="text-muted"><%= t('admin.antiraid.noIncidents') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title">🧭 <%= t('nav.setupWizard') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.setupWizard.intro') %></p>
+
+<div class="card glass text-center" >
+  <div style="font-size:2.4rem;font-weight:900" class="gradient-text-animated"><%= percent %>%</div>
+  <div class="text-muted"><%= t('admin.setupWizard.doneOf').replace('{done}', doneItems).replace('{total}', totalItems) %></div>
+  <div style="background:var(--glass-border);border-radius:20px;height:10px;margin-top:12px;overflow:hidden">
+    <div style="background:linear-gradient(90deg, var(--accent-1), var(--accent-2)); height:100%; width:<%= percent %>%; transition:width 0.4s ease"></div>
+  </div>
+</div>
+
+<% checklist.forEach(function(group) { %>
+  <div class="card glass">
+    <h3 class="card-title"><%= group.group %></h3>
+    <% group.items.forEach(function(item) { %>
+      <a href="<%= item.link %>" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--glass-border);text-decoration:none;color:inherit">
+        <span class="fs-120"><%= item.done ? '✅' : '⬜' %></span>
+        <span class="flex-1"><%= item.label %></span>
+        <span class="text-muted text-sm"><%= item.done ? '' : t('admin.setupWizard.configureNow') %></span>
+      </a>
+    <% }); %>
+  </div>
+<% }); %>
+
+<%- include('../partials/foot') %>

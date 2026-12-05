@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+
+  <title>LyrixBot - Advanced Discord Bot & Dashboard</title>
+
+  <meta name="description" content="Discover LyrixBot, an advanced Discord bot with a powerful dashboard for server management, moderation, automation, tickets and community tools.">
+  <meta name="author" content="LyrixBot">
+  <meta name="application-name" content="LyrixBot">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="<%= locals.baseUrl %>/">
+  <link rel="alternate" hreflang="en" href="<%= locals.baseUrl %>/">
+  <link rel="alternate" hreflang="ar" href="<%= locals.baseUrl %>/ar">
+  <link rel="alternate" hreflang="x-default" href="<%= locals.baseUrl %>/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LyrixBot - Advanced Discord Bot & Dashboard">
+  <meta property="og:description" content="Manage your Discord servers with LyrixBot. Explore moderation, automation, tickets and community management tools.">
+  <meta property="og:url" content="<%= locals.baseUrl %>/">
+  <meta property="og:site_name" content="LyrixBot">
+  <meta property="og:locale" content="en_US">
+
+  <meta property="og:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+  <meta property="og:image:secure_url" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LyrixBot - Advanced Discord Bot & Dashboard">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LyrixBot - Advanced Discord Bot & Dashboard">
+  <meta name="twitter:description" content="An advanced Discord bot and dashboard for managing your servers, moderation and automation.">
+  <meta name="twitter:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+  <meta name="twitter:image:alt" content="LyrixBot - Advanced Discord Bot & Dashboard">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "<%= locals.baseUrl %>/#organization",
+        "name": "LyrixBot",
+        "alternateName": ["Lyrix", "Lyrix Bot"],
+        "url": "<%= locals.baseUrl %>/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "<%= locals.baseUrl %>/icons/icon-192.png",
+          "width": 192,
+          "height": 192
+        },
+        "sameAs": [<% if (locals.supportUrl) { %>"<%= locals.supportUrl %>"<% } %>]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "<%= locals.baseUrl %>/#website",
+        "name": "LyrixBot",
+        "alternateName": "Lyrix",
+        "url": "<%= locals.baseUrl %>/",
+        "publisher": {
+          "@id": "<%= locals.baseUrl %>/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "<%= locals.baseUrl %>/#software",
+        "name": "LyrixBot",
+        "alternateName": ["Lyrix", "Lyrix Bot"],
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Discord, Web Browser",
+        "description": "LyrixBot is an advanced Discord bot with a web dashboard for server management, moderation, ticket management, automation and staff activity tracking.",
+        "url": "<%= locals.baseUrl %>/",
+        "installUrl": "<%= locals.inviteUrl %>",
+        "inLanguage": ["en", "ar", "fr", "es", "de", "zh-CN", "zh-TW", "ja", "it", "pt", "ru", "tr", "ko", "hi", "id"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "image": "<%= locals.baseUrl %>/icons/lyrix-og.png",
+        "publisher": {
+          "@id": "<%= locals.baseUrl %>/#organization"
+        },
+        "featureList": [
+          "Multi-server web dashboard with separate settings per server",
+          "Moderation: ban, kick, timeout, warn, purge, cases and staff notes",
+          "Ticket system with departments, staff access and canned replies",
+          "Application forms with results and blacklist controls",
+          "Staff absence tracking, promotion requests and points with seasonal leaderboards",
+          "Daily rewards, quests, achievements, rank cards and a server shop",
+          "Giveaways, polls, suggestions, reaction roles and verification",
+          "AutoMod, anti-raid protection, ban appeals and an audit log",
+          "Automations, custom commands, auto-responders and scheduled announcements",
+          "Quran playback, tafsir, prayer times, azkar and Quran radio"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "<%= locals.baseUrl %>/#faq",
+        "url": "<%= locals.baseUrl %>/#faq",
+        "isPartOf": {
+          "@id": "<%= locals.baseUrl %>/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is LyrixBot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LyrixBot is a Discord bot with an advanced dashboard designed to help communities manage moderation, tickets, automation and server operations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add LyrixBot to my Discord server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sign in with your Discord account, select a server you manage, and follow the authorization process to add LyrixBot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I manage multiple Discord servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LyrixBot supports multiple Discord servers, allowing you to select and manage each community separately from one dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does each server have separate settings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Server settings, commands, moderation tools and automation remain isolated between servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What features does LyrixBot offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LyrixBot offers moderation tools, ticket workflows, automation and dashboard-based community management."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LyrixBot free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LyrixBot is currently free to use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages does LyrixBot support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The LyrixBot dashboard is available in 15 languages. English, Arabic and French are fully translated, and other languages fall back to English where a translation is missing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Discord to use LyrixBot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You need a Discord account to sign in and manage the Discord servers you have permission to administer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=multi-guild">
+  <%- include('../partials/public-head') %>
+</head>
+
+<body class="marketing-page">
+<% var loggedIn = typeof currentUser !== 'undefined' && !!currentUser; %>
+
+  <div class="landing-stars" aria-hidden="true"></div>
+
+  <nav class="landing-nav">
+    <a class="landing-brand" href="/" aria-label="LyrixBot - Official Discord Bot Website">
+      <span>✦</span> Lyrix
+    </a>
+
+    <div class="landing-nav-links">
+      <a href="#features"><%= t('landing.navFeatures') %></a>
+      <a href="#guilds"><%= t('landing.navMultiServer') %></a>
+      <a href="#faq">FAQ</a>
+      <a href="/about">About LyrixBot</a>
+      <a href="/commands">Commands</a>
+    </div>
+
+    <a class="btn primary" href="<%= loggedIn ? '/dashboard' : '/auth/discord' %>" rel="nofollow">
+      <%= loggedIn ? t('landing.openDashboard') : t('landing.loginWithDiscord') %>
+    </a>
+  </nav>
+
+  <main>
+
+    <section class="landing-hero">
+      <div class="hero-pill">
+        ✦ <%= t('landing.heroPill') %>
+      </div>
+
+      <h1>
+        <%= t('landing.heroTitleLine1') %>
+        <br>
+        <span><%= t('landing.heroTitleLine2') %></span>
+      </h1>
+
+      <p>LyrixBot brings moderation, ticket management, automation and community tools together in one powerful Discord dashboard, with separate settings for every server you manage.</p>
+
+      <div class="hero-actions">
+        <a class="btn primary landing-cta" href="<%= loggedIn ? '/dashboard' : '/auth/discord' %>" rel="nofollow">
+          <%= t('landing.openDashboard') %>
+          <span>→</span>
+        </a>
+
+        <a class="btn landing-cta-secondary" href="#features">
+          <%= t('landing.exploreFeatures') %>
+        </a>
+      </div>
+
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+    </section>
+
+    <section
+      class="landing-dashboard-preview"
+      aria-label="<%= t('landing.previewAriaLabel') %>"
+    >
+      <aside>
+        <div class="preview-brand">✦ Lyrix</div>
+
+        <div class="preview-nav active">
+          ⌂ <%= t('landing.previewNavOverview') %>
+        </div>
+
+        <div class="preview-nav">
+          ◈ <%= t('landing.previewNavServerSettings') %>
+        </div>
+
+        <div class="preview-nav">
+          ◌ <%= t('landing.previewNavTickets') %>
+        </div>
+
+        <div class="preview-nav">
+          ✧ <%= t('landing.previewNavAutomation') %>
+        </div>
+      </aside>
+
+      <div class="preview-main">
+        <div class="preview-top">
+          <span>Northstar Community</span>
+          <span class="preview-chip">
+            ● <%= t('landing.previewAllSystemsLive') %>
+          </span>
+        </div>
+
+        <h2><%= t('landing.previewHeading') %></h2>
+
+        <div class="preview-stats">
+          <div>
+            <b>24.8k</b>
+            <small><%= t('landing.previewMembers') %></small>
+          </div>
+
+          <div>
+            <b>98.7%</b>
+            <small><%= t('landing.previewAutomationsHealthy') %></small>
+          </div>
+
+          <div>
+            <b>142</b>
+            <small><%= t('landing.previewTicketsThisWeek') %></small>
+          </div>
+        </div>
+
+        <div class="preview-chart">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="landing-section">
+      <div class="section-eyebrow">
+        <%= t('landing.featuresEyebrow') %>
+      </div>
+
+      <h2><%= t('landing.featuresHeading') %></h2>
+
+      <div class="feature-grid">
+        <article>
+          <span>◈</span>
+          <h3><%= t('landing.feature1Title') %></h3>
+          <p><%= t('landing.feature1Body') %></p>
+        </article>
+
+        <article>
+          <span>◌</span>
+          <h3><%= t('landing.feature2Title') %></h3>
+          <p><%= t('landing.feature2Body') %></p>
+        </article>
+
+        <article>
+          <span>✧</span>
+          <h3><%= t('landing.feature3Title') %></h3>
+          <p><%= t('landing.feature3Body') %></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities" class="landing-section" aria-labelledby="capabilities-title">
+      <div class="section-eyebrow">What's inside</div>
+
+      <h2 id="capabilities-title">Everything LyrixBot can do for your Discord server</h2>
+
+      <p>
+        LyrixBot is a Discord bot with 70+ slash commands, managed from a web dashboard
+        with separate settings for every server. Moderation, tickets, applications,
+        staff management and Quran tools live in one bot with one dashboard, and
+        LyrixBot is currently free to use.
+        <a href="/commands">Browse all commands</a> or
+        <a href="<%= locals.inviteUrl %>"
+           target="_blank" rel="noopener noreferrer">add LyrixBot to Discord</a>.
+      </p>
+
+      <div class="feature-grid">
+        <article>
+          <span>◈</span>
+          <h3>Moderation</h3>
+          <p>Ban, kick, timeout, warn and purge, with unified moderation cases, private staff notes, a watchlist and ban appeal review.</p>
+          <p><a href="/features/moderation">Moderation features →</a></p>
+        </article>
+
+        <article>
+          <span>◌</span>
+          <h3>Tickets and applications</h3>
+          <p>Ticket panels with departments such as support, reports and partnerships, staff access and canned replies, plus application forms you can open or close, with accept or reject results and a blacklist.</p>
+          <p><a href="/features/tickets">Tickets and applications →</a></p>
+        </article>
+
+        <article>
+          <span>✧</span>
+          <h3>Staff management and rewards</h3>
+          <p>Staff absence tracking, promotion requests and points with seasonal leaderboards and temporary multipliers, plus daily rewards, quests, achievements, rank cards, a server shop and redeem codes.</p>
+          <p><a href="/features/staff-management">Staff management →</a></p>
+          <p><a href="/features/rewards">Rewards and progress →</a></p>
+        </article>
+
+        <article>
+          <span>✦</span>
+          <h3>Community tools</h3>
+          <p>Giveaways, polls, suggestions, reaction roles, a verification gate, birthdays, reminders, AFK status, anonymous confessions and automatic replies.</p>
+          <p><a href="/features/community">Community tools →</a></p>
+        </article>
+
+        <article>
+          <span>⌂</span>
+          <h3>Islamic tools</h3>
+          <p>Quran playback in the voice of well-known reciters, verses with tafsir, prayer times for any city, azkar, adhan and a Quran radio control panel.</p>
+          <p><a href="/features/quran">Quran and Islamic tools →</a></p>
+        </article>
+
+        <article>
+          <span>◈</span>
+          <h3>Protection</h3>
+          <p>AutoMod rules, anti-raid protection, a watchlist and ban appeals, with an audit log of staff actions.</p>
+          <p><a href="/features/protection">AutoMod and protection →</a></p>
+        </article>
+
+        <article>
+          <span>✧</span>
+          <h3>Automation and insights</h3>
+          <p>Automations, custom commands, auto-responders, scheduled announcements, welcome and leave messages, live stat channels and analytics.</p>
+          <p><a href="/features/automation">Automation →</a></p>
+        </article>
+
+        <article>
+          <span>◆</span>
+          <h3>Server utilities</h3>
+          <p>Translation, server structure backup for roles and channels, and per-server settings that stay isolated between communities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="guilds" class="landing-section multi-guild-callout">
+      <div>
+        <div class="section-eyebrow">
+          <%= t('landing.guildsEyebrow') %>
+        </div>
+
+        <h2><%= t('landing.guildsHeading') %></h2>
+        <p><%= t('landing.guildsBody') %></p>
+      </div>
+
+      <a class="btn primary" href="<%= loggedIn ? '/servers' : '/auth/discord' %>" rel="nofollow">
+        <%= t('landing.chooseServer') %> →
+      </a>
+    </section>
+
+    <section id="faq" class="landing-section">
+      <div class="section-eyebrow">FAQ</div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <p>
+        Everything you need to know about LyrixBot
+        and managing your Discord communities.
+      </p>
+
+      <div class="faq-list">
+        <details>
+          <summary>What is LyrixBot?</summary>
+          <p>
+            LyrixBot is a Discord bot with an advanced dashboard
+            designed to help communities manage moderation,
+            tickets, automation and server operations.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I add LyrixBot to my Discord server?</summary>
+          <p>
+            Sign in with your Discord account, select a server
+            you manage, and follow the authorization process
+            to add LyrixBot.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I manage multiple Discord servers?</summary>
+          <p>
+            Yes. LyrixBot supports multiple Discord servers,
+            allowing you to select and manage each community
+            separately from one dashboard.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does each server have separate settings?</summary>
+          <p>
+            Yes. Server settings, commands, moderation tools
+            and automation remain isolated between servers.
+          </p>
+        </details>
+
+        <details>
+          <summary>What features does LyrixBot offer?</summary>
+          <p>
+            LyrixBot offers moderation tools, ticket workflows,
+            automation and dashboard-based community management.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is LyrixBot free?</summary>
+          <p>
+            Yes. LyrixBot is currently free to use.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which languages does LyrixBot support?</summary>
+          <p>
+            The LyrixBot dashboard is available in 15 languages. English, Arabic
+            and French are fully translated, and other languages fall back to
+            English where a translation is missing.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do I need Discord to use LyrixBot?</summary>
+          <p>
+            Yes. You need a Discord account to sign in
+            and manage the Discord servers you have permission
+            to administer.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="landing-footer">
+    <span>© <%= new Date().getFullYear() %> LyrixBot</span>
+    <span><%= t('landing.footerTagline') %></span>
+
+    <nav aria-label="Legal and support links"
+      style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px">
+      <a href="/about">About LyrixBot</a>
+      <a href="/commands">Commands</a>
+      <a href="/features/moderation">Moderation</a>
+      <a href="/features/tickets">Tickets &amp; Applications</a>
+      <a href="/features/staff-management">Staff Management</a>
+      <a href="/features/quran">Quran &amp; Islamic Tools</a>
+      <a href="/features/protection">AutoMod &amp; Protection</a>
+      <a href="/features/automation">Automation</a>
+      <a href="/features/community">Community Tools</a>
+      <a href="/features/rewards">Rewards &amp; Progress</a>
+      <a href="/ar" hreflang="ar" lang="ar">العربية</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact & Support</a>
+    </nav>
+  </footer>
+
+  <%- include('../partials/public-studio') %>
+
+</body>
+</html>

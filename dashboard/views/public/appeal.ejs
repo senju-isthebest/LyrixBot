@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7f5af0">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<div class="mw-520 mx-auto pad-page">
+  <div class="text-center mb-6">
+    <h1 class="gradient-text-animated" style="font-size:1.8rem;font-weight:900;margin:0">📮 <%= t('public.appeal.heading') %></h1>
+  </div>
+
+  <% if (submitted) { %>
+    <div class="card glass text-center" >
+      <p class="fs-110"><%= t('public.appeal.successTitle') %></p>
+      <p class="text-muted text-sm"><%= t('public.appeal.successNote') %></p>
+    </div>
+  <% } else { %>
+    <div class="card glass">
+      <% if (error) { %><p class="text-danger mb-3">⚠️ <%= error %></p><% } %>
+      <form method="POST" action="/appeal">
+        <label for="ap-user-id"><%= t('public.appeal.userIdLabel') %></label>
+        <input id="ap-user-id" type="text" name="user_id" placeholder="123456789012345678" required pattern="\d{15,25}">
+        <p style="color:var(--text-2);font-size:0.72rem;margin-top:-8px">
+          <%= t('public.appeal.userIdHint') %>
+        </p>
+        <label class="mt-3 block" for="ap-reason"><%= t('public.appeal.reasonLabel') %></label>
+        <textarea id="ap-reason" name="reason" rows="5" required minlength="10" placeholder="<%= t('public.appeal.reasonPlaceholder') %>"></textarea>
+        <button class="btn primary" type="submit" style="margin-top:14px;width:100%"><%= t('public.appeal.submitBtn') %></button>
+      </form>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

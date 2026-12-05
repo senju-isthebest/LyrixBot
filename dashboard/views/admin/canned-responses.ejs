@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🏷️ <%= t('admin.cannedResponses.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.cannedResponses.usageNote') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.cannedResponses.addNewTitle') %></h3>
+  <form method="POST" action="/admin/canned-responses/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="cr-tag"><%= t('admin.cannedResponses.nameLabel') %></label>
+    <input id="cr-tag" type="text" name="tag" placeholder="rules" required>
+    <label for="cr-content"><%= t('admin.cannedResponses.contentLabel') %></label>
+    <textarea id="cr-content" name="content" rows="4" required></textarea>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.cannedResponses.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.cannedResponses.thName') %></th><th scope="col"><%= t('admin.cannedResponses.thContent') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% tags.forEach(function(t) { %>
+        <tr>
+          <td><code><%= t.tag %></code></td>
+          <td class="mw-350"><%= t.content %></td>
+          <td>
+            <form method="POST" action="/admin/canned-responses/<%= t.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.cannedResponses.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (tags.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.cannedResponses.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

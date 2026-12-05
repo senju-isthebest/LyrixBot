@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>" dir="<%= dir || 'ltr' %>">
+<head>
+  <meta charset="UTF-8">
+  <title>500</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+  <div class="center-page">
+    <div class="login-card glass">
+      <h1>500 ⚠️</h1>
+      <p class="text-muted"><%= typeof message !== 'undefined' && message ? message : t('errors.500.text') %></p>
+      <% if (typeof errorId !== 'undefined' && errorId) { %>
+      <p class="text-muted text-sm"><%= t('errors.500.errorId') %>: <code dir="ltr"><%= errorId %></code></p>
+      <% } %>
+      <a class="btn primary block mt-4" href="/" ><%= '🏠 ' + t('errors.homeLink') %></a>
+    </div>
+  </div>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

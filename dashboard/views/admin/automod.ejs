@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🛡️ <%= t('admin.automod.title') %></h2>
+</div>
+
+<nav class="tabs" aria-label="<%= t('admin.automod.tabsLabel') %>">
+  <a class="btn small <%= tab === 'native' ? 'primary' : '' %>" href="/admin/automod" <%- tab === 'native' ? 'aria-current="page"' : '' %>><%= t('admin.automod.tabNative') %></a>
+  <% if (canManageCustom) { %>
+    <a class="btn small <%= tab === 'custom' ? 'primary' : '' %>" href="/admin/automod?tab=custom" <%- tab === 'custom' ? 'aria-current="page"' : '' %>><%= t('admin.automod.tabCustom') %></a>
+    <a class="btn small" href="/admin/antiraid"><%= t('admin.automod.tabRaid') %></a>
+  <% } %>
+</nav>
+
+<% if (tab === 'custom' && canManageCustom) { %>
+  <%- include('automod-custom-section') %>
+<% } else { %>
+  <%- include('automod-native-section') %>
+<% } %>
+
+<%- include('../partials/foot') %>

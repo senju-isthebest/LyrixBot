@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>" dir="<%= dir || 'ltr' %>">
+<head>
+  <meta charset="UTF-8">
+  <title>403</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+  <div class="center-page">
+    <div class="login-card glass">
+      <h1>403 🚫</h1>
+      <p class="text-muted"><%= t('errors.403.text') %></p>
+      <a class="btn primary block mt-4" href="/" ><%= '🏠 ' + t('errors.homeLink') %></a>
+    </div>
+  </div>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

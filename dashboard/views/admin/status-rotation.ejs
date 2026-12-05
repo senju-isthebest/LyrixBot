@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🎮 <%= t('admin.statusRotation.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.statusRotation.subtitle') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.statusRotation.addStatusTitle') %></h3>
+  <form method="POST" action="/admin/status-rotation/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="sr-type"><%= t('admin.statusRotation.typeLabel') %></label>
+    <select id="sr-type" name="type">
+      <option value="watching"><%= t('admin.statusRotation.typeWatching') %></option>
+      <option value="playing"><%= t('admin.statusRotation.typePlaying') %></option>
+      <option value="listening"><%= t('admin.statusRotation.typeListening') %></option>
+      <option value="competing"><%= t('admin.statusRotation.typeCompeting') %></option>
+    </select>
+    <label for="sr-text"><%= t('admin.statusRotation.textLabel') %></label>
+    <input id="sr-text" type="text" name="text" placeholder="<%= t('admin.statusRotation.textPlaceholder') %>" required>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.statusRotation.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.statusRotation.thType') %></th><th scope="col"><%= t('admin.statusRotation.thText') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% rotation.forEach(function(r) { %>
+        <tr>
+          <td><%= r.type %></td>
+          <td><%= r.text %></td>
+          <td>
+            <form method="POST" action="/admin/status-rotation/<%= r.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.statusRotation.confirmRemove') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (rotation.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.statusRotation.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

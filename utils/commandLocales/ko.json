@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "스태프 부재 추적 시스템"
+  },
+  "achievements": {
+    "description": "내 업적 또는 다른 멤버의 업적 보기"
+  },
+  "addpoints": {
+    "description": "스태프에게 포인트 추가"
+  },
+  "afk": {
+    "description": "AFK 상태 설정 — 멘션에 봇이 자동으로 답장합니다"
+  },
+  "appeal-review": {
+    "description": "차단 이의 신청 검토"
+  },
+  "apply-blacklist": {
+    "description": "지원 시스템 블랙리스트 관리"
+  },
+  "apply-publish": {
+    "description": "새로 승인된 지원자의 정기 공지 게시"
+  },
+  "apply-toggle": {
+    "description": "지원 접수 열기 또는 닫기"
+  },
+  "result": {
+    "description": "지원서 승인 또는 거절"
+  },
+  "setup-apply": {
+    "description": "지원 패널을 채널에 보내기"
+  },
+  "autoresponder": {
+    "description": "자동 응답 관리"
+  },
+  "birthday": {
+    "description": "내 생일"
+  },
+  "points-bonus-status": {
+    "description": "현재 포인트 배율 상태 보기"
+  },
+  "points-bonus-stop": {
+    "description": "현재 포인트 배율을 즉시 중지"
+  },
+  "points-bonus": {
+    "description": "임시 포인트 배율 활성화 또는 예약"
+  },
+  "case": {
+    "description": "통합 모더레이션 사례 보기 및 수정"
+  },
+  "confess": {
+    "description": "서버에 익명 고백 보내기"
+  },
+  "daily": {
+    "description": "일일 보상을 받고 연속 기록 유지"
+  },
+  "demote": {
+    "description": "스태프를 한 단계 강등"
+  },
+  "giveaway": {
+    "description": "이벤트 추첨 관리"
+  },
+  "help": {
+    "description": "봇의 모든 명령어 목록"
+  },
+  "invites": {
+    "description": "초대 수 보기"
+  },
+  "azkar": {
+    "description": "무작위 디크르 또는 두아 보기"
+  },
+  "list-reciters": {
+    "description": "이용 가능한 모든 낭송가와 정보 목록"
+  },
+  "play-quran": {
+    "description": "유명 낭송가의 목소리로 수라 재생"
+  },
+  "prayer": {
+    "description": "도시별 예배 시간 보기"
+  },
+  "quran-queue": {
+    "description": "낭송 대기열 관리"
+  },
+  "quran-skip": {
+    "description": "현재 수라를 건너뛰고 대기열의 다음으로 이동"
+  },
+  "quran-stop": {
+    "description": "낭송을 중지하고 음성 채널에서 나가기"
+  },
+  "quran": {
+    "description": "쿠란 구절과 해설(타프시르) 보기"
+  },
+  "radio": {
+    "description": "쿠란 라디오 제어판 열기"
+  },
+  "setup-islamic": {
+    "description": "이슬람 기능 설정 (라디오, 아즈카르, 아잔)"
+  },
+  "leaderboard": {
+    "description": "포인트 기준 전체 스태프 순위"
+  },
+  "levelroles": {
+    "description": "포인트 달성 시 자동 보상 역할 관리"
+  },
+  "ban": {
+    "description": "멤버를 서버에서 차단"
+  },
+  "kick": {
+    "description": "멤버를 서버에서 추방"
+  },
+  "purge": {
+    "description": "채널의 여러 메시지를 한 번에 삭제"
+  },
+  "timeout": {
+    "description": "멤버에게 타임아웃 적용"
+  },
+  "unban": {
+    "description": "계정 차단 해제"
+  },
+  "untimeout": {
+    "description": "멤버의 타임아웃 해제"
+  },
+  "warn": {
+    "description": "멤버에게 경고"
+  },
+  "warnings": {
+    "description": "멤버 경고 관리"
+  },
+  "note": {
+    "description": "멤버에 대한 스태프 전용 비공개 메모 (본인에게 보이지 않음)"
+  },
+  "points": {
+    "description": "내 포인트 또는 다른 스태프의 포인트 보기"
+  },
+  "poll": {
+    "description": "투표 만들기"
+  },
+  "profile": {
+    "description": "내 프로필 또는 다른 스태프의 프로필 보기"
+  },
+  "quests": {
+    "description": "일일 퀘스트 진행 상황"
+  },
+  "rank": {
+    "description": "시각적 랭크 카드"
+  },
+  "reaction-roles": {
+    "description": "리액션 역할 관리"
+  },
+  "redeem-admin": {
+    "description": "교환 코드 관리"
+  },
+  "redeem": {
+    "description": "포인트 코드 교환"
+  },
+  "remind": {
+    "description": "일정 시간 뒤에 봇이 알려 줍니다"
+  },
+  "removepoints": {
+    "description": "스태프의 포인트 차감"
+  },
+  "request-promotion": {
+    "description": "자격이 되면 승급 신청"
+  },
+  "resetpoints": {
+    "description": "스태프의 포인트를 완전히 초기화"
+  },
+  "season": {
+    "description": "시즌(시즌별 순위표) 관리"
+  },
+  "server-backup": {
+    "description": "서버 구조(역할과 채널) 비상 백업"
+  },
+  "setpoints": {
+    "description": "스태프의 포인트를 지정한 값으로 설정"
+  },
+  "settings": {
+    "description": "나의 개인 봇 설정"
+  },
+  "setup-ticket-departments": {
+    "description": "티켓 부서(지원, 신고, 제휴 등) 관리"
+  },
+  "setup-tickets": {
+    "description": "티켓 생성 패널 보내기"
+  },
+  "setup-verification": {
+    "description": "신규 멤버용 인증 관문 설정"
+  },
+  "shop": {
+    "description": "서버 상점 둘러보기"
+  },
+  "snipe": {
+    "description": "이 채널에서 마지막으로 삭제된 메시지 보기"
+  },
+  "suggest": {
+    "description": "서버 개선을 위한 제안 보내기"
+  },
+  "suggestion": {
+    "description": "제안 관리"
+  },
+  "tag": {
+    "description": "티켓 답변을 빠르게 하는 정형 답변"
+  },
+  "temprole": {
+    "description": "임시 역할 관리"
+  },
+  "ticket": {
+    "description": "티켓 관리 (티켓 스태프용)"
+  },
+  "ticketstaff": {
+    "description": "티켓 스태프 관리 (역할 없이 개별 권한)"
+  },
+  "translate": {
+    "description": "텍스트 번역"
+  },
+  "watchlist": {
+    "description": "의심 멤버 감시 목록"
+  },
+  "settings.language.language#default": {
+    "name": "서버 기본값"
+  }
+}

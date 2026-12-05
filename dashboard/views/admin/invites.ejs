@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.integrations') %></div>
+  <h2 class="card-title">🔗 <%= t('nav.invites') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.invites.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.invites.thMember') %></th><th scope="col"><%= t('admin.invites.thInviteCount') %></th></tr></thead>
+    <tbody>
+      <% leaderboard.forEach(function(row, i) { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><%= row.tag %> (<code><%= row.inviter_id %></code>)</td>
+          <td><strong><%= row.invite_count %></strong></td>
+        </tr>
+      <% }); %>
+      <% if (leaderboard.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.invites.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

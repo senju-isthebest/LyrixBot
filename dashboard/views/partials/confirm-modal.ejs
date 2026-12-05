@@ -1,0 +1,14 @@
+<div class="confirm-modal-backdrop" id="confirm-modal-backdrop" role="presentation">
+  <div class="confirm-modal" id="confirm-modal" role="alertdialog" aria-modal="true"
+       aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-body" tabindex="-1"
+       data-default-cancel-label="<%= t('common.cancel') %>" data-default-confirm-label="<%= t('common.confirm') %>"
+       data-default-title="<%= t('common.confirmActionTitle') %>">
+    <div class="confirm-modal-title" id="confirm-modal-title"></div>
+    <div class="confirm-modal-body" id="confirm-modal-body"></div>
+    <div class="confirm-modal-affected" id="confirm-modal-affected" style="display:none"></div>
+    <div class="confirm-modal-actions">
+      <button type="button" class="btn" id="confirm-modal-cancel"></button>
+      <button type="button" class="btn danger" id="confirm-modal-confirm"></button>
+    </div>
+  </div>
+</div>

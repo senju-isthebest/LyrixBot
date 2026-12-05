@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🧩 <%= t('admin.panels.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.panels.intro') %>
+</p>
+
+<div class="card glass">
+  <form method="POST" action="/admin/panels/create" class="flex gap-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="text" name="name" placeholder="<%= t('admin.panels.namePlaceholder') %>" required class="flex-1">
+    <button class="btn primary" type="submit"><%= t('admin.panels.createBtn') %></button>
+  </form>
+</div>
+
+<div class="grid grid-2">
+  <% panels.forEach(function(p) { %>
+    <div class="card glass">
+      <h3 class="card-title">🧩 <%= p.name %></h3>
+      <p class="text-muted text-sm">
+        <%= p.channel_id ? t('admin.panels.linkedToChannel').replace('{channel}', `<#${p.channel_id}>`) : t('admin.panels.notLinkedYet') %>
+        · <%= p.message_id ? t('admin.panels.published') : t('admin.panels.draft') %>
+      </p>
+      <div class="flex gap-2">
+        <a class="btn small primary" href="/admin/panels/<%= p.id %>"><%= t('admin.panels.editBtn') %></a>
+        <form method="POST" action="/admin/panels/<%= p.id %>/delete" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.panels.confirmDelete') %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small danger" type="submit"><%= t('admin.panels.deleteBtn') %></button>
+        </form>
+      </div>
+    </div>
+  <% }); %>
+  <% if (panels.length === 0) { %>
+    <div class="card glass"><p class="text-muted"><%= t('admin.panels.noneYet') %></p></div>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

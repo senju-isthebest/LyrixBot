@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">🎂 <%= t('nav.birthdays') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.birthdays.channelNote') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.birthdays.thMember') %></th><th scope="col"><%= t('admin.birthdays.thDate') %></th><th scope="col"><%= t('admin.birthdays.thYear') %></th></tr></thead>
+    <tbody>
+      <% const MONTHS = t('admin.birthdays.months').split(','); %>
+      <% birthdays.forEach(function(b) { %>
+        <tr>
+          <td>&lt;@<%= b.user_id %>&gt;</td>
+          <td><%= b.day %> <%= MONTHS[b.month - 1] %></td>
+          <td><%= b.year || '—' %></td>
+        </tr>
+      <% }); %>
+      <% if (birthdays.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.birthdays.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

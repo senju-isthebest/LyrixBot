@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">💡 <%= t('nav.suggestions') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.suggestions.intro') %>
+</p>
+
+<div class="flex gap-2 flex-wrap my-14">
+  <a class="btn small <%= !statusFilter ? 'primary' : '' %>" href="/admin/suggestions"><%= t('admin.suggestions.filterAll') %></a>
+  <a class="btn small <%= statusFilter === 'pending' ? 'primary' : '' %>" href="/admin/suggestions?status=pending"><%= t('admin.suggestions.filterPending') %></a>
+  <a class="btn small <%= statusFilter === 'considering' ? 'primary' : '' %>" href="/admin/suggestions?status=considering"><%= t('admin.suggestions.filterConsidering') %></a>
+  <a class="btn small <%= statusFilter === 'approved' ? 'primary' : '' %>" href="/admin/suggestions?status=approved"><%= t('admin.suggestions.filterApproved') %></a>
+  <a class="btn small <%= statusFilter === 'denied' ? 'primary' : '' %>" href="/admin/suggestions?status=denied"><%= t('admin.suggestions.filterDenied') %></a>
+  <a class="btn small <%= statusFilter === 'implemented' ? 'primary' : '' %>" href="/admin/suggestions?status=implemented"><%= t('admin.suggestions.filterImplemented') %></a>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.suggestions.thMember') %></th><th scope="col"><%= t('admin.suggestions.thContent') %></th><th scope="col"><%= t('admin.suggestions.thVotes') %></th><th scope="col"><%= t('admin.suggestions.thStatus') %></th><th scope="col"><%= t('admin.suggestions.thDate') %></th><th scope="col"><%= t('admin.suggestions.thAction') %></th></tr></thead>
+    <tbody>
+      <% suggestions.forEach(function(s) { %>
+        <tr>
+          <td>#<%= s.id %></td>
+          <td><code><%= s.user_id %></code></td>
+          <td class="mw-280"><%= s.content %></td>
+          <td>👍 <%= s.counts.up %> / 👎 <%= s.counts.down %></td>
+          <td>
+            <span class="badge <%= s.status === 'approved' || s.status === 'implemented' ? 'on' : s.status === 'denied' ? 'off' : '' %>">
+              <%= s.status === 'approved' ? t('admin.suggestions.filterApproved') : s.status === 'denied' ? t('admin.suggestions.filterDenied') : s.status === 'considering' ? t('admin.suggestions.filterConsidering') : s.status === 'implemented' ? t('admin.suggestions.filterImplemented') : t('admin.suggestions.filterPending') %>
+            </span>
+            <% if (s.review_reason) { %><div class="fs-72 text-muted mt-1"><%= s.review_reason %></div><% } %>
+          </td>
+          <td class="text-muted text-sm"><%= s.created_at %></td>
+          <td class="minw-220">
+            <% if (s.status === 'pending' || s.status === 'considering') { %>
+              <form method="POST" action="/admin/suggestions/<%= s.id %>/status" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <select name="status" style="flex:1;min-width:110px;font-size:0.78rem">
+                  <% if (s.status === 'pending') { %><option value="considering"><%= t('admin.suggestions.statusConsidering') %></option><% } %>
+                  <option value="approved"><%= t('admin.suggestions.statusApprove') %></option>
+                  <option value="denied"><%= t('admin.suggestions.statusDeny') %></option>
+                  <option value="implemented"><%= t('admin.suggestions.statusImplement') %></option>
+                </select>
+                <input type="text" name="reason" placeholder="<%= t('admin.suggestions.reasonPlaceholder') %>" style="flex:2;min-width:120px;font-size:0.78rem">
+                <button class="btn small primary" type="submit"><%= t('admin.suggestions.updateBtn') %></button>
+              </form>
+            <% } %>
+            <form method="POST" action="/admin/suggestions/<%= s.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.suggestions.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.suggestions.deleteBtn') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (suggestions.length === 0) { %><tr><td colspan="7" class="text-muted"><%= t('admin.suggestions.noneInCategory') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

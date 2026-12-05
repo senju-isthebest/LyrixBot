@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">⚡ <%= t('admin.automations.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.automations.intro') %></p>
+<p class="text-muted text-xs">🛡️ <%= t('admin.automations.safetyInfo') %> <%= limits.perRule %> / <%= limits.perGuild %> · <%= limits.usedGuild %>/<%= limits.perGuild %> · <%= limits.maxDepth %> · <%= limits.autoDisable %></p>
+
+<% if (apiError) { %>
+  <div class="card glass callout-danger">⚠️ <%= t('admin.automations.discordError') %> <%= apiError %></div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.automations.addTitle') %></h3>
+  <form method="POST" action="/admin/automations/create">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% var rule = null, uid = 'new'; %>
+    <%- include('_automation-form', { rule: rule, uid: uid, channels: channels, voiceChannels: voiceChannels, allRoles: allRoles, roles: roles, maxActions: maxActions }) %>
+    <button class="btn primary mt-2" type="submit"><%= t('admin.automations.addBtn') %></button>
+  </form>
+</div>
+
+<% rules.forEach(function(r) { %>
+<div class="card glass">
+  <h3 class="card-title"><%= r.name %>
+    <span class="badge <%= r.active ? 'success' : 'muted' %>"><%= r.active ? t('admin.automations.active') : t('admin.automations.inactive') %></span>
+  </h3>
+  <p class="text-muted text-xs"><%= t('admin.automations.trigger.' + r.trigger_type) %> · <%= t('admin.automations.runCount') %>: <%= r.run_count %><% if (r.last_run_at) { %> · <%= r.last_run_at %><% } %></p>
+  <details>
+    <summary><%= t('admin.automations.editBtn') %></summary>
+    <form method="POST" action="/admin/automations/<%= r.id %>/update">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <%- include('_automation-form', { rule: r, uid: 'r' + r.id, channels: channels, voiceChannels: voiceChannels, allRoles: allRoles, roles: roles, maxActions: maxActions }) %>
+      <button class="btn primary mt-2" type="submit"><%= t('admin.automations.saveBtn') %></button>
+    </form>
+  </details>
+  <form method="POST" action="/admin/automations/<%= r.id %>/toggle" class="mt-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="state" value="<%= r.active ? 'off' : 'on' %>">
+    <button class="btn small <%= r.active ? 'danger' : '' %>" type="submit"><%= r.active ? t('admin.automations.disableBtn') : t('admin.automations.enableBtn') %></button>
+  </form>
+</div>
+<% }) %>
+
+<div class="card glass">
+  <h3 class="card-title">⏱️ <%= t('admin.automations.delayedTitle') %></h3>
+  <p class="text-muted text-xs"><%= t('admin.automations.delayedIntro') %> (<%= delayed.counts.pending || 0 %>/<%= delayedMax %>)</p>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.automations.thRule') %></th><th scope="col"><%= t('admin.automations.thUser') %></th><th scope="col"><%= t('admin.automations.thAction') %></th><th scope="col"><%= t('admin.automations.thStatus') %></th><th scope="col"><%= t('admin.automations.thWhen') %></th></tr></thead>
+    <tbody>
+      <% delayed.recent.forEach(function(x) { %>
+        <tr><td><%= x.rule_name || x.rule_id %></td><td><code><%= x.user_id %></code></td><td><%= x.action_type ? t('admin.automations.action.' + x.action_type) : '' %></td><td><%= x.status %><% if (x.detail) { %> <span class="text-muted text-xs">(<%= x.detail %>)</span><% } %></td><td><%= new Date(x.run_at_ms).toISOString().replace('T', ' ').slice(0, 16) %> UTC</td></tr>
+      <% }) %>
+      <% if (delayed.recent.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.automations.noDelayed') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🧾 <%= t('admin.automations.runsTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.automations.thRule') %></th><th scope="col"><%= t('admin.automations.thUser') %></th><th scope="col"><%= t('admin.automations.thStatus') %></th><th scope="col"><%= t('admin.automations.thDetail') %></th><th scope="col"><%= t('admin.automations.thWhen') %></th></tr></thead>
+    <tbody>
+      <% runs.forEach(function(x) { %>
+        <tr><td><%= x.rule_name || x.rule_id %></td><td><code><%= x.user_id %></code></td><td><%= x.status %></td><td><%= x.detail || '' %></td><td><%= x.created_at %></td></tr>
+      <% }) %>
+      <% if (runs.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.automations.noRuns') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

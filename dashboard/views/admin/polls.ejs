@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">📊 <%= t('nav.polls') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.polls.intro') %></p>
+
+<% polls.forEach(function(p) { %>
+  <div class="card glass">
+    <h3 class="card-title">#<%= p.id %> — <%= p.question %> <span class="badge <%= p.status === 'active' ? 'on' : 'off' %>"><%= p.status === 'active' ? t('admin.polls.active') : t('admin.polls.closed') %></span></h3>
+    <% p.options.forEach(function(opt, i) { %>
+      <div class="flex justify-between text-sm mb-1">
+        <span><%= opt %></span>
+        <span class="text-muted"><%= p.results[i] || 0 %> <%= t('admin.polls.voteSuffix') %></span>
+      </div>
+    <% }); %>
+  </div>
+<% }); %>
+<% if (polls.length === 0) { %><div class="card glass text-muted" ><%= t('admin.polls.noneYet') %></div><% } %>
+
+<%- include('../partials/foot') %>

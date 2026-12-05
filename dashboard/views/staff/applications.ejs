@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <h2 class="card-title"><%= t('staff.applications.title') %></h2>
+  <p class="text-muted text-sm"><%= t('staff.applications.intro') %></p>
+</div>
+
+<% keys.forEach(function(key) { var list = pendingByType[key] || []; var label = (Types[key] && Types[key].label) || key; %>
+  <div class="card glass">
+    <h3 class="card-title"><%= label %> — <%= list.length %> <%= t('staff.applications.pending') %></h3>
+    <% if (list.length === 0) { %><p class="text-muted"><%= t('staff.applications.none') %></p><% } %>
+    <% list.forEach(function(app) { %>
+      <div class="notif-item info mb-3">
+        <b>&lt;@<%= app.user_id %>&gt; — <%= t('staff.applications.request') %> #<%= app.id %></b>
+        <div class="my-8">
+          <% Object.entries(app.answers).forEach(function(entry) { %><div class="fs-82 text-muted"><%= entry[1] %></div><% }); %>
+        </div>
+        <form method="POST" action="/staff/applications/<%= app.id %>/decide" class="flex gap-2 flex-wrap items-center">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label class="sr-only" for="sa-r-<%= app.id %>"><%= t('staff.applications.reason') %></label>
+          <input id="sa-r-<%= app.id %>" type="text" name="reason" maxlength="300" placeholder="<%= t('staff.applications.reason') %>">
+          <button class="btn small success" type="submit" name="decision" value="accept"><%= t('staff.applications.accept') %></button>
+          <button class="btn small danger" type="submit" name="decision" value="reject"><%= t('staff.applications.reject') %></button>
+        </form>
+      </div>
+    <% }); %>
+  </div>
+<% }); %>
+
+<%- include('../partials/foot') %>

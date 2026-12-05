@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7f5af0">
+  <meta name="description" content="<%= t('public.status.metaDescription') %>">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+<div class="mw-600 mx-auto pad-page">
+  <div class="text-center mb-3">
+    <h1 class="gradient-text-animated stat-number-xl" >📡 <%= t('public.status.heading') %></h1>
+    <p class="text-muted"><%= t('public.status.subtitle') %></p>
+  </div>
+
+  <div class="card glass text-center" >
+    <div class="fs-140 fw-800" id="status-badge">
+      <span class="dot <%= status.online ? 'online' : 'offline' %>" id="status-dot"></span>
+      <span id="status-text"><%= status.online ? t('public.status.online') : t('public.status.offline') %></span>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card glass text-center" >
+      <div class="stat-number-md" id="stat-ping"><%= status.ping ?? '—' %>ms</div>
+      <div class="text-muted text-sm"><%= t('public.status.ping') %></div>
+    </div>
+    <div class="card glass text-center" >
+      <div class="stat-number-md" id="stat-uptime"><%= status.uptime %></div>
+      <div class="text-muted text-sm"><%= t('public.status.uptime') %></div>
+    </div>
+    <div class="card glass text-center" >
+      <div class="stat-number-md" id="stat-members"><%= status.guildMemberCount %></div>
+      <div class="text-muted text-sm"><%= t('public.status.members') %></div>
+    </div>
+    <div class="card glass text-center" >
+      <div class="stat-number-md"><%= ticketStats.open %></div>
+      <div class="text-muted text-sm"><%= t('public.status.openTickets') %></div>
+    </div>
+  </div>
+
+  <p class="text-center mt-6 text-muted text-xs"><%= t('public.status.poweredBy') %></p>
+</div>
+
+<script>
+const STATUS_ONLINE_TEXT = <%- JSON.stringify(t('public.status.online')) %>;
+const STATUS_OFFLINE_TEXT = <%- JSON.stringify(t('public.status.offline')) %>;
+async function refreshStatus() {
+  try {
+    const res = await fetch('/status/data.json');
+    const data = await res.json();
+    document.getElementById('status-text').textContent = data.online ? STATUS_ONLINE_TEXT : STATUS_OFFLINE_TEXT;
+    document.getElementById('status-dot').className = 'dot ' + (data.online ? 'online' : 'offline');
+    document.getElementById('stat-ping').textContent = (data.ping ?? '—') + 'ms';
+    document.getElementById('stat-uptime').textContent = data.uptime;
+    document.getElementById('stat-members').textContent = data.guildMemberCount;
+  } catch { /* تجاهل فشل التحديث اللحظي — البيانات الأولية تبقى ظاهرة */ }
+}
+setInterval(refreshStatus, 15000);
+
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [], width, height;
+  function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const COUNT = Math.min(50, Math.floor((window.innerWidth * window.innerHeight) / 25000));
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2, r: Math.random() * 1.5 + 0.4 });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(127, 90, 240, 0.5)';
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title">⭐ <%= t('admin.ticketRatings.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.ticketRatings.intro') %> · <a href="/admin/tickets"><%= t('admin.ticketRatings.back') %></a></p>
+
+<% if (!summary.count) { %>
+  <div class="card glass"><p class="text-muted"><%= t('admin.ticketRatings.empty') %></p></div>
+<% } else { %>
+  <div class="card glass">
+    <p><strong><%= t('admin.ticketRatings.average') %>:</strong> <%= summary.average %> / 5 · <strong><%= t('admin.ticketRatings.total') %>:</strong> <%= summary.count %></p>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.ticketRatings.thRating') %></th><th scope="col"><%= t('admin.ticketRatings.thCount') %></th></tr></thead>
+      <tbody>
+        <% [5, 4, 3, 2, 1].forEach(function(n) { %>
+          <tr><td><%= n %> ⭐</td><td><%= distribution[n] %></td></tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.ticketRatings.thTicket') %></th><th scope="col"><%= t('admin.ticketRatings.thRating') %></th><th scope="col"><%= t('admin.ticketRatings.thComment') %></th><th scope="col"><%= t('admin.ticketRatings.thDate') %></th></tr></thead>
+      <tbody>
+        <% surveys.forEach(function(sv) { %>
+          <tr>
+            <td>#<%= sv.ticket_id %></td>
+            <td><%= sv.rating %> ⭐</td>
+            <td><%= sv.comment || '—' %></td>
+            <td><%= sv.created_at %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/foot') %>

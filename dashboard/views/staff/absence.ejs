@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<h2 class="card-title"><%= t('absence.title') %></h2>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3><%= t('absence.title') %></h3>
+    <% if (active) { %>
+      <p class="text-warning">🌙 <%= t('absence.alreadyActive') %> <%= active.reason %></p>
+    <% } else { %>
+      <form method="POST" action="/absence">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="abs-duration"><%= t('absence.duration') %></label>
+        <input id="abs-duration" type="number" name="duration" min="1" max="90" required>
+        <label for="abs-reason"><%= t('absence.reason') %></label>
+        <textarea id="abs-reason" name="reason" rows="3" required maxlength="300"></textarea>
+        <button class="btn primary w-full" type="submit" ><%= t('absence.submit') %></button>
+      </form>
+    <% } %>
+  </div>
+
+  <div class="card glass">
+    <h3><%= t('absence.active') %></h3>
+    <% if (allActive.length === 0) { %>
+      <p class="text-muted"><%= t('absence.noneActive') %></p>
+    <% } else { %>
+      <% allActive.forEach(function(a) { %>
+        <div class="notif-item warning">
+          <b>&lt;@<%= a.user_id %>&gt;</b>
+          <div><%= a.reason %></div>
+        </div>
+      <% }); %>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/foot') %>

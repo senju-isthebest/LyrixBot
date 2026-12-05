@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">🏆 <%= t('admin.quests.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.quests.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.quests.addTitle') %></h3>
+  <form method="POST" action="/admin/quests/add" class="grid grid-2 gap-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div><label for="q-title"><%= t('admin.quests.fieldTitle') %></label><input id="q-title" type="text" name="title" maxlength="60" required></div>
+    <div><label for="q-metric"><%= t('admin.quests.fieldMetric') %></label>
+      <select id="q-metric" name="metric"><option value="messages"><%= t('admin.quests.metricMessages') %></option><option value="voice_minutes"><%= t('admin.quests.metricVoice') %></option></select></div>
+    <div><label for="q-target"><%= t('admin.quests.fieldTarget') %></label><input id="q-target" type="number" name="target" min="1" max="10000" step="1" required></div>
+    <div><label for="q-reward"><%= t('admin.quests.fieldReward') %></label><input id="q-reward" type="number" name="reward" min="0" max="1000" step="1" value="10"></div>
+    <div class="flex items-end"><button class="btn primary" type="submit"><%= t('admin.quests.add') %></button></div>
+  </form>
+</div>
+
+<div class="card glass">
+  <% if (quests.length === 0) { %>
+    <p class="text-muted"><%= t('admin.quests.empty') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.quests.thTitle') %></th><th scope="col"><%= t('admin.quests.fieldMetric') %></th><th scope="col"><%= t('admin.quests.thTarget') %></th><th scope="col"><%= t('admin.quests.thReward') %></th><th scope="col"><%= t('admin.quests.thState') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+      <tbody>
+        <% quests.forEach(function(q) { %>
+          <tr>
+            <td><%= q.title %></td>
+            <td><%= q.metric === 'voice_minutes' ? t('admin.quests.metricVoice') : t('admin.quests.metricMessages') %></td>
+            <td><%= q.target %></td>
+            <td><%= q.reward_points %></td>
+            <td><span class="badge <%= q.active ? 'on' : 'off' %>"><%= q.active ? t('admin.quests.on') : t('admin.quests.off') %></span></td>
+            <td class="flex gap-2">
+              <form method="POST" action="/admin/quests/<%= q.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn small" type="submit"><%= t('admin.quests.toggle') %></button></form>
+              <form method="POST" action="/admin/quests/<%= q.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn small danger" type="submit"><%= t('admin.quests.remove') %></button></form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

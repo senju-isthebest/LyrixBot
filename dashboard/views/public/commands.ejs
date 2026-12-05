@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+
+  <title>LyrixBot Commands | Discord Bot Commands List</title>
+  <meta name="description" content="Browse all <%= commands.length %> LyrixBot Discord commands: moderation, tickets, applications, staff management, rewards, community tools and Quran commands. Search by name or category.">
+  <meta name="application-name" content="LyrixBot">
+  <meta name="author" content="LyrixBot">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="<%= locals.baseUrl %>/commands">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=multi-guild">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LyrixBot">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="LyrixBot Commands | Discord Bot Commands">
+  <meta property="og:description" content="Browse the available LyrixBot Discord commands by category.">
+  <meta property="og:url" content="<%= locals.baseUrl %>/commands">
+  <meta property="og:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+  <meta property="og:image:alt" content="LyrixBot Commands">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LyrixBot Commands">
+  <meta name="twitter:description" content="Explore and search the LyrixBot commands directory.">
+  <meta name="twitter:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "<%= locals.baseUrl %>/commands#webpage",
+        "name": "LyrixBot Commands",
+        "description": "Directory of available LyrixBot Discord bot commands, organized by category.",
+        "url": "<%= locals.baseUrl %>/commands",
+        "isPartOf": {
+          "@id": "<%= locals.baseUrl %>/#website"
+        },
+        "about": {
+          "@id": "<%= locals.baseUrl %>/#software"
+        },
+        "breadcrumb": {
+          "@id": "<%= locals.baseUrl %>/commands#breadcrumb"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "<%= locals.baseUrl %>/commands#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LyrixBot",
+            "item": "<%= locals.baseUrl %>/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Commands",
+            "item": "<%= locals.baseUrl %>/commands"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <%- include('../partials/public-head') %>
+
+  <style>
+    .commands-page {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 48px 22px;
+    }
+
+    .commands-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .commands-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      margin: 18px 0 12px;
+    }
+
+    .commands-hero p {
+      color: var(--text-muted, #aaa);
+      line-height: 1.8;
+    }
+
+    .commands-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .commands-search {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.05);
+      color: inherit;
+      font: inherit;
+      outline: none;
+    }
+
+    .commands-search:focus {
+      border-color: #9875ff;
+      box-shadow: 0 0 0 3px rgba(152,117,255,.13);
+    }
+
+    .commands-filter {
+      min-width: 180px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: #171326;
+      color: inherit;
+      font: inherit;
+    }
+
+    .commands-summary {
+      color: var(--text-muted, #aaa);
+      margin-bottom: 18px;
+      font-size: .95rem;
+    }
+
+    .commands-group {
+      margin: 28px 0;
+    }
+
+    .commands-group h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .command-card {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .command-card:hover {
+      border-color: rgba(152,117,255,.55);
+      transform: translateY(-2px);
+    }
+
+    .command-name {
+      display: inline-block;
+      color: #c5adff;
+      font-weight: 800;
+      font-size: 1rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .command-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-muted, #aaa);
+      font-size: .85rem;
+      line-height: 1.6;
+    }
+
+    .commands-empty {
+      display: none;
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--text-muted, #aaa);
+      border: 1px dashed rgba(255,255,255,.2);
+      border-radius: 14px;
+    }
+
+    .commands-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .commands-footer a {
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .commands-page {
+        padding: 32px 16px;
+      }
+
+      .commands-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<main class="commands-page">
+
+  <header class="commands-hero">
+    <a href="/" style="text-decoration:none">✦ Lyrix</a>
+
+    <h1 class="gradient-text-animated">LyrixBot Commands</h1>
+
+    <p>
+      Explore the <%= commands.length %> slash commands of LyrixBot, the Discord bot
+      for moderation, tickets, applications, staff management, rewards, community tools and Quran features.
+      Browse by category or search for a specific command.
+    </p>
+  </header>
+
+  <section aria-label="Command directory">
+
+    <div class="commands-toolbar">
+      <input
+        id="commandSearch"
+        class="commands-search"
+        type="search"
+        placeholder="Search commands..."
+        aria-label="Search commands"
+        autocomplete="off"
+      >
+
+      <select id="categoryFilter" class="commands-filter" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <% groups.forEach(group => { %>
+          <option value="<%= group.slug %>"><%= group.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <p class="commands-summary" aria-live="polite">
+      Showing <strong id="visibleCount"><%= commands.length %></strong>
+      of <strong><%= commands.length %></strong> commands
+    </p>
+
+    <div id="commandsContainer">
+      <% groups.forEach(group => { %>
+        <section class="commands-group" id="<%= group.slug %>" data-group="<%= group.slug %>">
+          <h2><%= group.name %></h2>
+
+          <div class="commands-grid">
+            <% group.commands.forEach(command => { %>
+              <article
+                class="command-card"
+                data-name="<%= command.name.toLowerCase() %>"
+                data-desc="<%= (command.description || '').toLowerCase() %>"
+                data-category="<%= group.slug %>"
+              >
+                <span class="command-name">/<%= command.name %></span>
+                <% if (command.description) { %>
+                  <span class="command-desc"><%= command.description %></span>
+                <% } %>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+      <% }) %>
+    </div>
+
+    <div id="commandsEmpty" class="commands-empty">
+      No commands found. Try another search.
+    </div>
+
+  </section>
+
+  <section class="card glass" style="margin-top:35px">
+    <h2>About LyrixBot</h2>
+    <p>
+      LyrixBot is a Discord bot with a web dashboard for moderation,
+      server management, tickets, automation and community tools.
+    </p>
+    <p>
+      <a href="/about">Learn more about LyrixBot</a>
+    </p>
+    <p>
+      Feature guides:
+      <a href="/features/moderation">Moderation</a> ·
+      <a href="/features/tickets">Tickets &amp; Applications</a> ·
+      <a href="/features/staff-management">Staff Management</a> ·
+      <a href="/features/quran">Quran &amp; Islamic Tools</a> ·
+      <a href="/features/protection">AutoMod &amp; Protection</a> ·
+      <a href="/features/automation">Automation</a> ·
+      <a href="/features/community">Community Tools</a> ·
+      <a href="/features/rewards">Rewards &amp; Progress</a>
+    </p>
+    <p>
+      <a href="<%= locals.inviteUrl %>"
+         target="_blank" rel="noopener noreferrer">
+        Add LyrixBot to Discord
+      </a>
+    </p>
+  </section>
+
+  <footer class="commands-footer">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/contact">Contact</a>
+  </footer>
+
+  <p class="text-center text-muted" style="margin-top:25px">
+    © <%= new Date().getFullYear() %> LyrixBot
+  </p>
+
+</main>
+
+<script>
+(() => {
+  const search = document.getElementById('commandSearch');
+  const filter = document.getElementById('categoryFilter');
+  const cards = [...document.querySelectorAll('.command-card')];
+  const groups = [...document.querySelectorAll('.commands-group')];
+  const count = document.getElementById('visibleCount');
+  const empty = document.getElementById('commandsEmpty');
+
+  function updateCommands() {
+    const query = search.value.trim().toLowerCase().replace(/^\//, '');
+    const selectedCategory = filter.value;
+    let visible = 0;
+
+    cards.forEach(card => {
+      const matchesText =
+        card.dataset.name.includes(query) ||
+        (card.dataset.desc || '').includes(query);
+      const matchesCategory =
+        selectedCategory === 'all' ||
+        card.dataset.category === selectedCategory;
+
+      const show = matchesText && matchesCategory;
+      card.hidden = !show;
+
+      if (show) visible++;
+    });
+
+    groups.forEach(group => {
+      const hasVisible = [...group.querySelectorAll('.command-card')]
+        .some(card => !card.hidden);
+
+      group.hidden = !hasVisible;
+    });
+
+    count.textContent = visible;
+    empty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  search.addEventListener('input', updateCommands);
+  filter.addEventListener('change', updateCommands);
+})();
+</script>
+
+<%- include('../partials/public-studio') %>
+</body>
+</html>

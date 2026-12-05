@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">💳 <%= t('admin.paymentGateways.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.paymentGateways.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">🅿️ PayPal</h3>
+  <p class="text-muted text-sm"><%- t('admin.paymentGateways.paypalHelp') %></p>
+
+  <div class="card" style="background:var(--hover-tint);padding:10px 14px;margin:10px 0">
+    <span class="text-sm block"><%= t('admin.paymentGateways.webhookUrlLabel') %></span>
+    <code class="block break-all mt-1"><%= webhookUrl %></code>
+    <p class="text-muted text-sm mt-1"><%= t('admin.paymentGateways.webhookUrlHelp') %></p>
+  </div>
+
+  <form method="POST" action="/admin/payment-gateways/paypal">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="pp-client-id">Client ID</label>
+        <input type="text" id="pp-client-id" name="client_id" value="<%= gateway.client_id || '' %>" autocomplete="off">
+      </div>
+      <div>
+        <label for="pp-client-secret">Client Secret</label>
+        <input type="password" id="pp-client-secret" name="client_secret" placeholder="<%= gateway.client_secret ? t('admin.paymentGateways.secretUnchangedPlaceholder') : '' %>" autocomplete="off">
+      </div>
+    </div>
+    <div class="grid grid-2 mt-3">
+      <div>
+        <label for="pp-webhook-id"><%= t('admin.paymentGateways.webhookIdLabel') %></label>
+        <input type="text" id="pp-webhook-id" name="webhook_id" value="<%= gateway.webhook_id || '' %>" autocomplete="off">
+      </div>
+      <div>
+        <label for="pp-mode"><%= t('admin.paymentGateways.modeLabel') %></label>
+        <select id="pp-mode" name="mode">
+          <option value="live" <%= gateway.mode !== 'sandbox' ? 'selected' : '' %>><%= t('admin.paymentGateways.modeLive') %></option>
+          <option value="sandbox" <%= gateway.mode === 'sandbox' ? 'selected' : '' %>><%= t('admin.paymentGateways.modeSandbox') %></option>
+        </select>
+      </div>
+    </div>
+    <label class="mt-3 flex items-center gap-2">
+      <input type="checkbox" name="enabled" <%= gateway.enabled ? 'checked' : '' %> class="w-auto">
+      <%= t('admin.paymentGateways.enabledLabel') %>
+    </label>
+    <button class="btn primary mt-3" type="submit"><%= t('common.save') %></button>
+  </form>
+
+  <form method="POST" action="/admin/payment-gateways/paypal/test" class="mt-3">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn" type="submit">🔌 <%= t('admin.paymentGateways.testBtn') %></button>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

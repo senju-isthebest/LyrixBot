@@ -1,0 +1,148 @@
+<p class="text-muted text-sm">
+  <%- t('admin.automodCustom.intro') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.automodCustom.addRuleTitle') %></h3>
+  <form method="POST" action="/admin/automod-custom/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label for="ruleTypeSelect"><%= t('admin.automodCustom.ruleTypeLabel') %></label>
+    <select name="rule_type" id="ruleTypeSelect" onchange="updateHint()">
+      <% Object.keys(ruleTypes).forEach(function(key) { %>
+        <option value="<%= key %>"><%= ruleTypes[key].label %></option>
+      <% }); %>
+    </select>
+
+    <label id="configLabel" for="configInput"><%= t('admin.automodCustom.valueLabel') %></label>
+    <input type="text" name="config_value" id="configInput" placeholder="">
+
+    <div id="matchModeBox">
+      <label for="ac-match-mode"><%= t('admin.automodCustom.matchModeLabel') %></label>
+      <select id="ac-match-mode" name="match_mode">
+        <option value="contains"><%= t('admin.automodCustom.matchContains') %></option>
+        <option value="whole"><%= t('admin.automodCustom.matchWhole') %></option>
+      </select>
+    </div>
+
+    <div id="shortenerBox">
+      <label class="flex items-center gap-2"><input type="checkbox" name="block_shorteners" class="w-auto"> <%= t('admin.automodCustom.blockShorteners') %></label>
+    </div>
+
+    <div class="grid grid-2 gap-2">
+      <div>
+        <label for="ac-channel-mode"><%= t('admin.automodCustom.scopeLabel') %></label>
+        <select id="ac-channel-mode" name="channel_mode">
+          <option value="all"><%= t('admin.automodCustom.scopeAll') %></option>
+          <option value="include"><%= t('admin.automodCustom.scopeInclude') %></option>
+          <option value="exclude"><%= t('admin.automodCustom.scopeExclude') %></option>
+        </select>
+      </div>
+      <div>
+        <label for="ac-channel-ids"><%= t('admin.automodCustom.scopeChannelsLabel') %></label>
+        <input type="text" id="ac-channel-ids" name="channel_ids" placeholder="<%= t('admin.automodCustom.exemptRolesPlaceholder') %>">
+      </div>
+    </div>
+
+    <div class="grid grid-2 gap-2" >
+      <div>
+        <label for="ac-action"><%= t('admin.automodCustom.actionLabel') %></label>
+        <select id="ac-action" name="action">
+          <option value="delete"><%= t('admin.automodCustom.actionDeleteOnly') %></option>
+          <option value="warn"><%= t('admin.automodCustom.actionWarn') %></option>
+          <option value="timeout"><%= t('admin.automodCustom.actionTimeout') %></option>
+        </select>
+      </div>
+      <div>
+        <label for="ac-timeout-minutes"><%= t('admin.automodCustom.timeoutDurationLabel') %></label>
+        <input type="number" id="ac-timeout-minutes" name="timeout_minutes" value="10" min="1">
+      </div>
+    </div>
+
+    <label for="ac-exempt-roles"><%= t('admin.automodCustom.exemptRolesLabel') %></label>
+    <input type="text" id="ac-exempt-roles" name="exempt_role_ids" placeholder="<%= t('admin.automodCustom.exemptRolesPlaceholder') %>">
+
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.automodCustom.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.automodCustom.thType') %></th><th scope="col"><%= t('admin.automodCustom.thConfig') %></th><th scope="col"><%= t('admin.automodCustom.thAction') %></th><th scope="col"><%= t('admin.automodCustom.thHits') %></th><th scope="col"><%= t('admin.automodCustom.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% rules.forEach(function(r) { %>
+        <tr>
+          <td><%= ruleTypes[r.rule_type]?.label || r.rule_type %></td>
+          <td class="text-xs">
+            <% if (r.config.words) { %><%= r.config.words.join(', ') %><% } %>
+            <% if (r.config.words) { %><span class="badge"><%= r.config.matchMode === 'whole' ? t('admin.automodCustom.matchWhole') : t('admin.automodCustom.matchContains') %></span><% } %>
+            <% if (r.config.threshold) { %><%= r.config.threshold %><% } %>
+            <% if (r.config.pattern) { %><code><%= r.config.pattern %></code><% } %>
+            <% if (r.config.allowedDomains) { %><%= r.config.allowedDomains.join(', ') %><% } %>
+            <% if (r.config.blockedDomains && r.config.blockedDomains.length) { %><%= r.config.blockedDomains.join(', ') %><% } %>
+            <% if (r.config.channelMode === 'include' || r.config.channelMode === 'exclude') { %>
+              <div class="text-muted text-xs"><%= r.config.channelMode === 'include' ? t('admin.automodCustom.scopeInclude') : t('admin.automodCustom.scopeExclude') %>: <%= (r.config.channelIds || []).join(', ') %></div>
+            <% } %>
+          </td>
+          <td><%= r.action === 'warn' ? t('admin.automodCustom.actionWarnBadge') : r.action === 'timeout' ? `${t('admin.automodCustom.actionTimeoutBadge')} (${Math.round((r.timeout_ms||0)/60000)}m)` : t('admin.automodCustom.actionDeleteBadge') %></td>
+          <td class="text-sm"><%= r.hit_count || 0 %><% if (r.last_hit_at) { %><div class="text-muted text-xs"><%= r.last_hit_at %></div><% } %></td>
+          <td>
+            <button class="btn small <%= r.enabled ? 'success' : 'danger' %>" onclick="toggleCustomRule(<%= r.id %>, this)">
+              <%= r.enabled ? t('admin.commands.enabled') : t('admin.commands.disabled') %>
+            </button>
+          </td>
+          <td>
+            <form method="POST" action="/admin/automod-custom/<%= r.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.automodCustom.confirmDeleteRule') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (rules.length === 0) { %><tr><td colspan="6" class="text-muted"><%= t('admin.automodCustom.noRulesYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const customCsrf = document.querySelector('meta[name="csrf-token"]').content;
+const hints = {
+  banned_words: '<%= t('admin.automodCustom.hintWords') %>',
+  invite_links: null,
+  emoji_spam: '<%= t('admin.automodCustom.hintEmojiSpam') %>',
+  zalgo_text: '<%= t('admin.automodCustom.hintZalgo') %>',
+  newline_spam: '<%= t('admin.automodCustom.hintNewlineSpam') %>',
+  message_flood: '<%= t('admin.automodCustom.hintMessageFlood') %>',
+  link_allowlist: '<%= t('admin.automodCustom.hintLinkAllowlist') %>',
+  scam_links: '<%= t('admin.automodCustom.hintScamLinks') %>',
+  caps_spam: '<%= t('admin.automodCustom.hintCapsSpam') %>',
+  mention_spam: '<%= t('admin.automodCustom.hintMentionSpam') %>',
+  repeated_spam: '<%= t('admin.automodCustom.hintRepeatedSpam') %>',
+  regex_match: '<%= t('admin.automodCustom.hintRegex') %>',
+};
+
+function updateHint() {
+  const type = document.getElementById('ruleTypeSelect').value;
+  const input = document.getElementById('configInput');
+  const label = document.getElementById('configLabel');
+  const hint = hints[type];
+  document.getElementById('matchModeBox').style.display = type === 'banned_words' ? '' : 'none';
+  document.getElementById('shortenerBox').style.display = type === 'scam_links' ? '' : 'none';
+  if (hint === null) {
+    input.style.display = 'none';
+    label.style.display = 'none';
+  } else {
+    input.style.display = '';
+    label.style.display = '';
+    input.placeholder = hint;
+  }
+}
+updateHint();
+
+async function toggleCustomRule(id, btn) {
+  const res = await fetch(`/admin/automod-custom/${id}/toggle`, { method: 'POST', headers: { 'X-CSRF-Token': customCsrf } });
+  const data = await res.json();
+  btn.textContent = data.enabled ? '<%= t("admin.commands.enabled") %>' : '<%= t("admin.commands.disabled") %>';
+  btn.className = 'btn small ' + (data.enabled ? 'success' : 'danger');
+}
+</script>

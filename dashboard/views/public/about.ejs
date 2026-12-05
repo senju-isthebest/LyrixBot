@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+
+  <title>About LyrixBot | Discord Bot & Server Management</title>
+
+  <meta name="description" content="Meet LyrixBot, a Discord bot and web dashboard for server management, moderation, ticket systems, automation and staff activity tracking.">
+
+  <meta name="application-name" content="LyrixBot">
+  <meta name="author" content="LyrixBot">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="<%= locals.baseUrl %>/about">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LyrixBot">
+  <meta property="og:title" content="About LyrixBot | Discord Bot">
+  <meta property="og:description" content="Discover LyrixBot, a Discord bot with a web dashboard for moderation, tickets, automation and server management.">
+  <meta property="og:url" content="<%= locals.baseUrl %>/about">
+  <meta property="og:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About LyrixBot">
+  <meta name="twitter:description" content="Discover the tools and features behind LyrixBot.">
+  <meta name="twitter:image" content="<%= locals.baseUrl %>/icons/lyrix-og.png">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": "<%= locals.baseUrl %>/about#webpage",
+    "name": "About LyrixBot",
+    "description": "Learn about LyrixBot, a Discord bot and web dashboard for server management, moderation, ticket management, automation and staff activity tracking.",
+    "url": "<%= locals.baseUrl %>/about",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "<%= locals.baseUrl %>/#website"
+    },
+    "about": {
+      "@id": "<%= locals.baseUrl %>/#software"
+    },
+    "mainEntity": {
+      "@id": "<%= locals.baseUrl %>/#software"
+    }
+  }
+  </script>
+
+  <%- include('../partials/public-head') %>
+</head>
+
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<main class="mw-520 mx-auto pad-page" style="max-width:850px">
+
+  <div class="text-center mb-6">
+    <a href="/" style="text-decoration:none">✦ Lyrix</a>
+
+    <h1 class="gradient-text-animated" style="font-size:2rem;font-weight:900;margin-top:20px">
+      About LyrixBot
+    </h1>
+
+    <p class="text-muted">
+      A smarter way to manage your Discord communities.
+    </p>
+  </div>
+
+  <section class="card glass">
+    <h2>What is LyrixBot?</h2>
+
+    <p>
+      <strong>LyrixBot</strong> is a Discord bot with a dedicated web dashboard,
+      built to help Discord server owners and staff manage their communities
+      through a collection of integrated server management tools.
+    </p>
+
+    <p>
+      Also known by its shorter interface name, <strong>Lyrix</strong>,
+      LyrixBot brings moderation, ticket management, automation and
+      staff activity tools together in one platform.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>LyrixBot Features</h2>
+
+    <ul>
+      <li>Discord server moderation and management tools.</li>
+      <li>Ticket creation, management and transcript workflows.</li>
+      <li>Automation features for Discord communities.</li>
+      <li>Staff activity tracking, including message counts and points.</li>
+      <li>A web dashboard for managing supported server settings.</li>
+      <li>Multi-server management through one dashboard.</li>
+    </ul>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>Discord Bot and Web Dashboard</h2>
+
+    <p>
+      LyrixBot combines Discord-based tools with a web dashboard
+      to make everyday server administration more organized.
+      Server owners can access supported management features
+      through the dashboard while their communities use the bot
+      directly inside Discord.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>Built for Discord Communities</h2>
+
+    <p>
+      LyrixBot is designed for communities that need practical
+      administration tools in one place. Its features focus on
+      moderation, support workflows, automation and staff
+      activity organization.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>Explore LyrixBot</h2>
+
+    <p>
+      <a href="/">Visit the official LyrixBot website</a>
+    </p>
+
+    <p>
+      <a href="/commands">Explore all LyrixBot commands</a>
+    </p>
+
+    <p>
+      <a href="<%= locals.inviteUrl %>"
+         target="_blank" rel="noopener noreferrer">
+        Add LyrixBot to Discord
+      </a>
+    </p>
+
+    <p>
+      <a href="/auth/discord">Open the dashboard</a>
+    </p>
+
+    <% if (locals.supportUrl) { %>
+    <p>
+      <a href="<%= locals.supportUrl %>"
+         target="_blank" rel="noopener noreferrer">
+        Join the support server
+      </a>
+    </p>
+    <% } %>
+
+    <p><a href="/privacy">Read our Privacy Policy</a></p>
+    <p><a href="/terms">Read our Terms of Service</a></p>
+    <p><a href="/contact">Contact and support</a></p>
+  </section>
+
+  <p class="text-center text-muted" style="margin-top:24px">
+    © <%= new Date().getFullYear() %> LyrixBot
+  </p>
+
+</main>
+
+<%- include('../partials/public-studio') %>
+</body>
+</html>

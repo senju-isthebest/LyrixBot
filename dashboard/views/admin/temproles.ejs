@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">⏱️ <%= t('nav.temproles') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.temproles.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.temproles.thMember') %></th><th scope="col"><%= t('admin.temproles.thRole') %></th><th scope="col"><%= t('admin.temproles.thExpires') %></th><th scope="col"><%= t('admin.temproles.thGrantedBy') %></th></tr></thead>
+    <tbody>
+      <% tempRoles.forEach(function(tr) { %>
+        <tr>
+          <td>&lt;@<%= tr.user_id %>&gt;</td>
+          <td>&lt;@&<%= tr.role_id %>&gt;</td>
+          <td class="text-muted text-sm"><%= new Date(tr.expires_at).toLocaleString(lang) %></td>
+          <td><%= tr.granted_by ? '<@' + tr.granted_by + '>' : '—' %></td>
+        </tr>
+      <% }); %>
+      <% if (tempRoles.length === 0) { %><tr><td colspan="4" class="text-muted"><%= t('admin.temproles.noneActive') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

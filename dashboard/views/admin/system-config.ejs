@@ -1,0 +1,120 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">⚙️ <%= t('admin.systemConfig.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.systemConfig.intro') %>
+</p>
+
+<form method="POST" action="/admin/system-config/save">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <% manifest.forEach(function(group) { %>
+    <div class="card glass">
+      <h3 class="card-title"><%= group.groupEmoji %> <%= t('admin.systemConfig.group.' + group.groupKey) %></h3>
+      <div class="grid grid-2">
+        <% group.fields.forEach(function(field) { %>
+          <% const eff = effective[field.key]; %>
+          <div>
+            <label <% if (field.type !== 'boolean') { %>for="<%= field.key %>"<% } %>>
+              <%= t('admin.systemConfig.field.' + field.key) %>
+              <% if (eff.isOverridden) { %><span class="badge on fs-65"><%= t('admin.systemConfig.customBadge') %></span><% } %>
+            </label>
+            <% if (field.type === 'roleList') { %>
+              <% if (roles) { %>
+                <select id="<%= field.key %>" name="<%= field.key %>" multiple size="5" class="role-multiselect">
+                  <% roles.forEach(function(r) { %>
+                    <option value="<%= r.id %>" <%= (Array.isArray(eff.value) && eff.value.includes(r.id)) ? 'selected' : '' %>>
+                      <%= r.name %>
+                    </option>
+                  <% }) %>
+                </select>
+                <span class="text-muted text-xs">Ctrl/Cmd+click to select multiple roles.</span>
+              <% } else { %>
+                <input type="text" id="<%= field.key %>" name="<%= field.key %>"
+                  value="<%= Array.isArray(eff.value) ? eff.value.join(', ') : (eff.value || '') %>"
+                  placeholder="<%= t('admin.systemConfig.roleListPlaceholder') %>">
+                <span class="text-muted text-xs">Couldn't load this server's roles — enter role IDs directly.</span>
+              <% } %>
+            <% } else if (field.type === 'channelList') { %>
+              <% if (channels) { %>
+                <select id="<%= field.key %>" name="<%= field.key %>" multiple size="5" class="role-multiselect">
+                  <% channels.forEach(function(c) { %>
+                    <option value="<%= c.id %>" <%= (Array.isArray(eff.value) && eff.value.includes(c.id)) ? 'selected' : '' %>>
+                      #<%= c.name %>
+                    </option>
+                  <% }) %>
+                </select>
+                <span class="text-muted text-xs">Ctrl/Cmd+click to select multiple channels.</span>
+              <% } else { %>
+                <input type="text" id="<%= field.key %>" name="<%= field.key %>"
+                  value="<%= Array.isArray(eff.value) ? eff.value.join(', ') : (eff.value || '') %>"
+                  placeholder="<%= t('admin.systemConfig.roleListPlaceholder') %>">
+              <% } %>
+            <% } else if (field.type === 'role') { %>
+              <% if (roles) { %>
+                <select id="<%= field.key %>" name="<%= field.key %>">
+                  <option value="">— <%= t('admin.systemConfig.defaultLabel') %> —</option>
+                  <% roles.forEach(function(r) { %>
+                    <option value="<%= r.id %>" <%= eff.value === r.id ? 'selected' : '' %>><%= r.name %></option>
+                  <% }) %>
+                </select>
+              <% } else { %>
+                <input type="text" id="<%= field.key %>" name="<%= field.key %>" value="<%= eff.value || '' %>" placeholder="<%= t('admin.systemConfig.idPlaceholder') %>">
+                <span class="text-muted text-xs">Couldn't load this server's roles — enter a role ID directly.</span>
+              <% } %>
+            <% } else if (field.type === 'channel') { %>
+              <% if (channels) { %>
+                <select id="<%= field.key %>" name="<%= field.key %>">
+                  <option value="">— <%= t('admin.systemConfig.defaultLabel') %> —</option>
+                  <% channels.forEach(function(c) { %>
+                    <option value="<%= c.id %>" <%= eff.value === c.id ? 'selected' : '' %>>#<%= c.name %></option>
+                  <% }) %>
+                </select>
+              <% } else { %>
+                <input type="text" id="<%= field.key %>" name="<%= field.key %>" value="<%= eff.value || '' %>" placeholder="<%= t('admin.systemConfig.idPlaceholder') %>">
+                <span class="text-muted text-xs">Couldn't load this server's channels — enter a channel ID directly.</span>
+              <% } %>
+            <% } else if (field.type === 'number') { %>
+              <input type="number" id="<%= field.key %>" name="<%= field.key %>" value="<%= eff.value ?? '' %>"
+                <% if (field.min !== undefined) { %>min="<%= field.min %>"<% } %>
+                <% if (field.max !== undefined) { %>max="<%= field.max %>"<% } %>
+                <% if (field.integer) { %>step="1"<% } %>>
+            <% } else if (field.type === 'select') { %>
+              <select id="<%= field.key %>" name="<%= field.key %>">
+                <% (field.options || []).forEach(function(opt) { %>
+                  <option value="<%= opt %>" <%= (eff.value || eff.default) === opt ? 'selected' : '' %>><%= field.key === 'BOT_LANGUAGE' ? (opt === 'auto' ? t('admin.systemConfig.option.auto') : ((typeof languageNames !== 'undefined' && languageNames[opt]) || opt)) : opt %></option>
+                <% }); %>
+              </select>
+            <% } else if (field.type === 'boolean') { %>
+              <input type="hidden" name="<%= field.key %>_present" value="1">
+              <label class="flex items-center gap-6 fw-normal">
+                <input type="checkbox" name="<%= field.key %>" value="1" <%= eff.value ? 'checked' : '' %>>
+                <%= t('admin.systemConfig.enabledLabel') %>
+              </label>
+            <% } else { %>
+              <input type="text" id="<%= field.key %>" name="<%= field.key %>" value="<%= eff.value || '' %>" placeholder="<%= t('admin.systemConfig.idPlaceholder') %>">
+            <% } %>
+            <div class="flex justify-between items-center mt-1">
+              <span class="text-2xs text-muted">
+                <%= t('admin.systemConfig.defaultLabel') %>: <%= Array.isArray(eff.default) ? (eff.default.join(', ') || '—') : (eff.default || '—') %>
+              </span>
+              <% if (eff.isOverridden) { %>
+                <button class="btn small danger" type="submit" formaction="/admin/system-config/<%= field.key %>/reset" formnovalidate><%= t('admin.systemConfig.resetBtn') %></button>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  <% }); %>
+
+  <div class="card glass flex justify-end" >
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </div>
+</form>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,302 @@
+{
+  "absence": {
+    "description": "Système de suivi des absences du staff"
+  },
+  "achievements": {
+    "description": "Voir vos succès ou ceux d'un autre membre"
+  },
+  "addpoints": {
+    "description": "Ajouter des points à un membre du staff"
+  },
+  "afk": {
+    "description": "Passer en AFK — le bot répond automatiquement aux mentions"
+  },
+  "appeal-review": {
+    "description": "Examiner les demandes d'appel de bannissement"
+  },
+  "apply-blacklist": {
+    "description": "Gérer la liste noire du système de candidatures"
+  },
+  "apply-publish": {
+    "description": "Publier l'annonce périodique des nouveaux candidats acceptés"
+  },
+  "apply-toggle": {
+    "description": "Ouvrir ou fermer les candidatures"
+  },
+  "result": {
+    "description": "Accepter ou refuser une candidature"
+  },
+  "setup-apply": {
+    "description": "Envoyer le panneau de candidature dans un salon"
+  },
+  "autoresponder": {
+    "description": "Gérer les réponses automatiques"
+  },
+  "birthday": {
+    "description": "Votre anniversaire"
+  },
+  "points-bonus-status": {
+    "description": "Afficher l'état du multiplicateur de points actuel"
+  },
+  "points-bonus-stop": {
+    "description": "Arrêter immédiatement le multiplicateur de points actuel"
+  },
+  "points-bonus": {
+    "description": "Activer ou planifier un multiplicateur de points temporaire"
+  },
+  "case": {
+    "description": "Voir et modifier les dossiers de modération unifiés"
+  },
+  "confess": {
+    "description": "Envoyer une confession anonyme au serveur"
+  },
+  "daily": {
+    "description": "Récupérer votre récompense quotidienne et garder votre série"
+  },
+  "demote": {
+    "description": "Rétrograder un membre du staff d'un rang"
+  },
+  "giveaway": {
+    "description": "Gérer les concours"
+  },
+  "help": {
+    "description": "Liste de toutes les commandes du bot"
+  },
+  "invites": {
+    "description": "Afficher le nombre d'invitations"
+  },
+  "azkar": {
+    "description": "Afficher un dhikr ou une invocation au hasard"
+  },
+  "list-reciters": {
+    "description": "Lister tous les récitateurs disponibles avec leurs détails"
+  },
+  "play-quran": {
+    "description": "Lire une sourate avec la voix d'un récitateur célèbre"
+  },
+  "prayer": {
+    "description": "Afficher les horaires de prière de n'importe quelle ville"
+  },
+  "quran-queue": {
+    "description": "Gérer la file de récitation"
+  },
+  "quran-skip": {
+    "description": "Passer la sourate en cours et lire la suivante de la file"
+  },
+  "quran-stop": {
+    "description": "Arrêter la récitation et quitter le salon vocal"
+  },
+  "quran": {
+    "description": "Afficher un verset du Coran avec son tafsir"
+  },
+  "radio": {
+    "description": "Ouvrir le panneau de contrôle de la radio du Saint Coran"
+  },
+  "setup-islamic": {
+    "description": "Configurer les fonctions islamiques (radio, azkar, adhan)"
+  },
+  "leaderboard": {
+    "description": "Classement de tout le staff par points"
+  },
+  "levelroles": {
+    "description": "Gérer les rôles de récompense automatiques selon les points"
+  },
+  "ban": {
+    "description": "Bannir un membre du serveur"
+  },
+  "kick": {
+    "description": "Expulser un membre du serveur"
+  },
+  "purge": {
+    "description": "Supprimer plusieurs messages du salon d'un coup"
+  },
+  "timeout": {
+    "description": "Mettre un membre en timeout"
+  },
+  "unban": {
+    "description": "Débannir un compte"
+  },
+  "untimeout": {
+    "description": "Retirer le timeout d'un membre"
+  },
+  "warn": {
+    "description": "Avertir un membre"
+  },
+  "warnings": {
+    "description": "Gérer les avertissements des membres"
+  },
+  "note": {
+    "description": "Notes privées du staff sur un membre (invisibles pour lui)"
+  },
+  "points": {
+    "description": "Voir vos points ou ceux d'un autre membre du staff"
+  },
+  "poll": {
+    "description": "Créer un sondage"
+  },
+  "profile": {
+    "description": "Voir votre profil ou celui d'un autre membre du staff"
+  },
+  "quests": {
+    "description": "Votre progression des quêtes quotidiennes"
+  },
+  "rank": {
+    "description": "Votre carte de rang visuelle"
+  },
+  "reaction-roles": {
+    "description": "Gérer les rôles par réaction"
+  },
+  "redeem-admin": {
+    "description": "Gérer les codes d'échange"
+  },
+  "redeem": {
+    "description": "Utiliser un code de points"
+  },
+  "remind": {
+    "description": "Demander au bot de vous rappeler quelque chose plus tard"
+  },
+  "removepoints": {
+    "description": "Retirer des points à un membre du staff"
+  },
+  "request-promotion": {
+    "description": "Demander une promotion si vous êtes éligible"
+  },
+  "resetpoints": {
+    "description": "Réinitialiser entièrement les points d'un membre du staff"
+  },
+  "season": {
+    "description": "Gérer les saisons (classements saisonniers)"
+  },
+  "server-backup": {
+    "description": "Sauvegarder la structure du serveur (rôles et salons) en cas d'urgence"
+  },
+  "setpoints": {
+    "description": "Définir un nombre précis de points pour un membre du staff"
+  },
+  "settings": {
+    "description": "Vos paramètres personnels avec le bot"
+  },
+  "setup-ticket-departments": {
+    "description": "Gérer les départements de tickets (support, signalements, partenariats…)"
+  },
+  "setup-tickets": {
+    "description": "Envoyer le panneau d'ouverture de tickets"
+  },
+  "setup-verification": {
+    "description": "Configurer le portail de vérification des nouveaux membres"
+  },
+  "shop": {
+    "description": "Parcourir la boutique du serveur"
+  },
+  "snipe": {
+    "description": "Afficher le dernier message supprimé de ce salon"
+  },
+  "suggest": {
+    "description": "Soumettre une suggestion pour améliorer le serveur"
+  },
+  "suggestion": {
+    "description": "Gérer une suggestion"
+  },
+  "tag": {
+    "description": "Réponses prédéfinies pour accélérer les réponses aux tickets"
+  },
+  "temprole": {
+    "description": "Gérer les rôles temporaires"
+  },
+  "ticket": {
+    "description": "Gérer le ticket (pour le staff des tickets)"
+  },
+  "ticketstaff": {
+    "description": "Gérer les membres du staff des tickets (accès individuel sans rôle)"
+  },
+  "translate": {
+    "description": "Traduire un texte"
+  },
+  "watchlist": {
+    "description": "Liste de surveillance des membres suspects"
+  },
+  "settings.dm.state#on": {
+    "name": "Activer"
+  },
+  "settings.dm.state#off": {
+    "name": "Désactiver"
+  },
+  "apply-toggle.state#open": {
+    "name": "Ouvrir"
+  },
+  "apply-toggle.state#close": {
+    "name": "Fermer"
+  },
+  "result.decision#accept": {
+    "name": "Accepter le membre"
+  },
+  "result.decision#reject": {
+    "name": "Refuser le membre"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "Contient"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Correspondance exacte"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Basse"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Normale"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 Haute"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Urgente"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Hafs d'après Asim"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Warsh d'après Nafi"
+  },
+  "list-reciters.filter#all": {
+    "name": "Tous"
+  },
+  "azkar.category#all": {
+    "name": "Tous"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Adhkar du matin"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Adhkar du soir"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Adhkar du coucher"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Adhkar du réveil"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Adhkar après la prière"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Demande de pardon"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Invocation contre l'inquiétude et la tristesse"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Invocation de voyage"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Invocation avant le repas"
+  },
+  "settings.language": {
+    "description": "Choisissez la langue des réponses du bot"
+  },
+  "settings.language.language": {
+    "description": "Langue"
+  },
+  "settings.language.language#default": {
+    "name": "Par défaut du serveur"
+  }
+}

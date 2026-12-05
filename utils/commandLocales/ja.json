@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "スタッフ欠勤の管理システム"
+  },
+  "achievements": {
+    "description": "自分または他のメンバーの実績を表示"
+  },
+  "addpoints": {
+    "description": "スタッフにポイントを追加"
+  },
+  "afk": {
+    "description": "AFK状態に設定 — メンションにボットが自動返信します"
+  },
+  "appeal-review": {
+    "description": "BAN異議申し立てを審査"
+  },
+  "apply-blacklist": {
+    "description": "応募システムのブラックリストを管理"
+  },
+  "apply-publish": {
+    "description": "新たに承認された応募者の定期告知を公開"
+  },
+  "apply-toggle": {
+    "description": "応募の受付を開始または終了"
+  },
+  "result": {
+    "description": "応募を承認または却下"
+  },
+  "setup-apply": {
+    "description": "応募パネルをチャンネルに送信"
+  },
+  "autoresponder": {
+    "description": "自動応答を管理"
+  },
+  "birthday": {
+    "description": "あなたの誕生日"
+  },
+  "points-bonus-status": {
+    "description": "現在のポイント倍率の状態を表示"
+  },
+  "points-bonus-stop": {
+    "description": "現在のポイント倍率を今すぐ停止"
+  },
+  "points-bonus": {
+    "description": "一時的なポイント倍率を有効化またはスケジュール"
+  },
+  "case": {
+    "description": "統合されたモデレーションケースの表示・編集"
+  },
+  "confess": {
+    "description": "サーバーに匿名の告白を送信"
+  },
+  "daily": {
+    "description": "デイリー報酬を受け取り連続記録を維持"
+  },
+  "demote": {
+    "description": "スタッフを1ランク降格"
+  },
+  "giveaway": {
+    "description": "プレゼント企画を管理"
+  },
+  "help": {
+    "description": "ボットの全コマンド一覧"
+  },
+  "invites": {
+    "description": "招待数を表示"
+  },
+  "azkar": {
+    "description": "ランダムなズィクルまたはドゥアーを表示"
+  },
+  "list-reciters": {
+    "description": "利用可能な朗誦者の一覧と詳細を表示"
+  },
+  "play-quran": {
+    "description": "有名な朗誦者の声でスーラを再生"
+  },
+  "prayer": {
+    "description": "任意の都市の礼拝時刻を表示"
+  },
+  "quran-queue": {
+    "description": "朗誦キューを管理"
+  },
+  "quran-skip": {
+    "description": "現在のスーラをスキップしてキューの次へ"
+  },
+  "quran-stop": {
+    "description": "朗誦を停止してボイスチャンネルから退出"
+  },
+  "quran": {
+    "description": "クルアーンの節とタフスィールを表示"
+  },
+  "radio": {
+    "description": "聖クルアーンラジオの操作パネルを開く"
+  },
+  "setup-islamic": {
+    "description": "イスラム機能を設定（ラジオ、アズカール、アザーン）"
+  },
+  "leaderboard": {
+    "description": "ポイント順の全スタッフランキング"
+  },
+  "levelroles": {
+    "description": "ポイント到達時の自動報酬ロールを管理"
+  },
+  "ban": {
+    "description": "メンバーをサーバーからBAN"
+  },
+  "kick": {
+    "description": "メンバーをサーバーからキック"
+  },
+  "purge": {
+    "description": "チャンネルの複数メッセージを一括削除"
+  },
+  "timeout": {
+    "description": "メンバーをタイムアウト"
+  },
+  "unban": {
+    "description": "アカウントのBANを解除"
+  },
+  "untimeout": {
+    "description": "メンバーのタイムアウトを解除"
+  },
+  "warn": {
+    "description": "メンバーに警告"
+  },
+  "warnings": {
+    "description": "メンバーの警告を管理"
+  },
+  "note": {
+    "description": "メンバーに関するスタッフ用の非公開メモ（本人には非表示）"
+  },
+  "points": {
+    "description": "自分または他のスタッフのポイントを表示"
+  },
+  "poll": {
+    "description": "アンケートを作成"
+  },
+  "profile": {
+    "description": "自分または他のスタッフのプロフィールを表示"
+  },
+  "quests": {
+    "description": "デイリークエストの進捗"
+  },
+  "rank": {
+    "description": "ビジュアルランクカード"
+  },
+  "reaction-roles": {
+    "description": "リアクションロールを管理"
+  },
+  "redeem-admin": {
+    "description": "引き換えコードを管理"
+  },
+  "redeem": {
+    "description": "ポイントコードを引き換え"
+  },
+  "remind": {
+    "description": "しばらく後にボットがリマインドします"
+  },
+  "removepoints": {
+    "description": "スタッフのポイントを減らす"
+  },
+  "request-promotion": {
+    "description": "資格があれば昇格を申請"
+  },
+  "resetpoints": {
+    "description": "スタッフのポイントを完全にリセット"
+  },
+  "season": {
+    "description": "シーズン（シーズン別ランキング）を管理"
+  },
+  "server-backup": {
+    "description": "サーバー構成（ロールとチャンネル）の緊急用バックアップ"
+  },
+  "setpoints": {
+    "description": "スタッフのポイントを指定値に設定"
+  },
+  "settings": {
+    "description": "あなた個人のボット設定"
+  },
+  "setup-ticket-departments": {
+    "description": "チケット部門（サポート・通報・提携など）を管理"
+  },
+  "setup-tickets": {
+    "description": "チケット作成パネルを送信"
+  },
+  "setup-verification": {
+    "description": "新規メンバー向けの認証ゲートを設定"
+  },
+  "shop": {
+    "description": "サーバーショップを閲覧"
+  },
+  "snipe": {
+    "description": "このチャンネルで最後に削除されたメッセージを表示"
+  },
+  "suggest": {
+    "description": "サーバー改善の提案を送信"
+  },
+  "suggestion": {
+    "description": "提案を管理"
+  },
+  "tag": {
+    "description": "チケット返信を早める定型文"
+  },
+  "temprole": {
+    "description": "一時ロールを管理"
+  },
+  "ticket": {
+    "description": "チケットを管理（チケットスタッフ用）"
+  },
+  "ticketstaff": {
+    "description": "チケットスタッフを管理（ロール不要の個別アクセス）"
+  },
+  "translate": {
+    "description": "テキストを翻訳"
+  },
+  "watchlist": {
+    "description": "不審なメンバーのウォッチリスト"
+  },
+  "settings.language.language#default": {
+    "name": "サーバーのデフォルト"
+  }
+}

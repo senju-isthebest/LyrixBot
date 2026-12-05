@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+  <meta name="description" content="Need help with LyrixBot? Visit our official Discord support server to get assistance.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="<%= locals.baseUrl %>/contact">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Contact & Support - LyrixBot</title>
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<main class="mw-520 mx-auto pad-page" style="max-width:800px">
+  <div class="text-center mb-6">
+    <a href="/" style="text-decoration:none">✦ Lyrix</a>
+    <h1 class="gradient-text-animated" style="font-size:2rem;font-weight:900;margin-top:20px">
+      Contact & Support
+    </h1>
+    <p class="text-muted">
+      We're here to help with LyrixBot.
+    </p>
+  </div>
+
+  <section class="card glass text-center">
+    <div style="font-size:2.5rem;margin-bottom:12px">💬</div>
+    <% if (locals.supportUrl) { %>
+    <h2>Discord Support Server</h2>
+    <p>
+      For assistance, questions, bug reports or general
+      inquiries about LyrixBot, join our support server.
+    </p>
+
+    <a
+      class="btn primary"
+      href="<%= locals.supportUrl %>"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="display:inline-block;margin-top:14px"
+    >
+      Join Support Server →
+    </a>
+    <% } else { %>
+    <h2>Support</h2>
+    <p>Contact the administrators of this bot for assistance, questions or bug reports.</p>
+    <% } %>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>Before contacting support</h2>
+    <p>
+      When reporting an issue, try to include a clear
+      description of the problem and the LyrixBot feature
+      involved. Avoid sharing passwords, tokens or other
+      sensitive account information.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>Useful Links</h2>
+    <p><a href="/">Home</a></p>
+    <p><a href="/about">About LyrixBot</a></p>
+    <p><a href="/privacy">Privacy Policy</a></p>
+    <p><a href="/terms">Terms of Service</a></p>
+    <p><a href="/appeal">Ban Appeal</a></p>
+  </section>
+
+  <p class="text-center text-muted" style="margin-top:24px">
+    © <%= new Date().getFullYear() %> LyrixBot
+  </p>
+</main>
+
+<%- include('../partials/public-studio') %>
+</body>
+</html>

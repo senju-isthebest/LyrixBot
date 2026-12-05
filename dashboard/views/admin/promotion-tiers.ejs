@@ -1,0 +1,102 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">⬆️ <%= t('admin.promotionTiers.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.promotionTiers.intro') %></p>
+
+<% if (apiError) { %>
+  <div class="card glass callout-danger">
+    ⚠️ <%= apiError %>
+  </div>
+<% } %>
+
+<% if (rows.length === 0) { %>
+  <div class="card glass"><p class="text-muted"><%= t('admin.promotionTiers.noneYet') %></p></div>
+<% } %>
+
+<div class="card glass" style="padding:0">
+  <% rows.forEach(function(row, i) { %>
+    <form method="POST" action="/admin/promotion-tiers/<%= row.index %>/update"
+      class="grid grid-2" style="align-items:end; padding:16px; <%= i > 0 ? 'border-top:1px solid var(--border)' : '' %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="span-all flex items-center gap-2">
+        <span class="badge tabular">#<%= row.index + 1 %></span>
+        <% if (!row.roleName) { %><span class="badge off"><%= t('admin.promotionTiers.roleMissing') %></span><% } %>
+      </div>
+
+      <div>
+        <label for="tier-name-<%= row.index %>"><%= t('admin.promotionTiers.nameLabel') %></label>
+        <input type="text" id="tier-name-<%= row.index %>" name="name" value="<%= row.name %>" required>
+      </div>
+      <div>
+        <label for="tier-role-<%= row.index %>"><%= t('admin.promotionTiers.roleLabel') %></label>
+        <select id="tier-role-<%= row.index %>" name="role_id" required>
+          <% roles.forEach(function(r) { %>
+            <option value="<%= r.id %>" <%= String(r.id) === String(row.role_id) ? 'selected' : '' %>><%= r.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="span-all">
+        <label for="tier-points-<%= row.index %>"><%= t('admin.promotionTiers.pointsLabel') %></label>
+        <input type="number" id="tier-points-<%= row.index %>" min="0" name="points_required" value="<%= row.points_required === null ? '' : row.points_required %>" placeholder="<%= t('admin.promotionTiers.pointsPlaceholder') %>">
+        <span class="text-muted text-xs"><%= t('admin.promotionTiers.pointsHint') %></span>
+      </div>
+
+      <div class="span-all flex gap-2 flex-wrap">
+        <button class="btn small primary" type="submit"><%= t('admin.promotionTiers.saveBtn') %></button>
+      </div>
+    </form>
+
+    <div style="padding:0 16px 16px; display:flex; gap:8px">
+      <form method="POST" action="/admin/promotion-tiers/<%= row.index %>/move">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="direction" value="up">
+        <button class="btn small" type="submit" <%= row.index === 0 ? 'disabled' : '' %>>▲ <%= t('admin.promotionTiers.moveUp') %></button>
+      </form>
+      <form method="POST" action="/admin/promotion-tiers/<%= row.index %>/move">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="direction" value="down">
+        <button class="btn small" type="submit" <%= row.index === rows.length - 1 ? 'disabled' : '' %>>▼ <%= t('admin.promotionTiers.moveDown') %></button>
+      </form>
+      <form method="POST" action="/admin/promotion-tiers/<%= row.index %>/delete"
+        data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.promotionTiers.confirmDelete') %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn small danger" type="submit"><%= t('admin.promotionTiers.deleteBtn') %></button>
+      </form>
+    </div>
+  <% }); %>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.promotionTiers.addTitle') %></h3>
+  <form method="POST" action="/admin/promotion-tiers/create" class="grid grid-2 items-end">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div>
+      <label for="new-tier-name"><%= t('admin.promotionTiers.nameLabel') %></label>
+      <input type="text" id="new-tier-name" name="name" required>
+    </div>
+    <div>
+      <label for="new-tier-role"><%= t('admin.promotionTiers.roleLabel') %></label>
+      <select id="new-tier-role" name="role_id" required>
+        <option value="">— <%= t('admin.promotionTiers.selectRole') %> —</option>
+        <% roles.forEach(function(r) { %>
+          <option value="<%= r.id %>"><%= r.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="span-all">
+      <label for="new-tier-points"><%= t('admin.promotionTiers.pointsLabel') %></label>
+      <input type="number" id="new-tier-points" min="0" name="points_required" placeholder="<%= t('admin.promotionTiers.pointsPlaceholder') %>">
+      <span class="text-muted text-xs"><%= t('admin.promotionTiers.pointsHint') %></span>
+    </div>
+    <div class="span-all">
+      <button class="btn primary" type="submit"><%= t('admin.promotionTiers.addBtn') %></button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

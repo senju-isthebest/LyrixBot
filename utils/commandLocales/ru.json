@@ -1,0 +1,296 @@
+{
+  "absence": {
+    "description": "Система учёта отсутствий персонала"
+  },
+  "achievements": {
+    "description": "Посмотреть свои достижения или достижения другого участника"
+  },
+  "addpoints": {
+    "description": "Добавить очки сотруднику"
+  },
+  "afk": {
+    "description": "Установить статус AFK — бот сам отвечает на упоминания"
+  },
+  "appeal-review": {
+    "description": "Рассмотреть заявки на обжалование бана"
+  },
+  "apply-blacklist": {
+    "description": "Управлять чёрным списком системы заявок"
+  },
+  "apply-publish": {
+    "description": "Опубликовать периодическое объявление о новых принятых"
+  },
+  "apply-toggle": {
+    "description": "Открыть или закрыть приём заявок"
+  },
+  "result": {
+    "description": "Принять или отклонить заявку"
+  },
+  "setup-apply": {
+    "description": "Отправить панель заявок в канал"
+  },
+  "autoresponder": {
+    "description": "Управлять автоответчиками"
+  },
+  "birthday": {
+    "description": "Ваш день рождения"
+  },
+  "points-bonus-status": {
+    "description": "Показать статус текущего множителя очков"
+  },
+  "points-bonus-stop": {
+    "description": "Немедленно остановить текущий множитель очков"
+  },
+  "points-bonus": {
+    "description": "Включить или запланировать временный множитель очков"
+  },
+  "case": {
+    "description": "Просматривать и редактировать единые дела модерации"
+  },
+  "confess": {
+    "description": "Отправить анонимное признание на сервер"
+  },
+  "daily": {
+    "description": "Получить ежедневную награду и сохранить серию"
+  },
+  "demote": {
+    "description": "Понизить сотрудника на один ранг"
+  },
+  "giveaway": {
+    "description": "Управлять розыгрышами"
+  },
+  "help": {
+    "description": "Список всех команд бота"
+  },
+  "invites": {
+    "description": "Показать количество приглашений"
+  },
+  "azkar": {
+    "description": "Показать случайный зикр или дуа"
+  },
+  "list-reciters": {
+    "description": "Список доступных чтецов с подробностями"
+  },
+  "play-quran": {
+    "description": "Включить суру голосом известного чтеца"
+  },
+  "prayer": {
+    "description": "Показать время намаза для любого города"
+  },
+  "quran-queue": {
+    "description": "Управлять очередью чтения"
+  },
+  "quran-skip": {
+    "description": "Пропустить текущую суру и перейти к следующей в очереди"
+  },
+  "quran-stop": {
+    "description": "Остановить чтение и выйти из голосового канала"
+  },
+  "quran": {
+    "description": "Показать аят Корана с тафсиром"
+  },
+  "radio": {
+    "description": "Открыть панель управления радио Корана"
+  },
+  "setup-islamic": {
+    "description": "Настроить исламские функции (радио, азкары, азан)"
+  },
+  "leaderboard": {
+    "description": "Рейтинг всего персонала по очкам"
+  },
+  "levelroles": {
+    "description": "Управлять автоматическими ролями-наградами за очки"
+  },
+  "ban": {
+    "description": "Забанить участника на сервере"
+  },
+  "kick": {
+    "description": "Выгнать участника с сервера"
+  },
+  "purge": {
+    "description": "Удалить сразу несколько сообщений в канале"
+  },
+  "timeout": {
+    "description": "Выдать участнику тайм-аут"
+  },
+  "unban": {
+    "description": "Разбанить аккаунт"
+  },
+  "untimeout": {
+    "description": "Снять тайм-аут с участника"
+  },
+  "warn": {
+    "description": "Выдать участнику предупреждение"
+  },
+  "warnings": {
+    "description": "Управлять предупреждениями участников"
+  },
+  "note": {
+    "description": "Личные заметки персонала об участнике (он их не видит)"
+  },
+  "points": {
+    "description": "Посмотреть свои очки или очки другого сотрудника"
+  },
+  "poll": {
+    "description": "Создать опрос"
+  },
+  "profile": {
+    "description": "Посмотреть свой профиль или профиль другого сотрудника"
+  },
+  "quests": {
+    "description": "Ваш прогресс в ежедневных заданиях"
+  },
+  "rank": {
+    "description": "Ваша визуальная карточка ранга"
+  },
+  "reaction-roles": {
+    "description": "Управлять ролями за реакции"
+  },
+  "redeem-admin": {
+    "description": "Управлять кодами активации"
+  },
+  "redeem": {
+    "description": "Активировать код с очками"
+  },
+  "remind": {
+    "description": "Попросить бота напомнить вам о чём-то позже"
+  },
+  "removepoints": {
+    "description": "Снять очки у сотрудника"
+  },
+  "request-promotion": {
+    "description": "Подать заявку на повышение, если вы подходите"
+  },
+  "resetpoints": {
+    "description": "Полностью сбросить очки сотрудника"
+  },
+  "season": {
+    "description": "Управлять сезонами (сезонные рейтинги)"
+  },
+  "server-backup": {
+    "description": "Резервная копия структуры сервера (роли и каналы) на экстренный случай"
+  },
+  "setpoints": {
+    "description": "Установить точное количество очков сотруднику"
+  },
+  "settings": {
+    "description": "Ваши личные настройки бота"
+  },
+  "setup-ticket-departments": {
+    "description": "Управлять отделами тикетов (поддержка, жалобы, партнёрства…)"
+  },
+  "setup-tickets": {
+    "description": "Отправить панель создания тикетов"
+  },
+  "setup-verification": {
+    "description": "Настроить шлюз верификации для новых участников"
+  },
+  "shop": {
+    "description": "Просмотреть магазин сервера"
+  },
+  "snipe": {
+    "description": "Показать последнее удалённое сообщение в этом канале"
+  },
+  "suggest": {
+    "description": "Отправить предложение по улучшению сервера"
+  },
+  "suggestion": {
+    "description": "Управлять предложением"
+  },
+  "tag": {
+    "description": "Готовые ответы для ускорения работы с тикетами"
+  },
+  "temprole": {
+    "description": "Управлять временными ролями"
+  },
+  "ticket": {
+    "description": "Управлять тикетом (для персонала тикетов)"
+  },
+  "ticketstaff": {
+    "description": "Управлять персоналом тикетов (личный доступ без роли)"
+  },
+  "translate": {
+    "description": "Перевести текст"
+  },
+  "watchlist": {
+    "description": "Список наблюдения за подозрительными участниками"
+  },
+  "settings.dm.state#on": {
+    "name": "Включить"
+  },
+  "settings.dm.state#off": {
+    "name": "Выключить"
+  },
+  "apply-toggle.state#open": {
+    "name": "Открыть"
+  },
+  "apply-toggle.state#close": {
+    "name": "Закрыть"
+  },
+  "result.decision#accept": {
+    "name": "Принять участника"
+  },
+  "result.decision#reject": {
+    "name": "Отклонить участника"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "Содержит"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Точное совпадение"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Низкий"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Обычный"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 Высокий"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Срочный"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Хафс от Асима"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Варш от Нафи"
+  },
+  "list-reciters.filter#all": {
+    "name": "Все"
+  },
+  "azkar.category#all": {
+    "name": "Все"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Утренние азкары"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Вечерние азкары"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Азкары перед сном"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Азкары при пробуждении"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Азкары после молитвы"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Просьба о прощении"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Дуа от тревоги и печали"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Дуа в дорогу"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Дуа перед едой"
+  },
+  "settings.language.language#default": {
+    "name": "По умолчанию сервера"
+  }
+}

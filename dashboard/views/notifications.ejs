@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<%- include('partials/topbar') %>
+
+<div class="page-header">
+  <h2 class="card-title">🔔 <%= t('notif.page.title') %> <span class="badge"><%= t('notif.page.unreadCount') %>: <%= unread %></span></h2>
+</div>
+
+<div class="grid grid-2 gap-2">
+  <div class="card glass">
+    <form method="GET" action="/notifications" class="grid gap-2">
+      <label for="nf-level"><%= t('notif.page.filterLevel') %></label>
+      <select id="nf-level" name="level">
+        <option value=""><%= t('notif.page.allLevels') %></option>
+        <% levels.forEach(function(l) { %><option value="<%= l %>" <%= level === l ? 'selected' : '' %>><%= t('notif.level.' + l) %></option><% }); %>
+      </select>
+      <label><input type="checkbox" name="unread" value="1" <%= unreadOnly ? 'checked' : '' %>> <%= t('notif.page.unreadOnly') %></label>
+      <div>
+        <button class="btn primary" type="submit"><%= t('notif.page.apply') %></button>
+        <% if (unread > 0) { %>
+        <button class="btn" type="submit" formmethod="POST" formaction="/notifications/read-all" name="_csrf" value="<%= csrfToken %>"><%= t('notif.markAllRead') %></button>
+        <% } %>
+      </div>
+    </form>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title"><%= t('notif.prefs.title') %></h3>
+    <p class="text-muted text-sm"><%= t('notif.prefs.hint') %></p>
+    <% if (prefs.muted) { %><p class="text-sm"><span class="badge"><%= t('notif.prefs.mutedNow') %></span></p><% } %>
+    <form method="POST" action="/notifications/prefs" class="grid gap-2">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="np-min"><%= t('notif.prefs.minLevel') %></label>
+      <select id="np-min" name="min_level">
+        <option value="all" <%= prefs.min_level === 'all' ? 'selected' : '' %>><%= t('notif.prefs.minAll') %></option>
+        <option value="warning" <%= prefs.min_level === 'warning' ? 'selected' : '' %>><%= t('notif.prefs.minWarning') %></option>
+        <option value="error" <%= prefs.min_level === 'error' ? 'selected' : '' %>><%= t('notif.prefs.minError') %></option>
+      </select>
+      <label for="np-mute"><%= t('notif.prefs.mute') %></label>
+      <select id="np-mute" name="mute_minutes">
+        <% muteChoices.forEach(function(m) { %><option value="<%= m %>" <%= (m === 0 && !prefs.muted) ? 'selected' : '' %>><%= t('notif.prefs.mute' + m) %></option><% }); %>
+      </select>
+      <label for="np-dm"><%= t('notif.prefs.dmDigest') %></label>
+      <select id="np-dm" name="dm_digest" aria-describedby="np-dm-h">
+        <option value="off" <%= prefs.dm_digest !== 'daily' ? 'selected' : '' %>><%= t('notif.prefs.dmOff') %></option>
+        <option value="daily" <%= prefs.dm_digest === 'daily' ? 'selected' : '' %>><%= t('notif.prefs.dmDaily') %></option>
+      </select>
+      <span id="np-dm-h" class="text-muted text-xs"><%= t('notif.prefs.dmHint') %></span>
+      <div><button class="btn primary" type="submit"><%= t('notif.prefs.save') %></button></div>
+    </form>
+  </div>
+</div>
+
+<div class="card glass mt-3">
+  <% if (items.length === 0) { %>
+    <div class="empty-state"><div class="empty-state-icon" aria-hidden="true">🔔</div><div class="empty-state-title"><%= t('notif.page.empty') %></div></div>
+  <% } else { %>
+  <ul class="notif-full-list list-reset">
+    <% items.forEach(function(n) { %>
+      <li class="notif-item <%= n.level %><%= n.is_read ? '' : ' unread' %>">
+        <b><%= n.title %></b> <span class="badge"><%= t('notif.level.' + n.level) %></span>
+        <% if (n.body) { %><div><%= n.body %></div><% } %>
+        <div class="text-muted text-xs"><%= n.created_at %></div>
+      </li>
+    <% }); %>
+  </ul>
+  <% if (nextBefore) { %>
+    <p><a class="btn small" href="/notifications?before=<%= nextBefore %><%= level ? '&level=' + level : '' %><%= unreadOnly ? '&unread=1' : '' %>"><%= t('notif.page.older') %></a></p>
+  <% } %>
+  <% } %>
+</div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,62 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title"><%= t('admin.dashboard') %></h2>
+</div>
+
+<% if (setup.percent < 100) { %>
+<a class="card glass block" href="/admin/setup-wizard" style="margin-bottom:20px;border-inline-start:3px solid var(--accent-2)">
+  <div class="flex justify-between items-center gap-14 flex-wrap">
+    <div>
+      <h3>🧭 <%= t('admin.dashboard.setupBannerTitle') %></h3>
+      <p class="text-muted text-sm"><%= t('admin.dashboard.setupBannerBody') %></p>
+    </div>
+    <div class="minw-140">
+      <div class="progress-bar"><div class="progress-fill" style="width:<%= setup.percent %>%"></div></div>
+      <p class="text-muted text-sm mt-1 text-end"><%= setup.percent %>%</p>
+    </div>
+  </div>
+</a>
+<% } %>
+
+<div class="grid grid-3">
+  <div class="stat-box glass"><div class="num"><%= leaderboardCount %></div><div class="label"><%= t('admin.dashboard.staffWithPoints') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= pendingCount %></div><div class="label"><%= t('admin.dashboard.pendingPublish') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= absenceCount %></div><div class="label"><%= t('admin.dashboard.activeAbsence') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= blacklistCount %></div><div class="label"><%= t('admin.dashboard.blacklisted') %></div></div>
+</div>
+
+<div class="grid grid-2 mt-5">
+  <a class="card glass block" href="/admin/commands" >
+    <h3>⚙️ <%= t('nav.commands') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.commandsDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/applications" >
+    <h3>📥 <%= t('nav.applications') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.applicationsDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/points" >
+    <h3>💎 <%= t('nav.points') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.pointsDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/automod" >
+    <h3>🚨 <%= t('nav.automod') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.automodDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/tickets" >
+    <h3>🎫 <%= t('nav.tickets') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.ticketsDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/giveaways" >
+    <h3>🎉 <%= t('nav.giveaways') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.giveawaysDesc') %></p>
+  </a>
+  <a class="card glass block" href="/admin/autoresponders" >
+    <h3>🤖 <%= t('nav.autoresponders') %></h3>
+    <p class="text-muted"><%= t('admin.dashboard.autorespondersDesc') %></p>
+  </a>
+</div>
+
+<%- include('../partials/foot') %>

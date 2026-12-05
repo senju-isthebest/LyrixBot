@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title"><%= t('nav.autoresponders') %></h2>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.autoresponders.addNewTitle') %></h3>
+  <form method="POST" action="/admin/autoresponders/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="ar-trigger"><%= t('admin.autoresponders.triggerLabel') %></label>
+        <input id="ar-trigger" type="text" name="trigger" required maxlength="100" placeholder="<%= t('admin.autoresponders.triggerPlaceholder') %>">
+      </div>
+      <div>
+        <label for="ar-match-type"><%= t('admin.autoresponders.matchTypeLabel') %></label>
+        <select id="ar-match-type" name="match_type">
+          <option value="contains"><%= t('admin.autoresponders.matchContains') %></option>
+          <option value="exact"><%= t('admin.autoresponders.matchExact') %></option>
+        </select>
+      </div>
+    </div>
+    <label for="ar-response"><%= t('admin.autoresponders.responseLabel') %></label>
+    <textarea id="ar-response" name="response" rows="3" required maxlength="1500" placeholder="<%= t('admin.autoresponders.responsePlaceholder') %>"></textarea>
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.autoresponders.thTrigger') %></th><th scope="col"><%= t('admin.autoresponders.thType') %></th><th scope="col"><%= t('admin.autoresponders.thResponse') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% responses.forEach(function(r) { %>
+        <tr>
+          <td><code><%= r.trigger %></code></td>
+          <td><span class="badge <%= r.match_type === 'exact' ? 'off' : 'on' %>"><%= r.match_type === 'exact' ? t('admin.autoresponders.matchExactBadge') : t('admin.autoresponders.matchContainsBadge') %></span></td>
+          <td class="max-w-md"><%= r.response %></td>
+          <td>
+            <form method="POST" action="/admin/autoresponders/<%= r.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.autoresponders.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.autoresponders.deleteBtn') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (responses.length === 0) { %><tr><td colspan="4" class="text-muted"><%= t('admin.autoresponders.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

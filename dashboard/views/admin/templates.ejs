@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">📦 <%= t('admin.templates.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.templates.scopeNote') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">⬇️ <%= t('admin.templates.exportTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.templates.exportDesc') %></p>
+
+  <form method="GET" action="/admin/templates/export.json" id="templates-export-form">
+    <div class="flex-col gap-6 mb-14">
+      <% categories.forEach(function(cat) { %>
+        <label class="flex items-center gap-2 fw-normal">
+          <input type="checkbox" class="template-cat-checkbox" data-tables="<%= cat.tables.join(',') %>">
+          <span><%= cat.label %></span>
+        </label>
+      <% }); %>
+    </div>
+    <button class="btn primary" type="submit"><%= t('admin.templates.exportBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">⬆️ <%= t('admin.templates.importTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.templates.importDesc') %></p>
+  <form method="POST" action="/admin/templates/preview">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="tpl-template-json"><%= t('admin.templates.pasteJsonLabel') %></label>
+    <textarea id="tpl-template-json" name="template_json" rows="8" placeholder='{"kind":"lyrixbot-guild-template","tables":{...}}' required></textarea>
+    <button class="btn primary mt-3" type="submit"><%= t('admin.templates.previewBtn') %></button>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const form = document.getElementById('templates-export-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      const checked = Array.from(form.querySelectorAll('.template-cat-checkbox:checked')).map(function (el) { return el.dataset.tables; });
+      if (checked.length === 0) {
+        e.preventDefault();
+        alert(<%- JSON.stringify(t('admin.templates.noTablesSelected')) %>);
+        return;
+      }
+      const uniqueTables = Array.from(new Set(checked.join(',').split(',').filter(Boolean)));
+      let hidden = form.querySelector('input[name="tables"]');
+      if (!hidden) {
+        hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'tables';
+        form.appendChild(hidden);
+      }
+      hidden.value = uniqueTables.join(',');
+    });
+  })();
+</script>

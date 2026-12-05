@@ -1,0 +1,49 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">🏆 <%= t('nav.levelroles') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.levelroles.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.levelroles.addRewardTitle') %></h3>
+  <form method="POST" action="/admin/levelroles/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="lr-points"><%= t('admin.levelroles.pointsRequiredLabel') %></label>
+        <input id="lr-points" type="number" name="points" min="1" required placeholder="100">
+      </div>
+      <div>
+        <label for="lr-role-id"><%= t('admin.levelroles.roleIdLabel') %></label>
+        <input id="lr-role-id" type="text" name="role_id" required placeholder="123456789012345678">
+      </div>
+    </div>
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.levelroles.thPoints') %></th><th scope="col"><%= t('admin.levelroles.thRole') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% levelRoles.forEach(function(lr) { %>
+        <tr>
+          <td><b><%= lr.points_required %></b></td>
+          <td>&lt;@&<%= lr.role_id %>&gt;</td>
+          <td>
+            <form method="POST" action="/admin/levelroles/<%= lr.role_id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.levelroles.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.levelroles.deleteBtn') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (levelRoles.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.levelroles.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

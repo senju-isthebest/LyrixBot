@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">👁️ <%= t('admin.templates.previewTitle') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.templates.previewIntro') %></p>
+<% if (sourceGuildName) { %>
+  <p class="text-muted text-sm"><%= t('admin.templates.previewSourceGuild') %>: <strong><%= sourceGuildName %></strong></p>
+<% } %>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('admin.templates.previewTable') %></th>
+        <th scope="col"><%= t('admin.templates.previewRows') %></th>
+        <th scope="col"><%= t('admin.templates.previewNeedsReattach') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% summary.forEach(function(s) { %>
+        <tr>
+          <td><code><%= s.table %></code></td>
+          <td><%= s.rowCount %></td>
+          <td>
+            <% if (s.needsReview) { %>
+              <span class="badge warning">
+                <%= Object.entries(s.clearedFieldCounts).map(function(e) { return e[0] + ' (' + e[1] + ')'; }).join('، ') %>
+              </span>
+            <% } else { %>
+              <span class="text-muted">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (summary.length === 0) { %>
+        <tr><td colspan="3" class="text-muted"><%= t('admin.templates.previewSkipped') %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <% if (skippedTables && skippedTables.length > 0) { %>
+    <p class="text-muted text-sm mt-3">⚠️ <%= t('admin.templates.previewSkipped') %>: <%= skippedTables.join('، ') %></p>
+  <% } %>
+</div>
+
+<div class="card glass flex gap-10">
+  <a class="btn" href="/admin/templates"><%= t('admin.templates.backBtn') %></a>
+  <form method="POST" action="/admin/templates/apply" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.templates.confirmApply') %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="template_json" value="<%= rawJson %>">
+    <button class="btn danger" type="submit"><%= t('admin.templates.applyBtn') %></button>
+  </form>
+</div>

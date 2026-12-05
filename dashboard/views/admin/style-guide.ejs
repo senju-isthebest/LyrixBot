@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">🎨 <%= t('styleGuide.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('styleGuide.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('styleGuide.colors') %></h3>
+  <div class="swatch-row">
+    <% colorTokens.forEach(function(tok) { %>
+      <div class="swatch"><div class="swatch-chip" style="background:var(<%= tok %>)"></div><code><%= tok %></code></div>
+    <% }); %>
+  </div>
+  <h3 class="card-title mt-4"><%= t('styleGuide.spacing') %></h3>
+  <div class="swatch-row">
+    <% spaceTokens.forEach(function(tok) { %>
+      <div class="swatch"><div class="swatch-chip" style="height:12px;width:var(<%= tok %>);background:var(--accent-1)"></div><code><%= tok %></code></div>
+    <% }); %>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('styleGuide.buttons') %></h3>
+  <div class="filter-bar">
+    <button class="btn" type="button"><%= t('styleGuide.default') %></button>
+    <button class="btn primary" type="button"><%= t('styleGuide.primary') %></button>
+    <button class="btn success" type="button"><%= t('styleGuide.success') %></button>
+    <button class="btn danger" type="button"><%= t('styleGuide.danger') %></button>
+    <button class="btn small" type="button"><%= t('styleGuide.small') %></button>
+    <button class="btn" type="button" disabled><%= t('styleGuide.disabled') %></button>
+  </div>
+  <h3 class="card-title mt-4"><%= t('styleGuide.badges') %></h3>
+  <div class="filter-bar"><span class="badge on"><%= t('styleGuide.on') %></span><span class="badge off"><%= t('styleGuide.off') %></span><span class="badge"><%= t('styleGuide.neutral') %></span></div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('styleGuide.notices') %></h3>
+  <div class="grid gap-2">
+    <div class="notice" role="note"><span aria-hidden="true">ℹ️</span><div><div class="notice-title"><%= t('styleGuide.info') %></div><%= t('styleGuide.noticeBody') %></div></div>
+    <div class="notice success" role="status"><span aria-hidden="true">✅</span><div><div class="notice-title"><%= t('styleGuide.success') %></div><%= t('styleGuide.noticeBody') %></div></div>
+    <div class="notice warning" role="note"><span aria-hidden="true">⚠️</span><div><div class="notice-title"><%= t('styleGuide.warning') %></div><%= t('styleGuide.noticeBody') %></div></div>
+    <div class="notice error" role="alert"><span aria-hidden="true">⛔</span><div><div class="notice-title"><%= t('styleGuide.error') %></div><%= t('styleGuide.noticeBody') %></div></div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('styleGuide.forms') %></h3>
+  <div class="filter-bar">
+    <label for="sg-input" class="sr-only"><%= t('styleGuide.input') %></label>
+    <input id="sg-input" type="text" placeholder="<%= t('styleGuide.input') %>">
+    <label for="sg-select" class="sr-only"><%= t('styleGuide.select') %></label>
+    <select id="sg-select"><option><%= t('styleGuide.select') %></option></select>
+  </div>
+  <h3 class="card-title mt-4"><%= t('styleGuide.table') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('styleGuide.colName') %></th><th scope="col"><%= t('styleGuide.colStatus') %></th></tr></thead>
+    <tbody><tr><td>Lyrix</td><td><span class="badge on"><%= t('styleGuide.on') %></span></td></tr></tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('styleGuide.states') %></h3>
+  <div class="empty-state">
+    <div class="empty-state-icon" aria-hidden="true">📭</div>
+    <div class="empty-state-title"><%= t('styleGuide.emptyTitle') %></div>
+    <div><%= t('styleGuide.emptyBody') %></div>
+  </div>
+  <div class="grid gap-2" role="status" aria-busy="true" aria-label="<%= t('styleGuide.loading') %>">
+    <span class="skeleton"></span><span class="skeleton w-70p"></span>
+  </div>
+</div>
+
+<%- include('../partials/foot') %>

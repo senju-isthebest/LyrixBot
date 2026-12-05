@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title">🔔 <%= t('admin.inbox.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.inbox.subtitle') %></p>
+
+<% if (pendingActions.length > 0) { %>
+<div class="card glass">
+  <h3 class="card-title">⚡ <%= t('admin.inbox.needsActionTitle') %></h3>
+  <div class="flex-col gap-2">
+    <% pendingActions.forEach(function(item) { %>
+      <a href="<%= item.link %>" class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;text-decoration:none">
+        <span><%= item.label %></span>
+        <span class="badge off"><%= item.count %></span>
+      </a>
+    <% }); %>
+  </div>
+</div>
+<% } %>
+
+<div class="card glass">
+  <div class="row-between">
+    <h3 class="card-title">📨 <%= t('admin.inbox.eventsTitle') %></h3>
+    <% if (events.some(e => !e.read)) { %>
+      <form method="POST" action="/admin/inbox/mark-all-read">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn small" type="submit"><%= t('admin.inbox.markAllRead') %></button>
+      </form>
+    <% } %>
+  </div>
+
+  <% if (events.length === 0) { %>
+    <p class="text-muted"><%= t('admin.inbox.noEvents') %></p>
+  <% } else { %>
+    <div class="flex-col gap-6 mt-10">
+      <% events.forEach(function(e) { %>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 14px;<%= e.read ? 'opacity:0.6' : '' %>">
+          <div>
+            <strong><%= e.title %></strong>
+            <% if (e.body) { %><div class="text-muted text-sm"><%= e.body %></div><% } %>
+            <div class="text-muted text-sm"><%= e.created_at %></div>
+          </div>
+          <% if (!e.read) { %>
+            <form method="POST" action="/admin/inbox/<%= e.id %>/read">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small" type="submit"><%= t('admin.inbox.markRead') %></button>
+            </form>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

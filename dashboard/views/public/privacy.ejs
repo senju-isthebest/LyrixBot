@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0717">
+  <meta name="description" content="Read the LyrixBot Privacy Policy and learn what information may be processed when using the bot and dashboard.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="<%= locals.baseUrl %>/privacy">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Privacy Policy - LyrixBot</title>
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+
+<main class="mw-520 mx-auto pad-page" style="max-width:900px">
+  <div class="text-center mb-6">
+    <a href="/" style="text-decoration:none">✦ Lyrix</a>
+    <h1 class="gradient-text-animated" style="font-size:2rem;font-weight:900;margin-top:20px">
+      Privacy Policy
+    </h1>
+    <p class="text-muted">How LyrixBot handles information.</p>
+  </div>
+
+  <section class="card glass">
+    <p>
+      This Privacy Policy explains what information may be
+      processed when you use LyrixBot, its Discord bot features
+      or its web dashboard.
+    </p>
+    <p>
+      By using LyrixBot, you acknowledge the practices described
+      in this policy.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>1. Information We Process</h2>
+    <p>Depending on the features you use, LyrixBot may process:</p>
+    <ul>
+      <li>Discord user IDs and server IDs needed to provide bot and dashboard features.</li>
+      <li>Server configuration and settings used by the bot.</li>
+      <li>Information needed to manage dashboard login sessions.</li>
+      <li>Staff activity statistics, including message counts and staff points.</li>
+      <li>Information submitted through public forms, such as ban appeals.</li>
+      <li>Ticket transcripts created when a ticket is closed.</li>
+    </ul>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>2. Message Content and Staff Statistics</h2>
+    <p>
+      Staff message statistics are used to count activity and
+      calculate points. LyrixBot tracks counts and points for
+      this purpose; it does not need to store the content of
+      ordinary messages to calculate these statistics.
+    </p>
+    <p>
+      Ticket transcripts are different. When a ticket is closed,
+      LyrixBot creates a TXT export of the ticket conversation.
+      The export may include message content, sender names,
+      Discord IDs, timestamps, mentions and other content
+      included in the ticket.
+    </p>
+    <p>
+      The transcript is sent to the server's ticket log channel
+      and to the member who opened the ticket through Discord
+      direct messages.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>3. Ban Appeals</h2>
+    <p>
+      If you submit a ban appeal through the website, the form
+      may collect your Discord user ID and the reason for your
+      appeal. This information is used to process and review
+      the appeal for the relevant Discord server.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>4. Discord Login</h2>
+    <p>
+      The dashboard uses Discord authentication. When you sign
+      in, information made available through the Discord
+      authorization process may be used to identify your account
+      and determine which servers you can manage.
+    </p>
+    <p>
+      LyrixBot uses Discord services and APIs to provide its
+      Discord-related functionality.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>5. How Information Is Used</h2>
+    <p>Information may be used to:</p>
+    <ul>
+      <li>Operate and maintain LyrixBot features.</li>
+      <li>Save server settings and dashboard preferences.</li>
+      <li>Calculate staff activity statistics and points.</li>
+      <li>Create and deliver ticket transcripts.</li>
+      <li>Receive and process ban appeals.</li>
+      <li>Maintain dashboard authentication sessions.</li>
+      <li>Provide server management and moderation features.</li>
+    </ul>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>6. Information Sharing</h2>
+    <p>
+      Ticket transcripts are delivered to the configured ticket
+      log channel and to the member who opened the ticket.
+      Information may also be processed through Discord
+      services when required for LyrixBot to function.
+    </p>
+    <p>
+      Server administrators should configure ticket log channel
+      permissions carefully, because people who can access
+      that channel may be able to view its ticket records.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>7. Data Retention</h2>
+    <p>
+      Information may remain stored for as long as it is needed
+      to provide the relevant bot or dashboard functionality.
+      The exact retention period may depend on the type of
+      information and the server's configuration.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>8. Your Choices</h2>
+    <p>
+      You can stop using LyrixBot or revoke its Discord
+      authorization through your Discord account settings.
+      Server administrators can also manage the bot's access
+      and permissions within their servers.
+    </p>
+    <p>
+      For questions about information handled by LyrixBot,
+      contact us through our support server.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>9. Policy Updates</h2>
+    <p>
+      This Privacy Policy may be updated as LyrixBot changes.
+      Updates will be published on this page.
+    </p>
+  </section>
+
+  <section class="card glass" style="margin-top:16px">
+    <h2>10. Contact</h2>
+    <p>
+      If you have questions about this policy, visit our
+      <a href="/contact">Contact & Support</a> page.
+    </p>
+  </section>
+
+  <p class="text-center text-muted" style="margin-top:24px">
+    © <%= new Date().getFullYear() %> LyrixBot
+  </p>
+</main>
+
+<%- include('../partials/public-studio') %>
+</body>
+</html>

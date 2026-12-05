@@ -1,0 +1,142 @@
+<% if (typeof dashboardNotice !== 'undefined' && dashboardNotice) { %>
+  <div class="dashboard-notice-banner severity-<%= dashboardNotice.severity %>">
+    <%= dashboardNotice.severity === 'critical' ? '🚨' : (dashboardNotice.severity === 'warning' ? '⚠️' : 'ℹ️') %>
+    <span><%= dashboardNotice.message %></span>
+  </div>
+<% } %>
+<header class="topbar glass" id="telemetry-wrap">
+  <button class="btn sidebar-toggle" id="sidebar-toggle" aria-label="Menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
+
+  <% if (typeof userTier !== 'undefined' && userTier && userTier.tier === 'admin') { %>
+    <form class="topbar-search" action="/admin/search" method="GET" role="search">
+      <input type="search" name="q" placeholder="🔍 <%= t('nav.search') %>..." aria-label="<%= t('nav.search') %>" autocomplete="off">
+    </form>
+    <a class="btn topbar-search-btn" href="/admin/search" title="<%= t('nav.search') %>" aria-label="<%= t('nav.search') %>">🔍</a>
+  <% } %>
+
+  <div class="topbar-actions">
+    <% if (typeof userTier !== 'undefined' && userTier && userTier.tier === 'admin') { %>
+      <a class="btn icon-btn" href="/admin/inbox" title="<%= t('admin.inbox.title') %>" aria-label="<%= t('admin.inbox.title') %>" style="position:relative">
+        📥
+        <% if (typeof inboxUnreadCount !== 'undefined' && inboxUnreadCount > 0) { %>
+          <span class="inbox-badge"><%= inboxUnreadCount > 99 ? '99+' : inboxUnreadCount %></span>
+        <% } %>
+      </a>
+    <% } %>
+
+    <% if (currentUser) { %>
+      <div class="notif-wrap">
+        <button class="btn notif-bell icon-btn" id="notif-bell" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel" aria-label="<%= t('notif.title') %>">
+          🔔<span class="notif-badge hidden" id="notif-badge" >0</span>
+        </button>
+        <div class="notif-panel glass" id="notif-panel" role="region" aria-label="<%= t('notif.title') %>">
+          <div class="flex justify-between items-center mb-10">
+            <b><%= t('notif.title') %></b>
+            <button class="btn small" id="notif-mark-read"><%= t('notif.markAllRead') %></button>
+          </div>
+          <div id="notif-list"></div>
+          <a class="btn small mt-2" href="/notifications"><%= t('notif.viewAll') %></a>
+        </div>
+      </div>
+
+      <a class="btn small topbar-servers" href="/servers" title="<%= t('nav.myServersTooltip') %>" aria-label="<%= t('nav.myServers') %>"><span aria-hidden="true">⌘</span><span class="topbar-label"> <%= t('nav.myServers') %></span></a>
+      <% if (isOwner) { %><a class="btn small topbar-fleet" href="/owner/overview" title="<%= t('nav.fleetTooltip') %>" aria-label="<%= t('nav.fleet') %>"><span aria-hidden="true">✦</span><span class="topbar-label"> <%= t('nav.fleet') %></span></a><% } %>
+      <select class="select-pill hidden" id="guild-switcher" aria-label="<%= t('nav.myServers') %>">
+        <!-- تُملأ ديناميكياً عبر JS من /api/my-guilds -->
+      </select>
+    <% } %>
+
+    <details class="prefs" id="prefs-menu">
+      <summary class="btn icon-btn" aria-label="<%= t('prefs.title') %>" title="<%= t('prefs.title') %>">⚙️</summary>
+      <div class="prefs-panel glass" role="group" aria-label="<%= t('prefs.title') %>">
+        <label class="prefs-row"><span><%= t('prefs.language') %></span>
+          <select class="select-pill" id="lang-select" aria-label="<%= t('a11y.languageSelect') %>">
+            <% supportedLangs.forEach(function(l) { %>
+              <option value="<%= l %>" lang="<%= l %>" <%= l === lang ? 'selected' : '' %>><%= (typeof languageNames !== 'undefined' && languageNames[l]) || l.toUpperCase() %></option>
+            <% }); %>
+          </select>
+        </label>
+        <label class="prefs-row"><span><%= t('prefs.theme') %></span>
+          <select class="select-pill" id="theme-select" aria-label="<%= t('a11y.themeSelect') %>">
+            <% ['system','light','dawn','cyberpunk','void','slate','ocean','sunset','forest','rose','royal','matrix','contrast'].forEach(function(th) { %>
+              <option value="<%= th %>"><%= t('theme.' + th) %></option>
+            <% }) %>
+          </select>
+        </label>
+        <div class="prefs-row prefs-buttons">
+          <button class="btn" id="appearance-open" type="button" aria-haspopup="dialog" title="<%= t('a11y.appearanceOpen') %>" aria-label="<%= t('a11y.appearanceOpen') %>">🎨 <span class="prefs-btn-label"><%= t('prefs.appearance') %></span></button>
+          <button class="btn" id="audio-toggle" type="button" title="<%= t('a11y.ambientAudioToggle') %>" aria-label="<%= t('a11y.ambientAudioToggle') %>" aria-pressed="false">🔇 <span class="prefs-btn-label"><%= t('prefs.sound') %></span></button>
+        </div>
+      </div>
+    </details>
+
+    <% if (currentUser) { %>
+      <% if (currentUser.avatar) { %>
+        <img class="avatar" src="<%= currentUser.avatar %>" alt="<%= currentUser.username %>" width="36" height="36">
+      <% } else { %>
+        <span class="avatar avatar-fallback" aria-label="<%= currentUser.username %>"><%= String(currentUser.username || '?').slice(0, 1).toUpperCase() %></span>
+      <% } %>
+    <% } else { %>
+      <a class="btn primary" href="/auth/discord"><%= t('nav.login') %></a>
+    <% } %>
+  </div>
+</header>
+
+<div class="status-strip">
+  <div class="telemetry" aria-label="<%= t('telemetry.members') %>">
+    <span class="stat"><span class="dot offline" id="tm-status-dot"></span> <span class="stat-label"><%= t('telemetry.members') %>:</span> <b id="tm-members">—</b></span>
+    <span class="stat">🎙️ <span class="stat-label"><%= t('telemetry.voice') %>:</span> <b id="tm-voice">—</b></span>
+    <span class="stat">⏱️ <span class="stat-label"><%= t('telemetry.uptime') %>:</span> <b id="tm-uptime">—</b></span>
+    <span class="stat">📶 <span class="stat-label"><%= t('telemetry.ping') %>:</span> <b id="tm-ping">—</b></span>
+    <span class="stat"><span class="dot offline" id="tm-db"></span> <span class="stat-label"><%= t('telemetry.db') %></span></span>
+  </div>
+  <div class="ticker-wrap glass">
+    <div class="ticker-track" id="ticker-track"><span><%= t('ticker.empty') %></span></div>
+  </div>
+</div>
+
+<script src="/js/telemetry.js"></script>
+<%- include("appearance-panel") %>
+<script src="/js/appearance.js"></script>
+<% if (currentUser) { %><script src="/js/notifications.js"></script><% } %>
+<% if (currentUser) { %><script src="/js/guild-switcher.js"></script><% } %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterTickerItems = () => {
+      const track = document.getElementById('ticker-track');
+      if (!track) return;
+
+      const items = track.querySelectorAll('[data-timestamp]');
+      const TWO_DAYS_MS = 48 * 60 * 60 * 1000;
+      const now = Date.now();
+
+      items.forEach(item => {
+        const itemTime = parseInt(item.dataset.timestamp, 10);
+        if (itemTime && (now - itemTime > TWO_DAYS_MS)) {
+          item.remove();
+        }
+      });
+    };
+
+    filterTickerItems();
+    setInterval(filterTickerItems, 60000); // تصفية دورية كل دقيقة
+  });
+</script>
+
+<% if (typeof flash !== 'undefined' && flash) { %>
+<div id="flash-data" data-type="<%= flash.type %>" data-message="<%= flash.message %>" hidden></div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const data = document.getElementById('flash-data');
+    if (!data) return;
+    const el = document.createElement('div');
+    el.className = 'toast glass ' + data.dataset.type;
+    const b = document.createElement('b');
+    b.textContent = data.dataset.message;
+    el.appendChild(b);
+    document.getElementById('toast-stack')?.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  });
+</script>
+<% } %>

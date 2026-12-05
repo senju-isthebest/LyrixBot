@@ -1,0 +1,296 @@
+{
+  "absence": {
+    "description": "Personel devamsızlık takip sistemi"
+  },
+  "achievements": {
+    "description": "Kendi başarımlarını veya başka bir üyenin başarımlarını gör"
+  },
+  "addpoints": {
+    "description": "Bir personele puan ekle"
+  },
+  "afk": {
+    "description": "AFK durumunu ayarla — bot bahsetmelere otomatik yanıt verir"
+  },
+  "appeal-review": {
+    "description": "Ban itiraz taleplerini incele"
+  },
+  "apply-blacklist": {
+    "description": "Başvuru sisteminin kara listesini yönet"
+  },
+  "apply-publish": {
+    "description": "Yeni kabul edilenlerin periyodik duyurusunu yayınla"
+  },
+  "apply-toggle": {
+    "description": "Başvuruları aç veya kapat"
+  },
+  "result": {
+    "description": "Bir başvuruyu kabul et veya reddet"
+  },
+  "setup-apply": {
+    "description": "Başvuru panelini bir kanala gönder"
+  },
+  "autoresponder": {
+    "description": "Otomatik yanıtları yönet"
+  },
+  "birthday": {
+    "description": "Doğum günün"
+  },
+  "points-bonus-status": {
+    "description": "Mevcut puan çarpanının durumunu göster"
+  },
+  "points-bonus-stop": {
+    "description": "Mevcut puan çarpanını hemen durdur"
+  },
+  "points-bonus": {
+    "description": "Geçici puan çarpanını etkinleştir veya zamanla"
+  },
+  "case": {
+    "description": "Birleşik moderasyon vakalarını görüntüle ve düzenle"
+  },
+  "confess": {
+    "description": "Sunucuya anonim bir itiraf gönder"
+  },
+  "daily": {
+    "description": "Günlük ödülünü al ve serini koru"
+  },
+  "demote": {
+    "description": "Bir personeli bir kademe düşür"
+  },
+  "giveaway": {
+    "description": "Çekilişleri yönet"
+  },
+  "help": {
+    "description": "Botun tüm komutlarının listesi"
+  },
+  "invites": {
+    "description": "Davet sayısını göster"
+  },
+  "azkar": {
+    "description": "Rastgele bir zikir veya dua göster"
+  },
+  "list-reciters": {
+    "description": "Tüm mevcut kariler ve bilgileri listele"
+  },
+  "play-quran": {
+    "description": "Ünlü bir karinin sesiyle sure çal"
+  },
+  "prayer": {
+    "description": "Herhangi bir şehrin namaz vakitlerini göster"
+  },
+  "quran-queue": {
+    "description": "Tilavet sırasını yönet"
+  },
+  "quran-skip": {
+    "description": "Mevcut sureyi atla ve sıradaki sureye geç"
+  },
+  "quran-stop": {
+    "description": "Tilaveti durdur ve ses kanalından çık"
+  },
+  "quran": {
+    "description": "Bir Kur'an ayetini tefsiriyle göster"
+  },
+  "radio": {
+    "description": "Kur'an radyosu kontrol panelini aç"
+  },
+  "setup-islamic": {
+    "description": "İslami özellikleri ayarla (radyo, ezkar, ezan)"
+  },
+  "leaderboard": {
+    "description": "Tüm personelin puana göre sıralaması"
+  },
+  "levelroles": {
+    "description": "Belirli puanlarda otomatik ödül rollerini yönet"
+  },
+  "ban": {
+    "description": "Bir üyeyi sunucudan banla"
+  },
+  "kick": {
+    "description": "Bir üyeyi sunucudan at"
+  },
+  "purge": {
+    "description": "Kanaldaki birçok mesajı tek seferde sil"
+  },
+  "timeout": {
+    "description": "Bir üyeye zaman aşımı ver"
+  },
+  "unban": {
+    "description": "Bir hesabın banını kaldır"
+  },
+  "untimeout": {
+    "description": "Bir üyenin zaman aşımını kaldır"
+  },
+  "warn": {
+    "description": "Bir üyeyi uyar"
+  },
+  "warnings": {
+    "description": "Üye uyarılarını yönet"
+  },
+  "note": {
+    "description": "Bir üye hakkında özel personel notları (üye göremez)"
+  },
+  "points": {
+    "description": "Kendi puanlarını veya başka bir personelin puanlarını gör"
+  },
+  "poll": {
+    "description": "Anket oluştur"
+  },
+  "profile": {
+    "description": "Kendi profilini veya başka bir personelin profilini gör"
+  },
+  "quests": {
+    "description": "Günlük görev ilerlemen"
+  },
+  "rank": {
+    "description": "Görsel rütbe kartın"
+  },
+  "reaction-roles": {
+    "description": "Tepki rollerini yönet"
+  },
+  "redeem-admin": {
+    "description": "Kullanım kodlarını yönet"
+  },
+  "redeem": {
+    "description": "Bir puan kodunu kullan"
+  },
+  "remind": {
+    "description": "Botun sana daha sonra bir şeyi hatırlatmasını sağla"
+  },
+  "removepoints": {
+    "description": "Bir personelden puan düş"
+  },
+  "request-promotion": {
+    "description": "Uygunsan terfi talep et"
+  },
+  "resetpoints": {
+    "description": "Bir personelin puanlarını tamamen sıfırla"
+  },
+  "season": {
+    "description": "Sezonları yönet (sezonluk sıralamalar)"
+  },
+  "server-backup": {
+    "description": "Acil durumlar için sunucu yapısının (roller ve kanallar) yedeği"
+  },
+  "setpoints": {
+    "description": "Bir personel için belirli bir puan ayarla"
+  },
+  "settings": {
+    "description": "Bot ile kişisel ayarların"
+  },
+  "setup-ticket-departments": {
+    "description": "Bilet departmanlarını yönet (destek, şikayet, ortaklık…)"
+  },
+  "setup-tickets": {
+    "description": "Bilet açma panelini gönder"
+  },
+  "setup-verification": {
+    "description": "Yeni üyeler için doğrulama kapısını ayarla"
+  },
+  "shop": {
+    "description": "Sunucu mağazasına göz at"
+  },
+  "snipe": {
+    "description": "Bu kanalda silinen son mesajı göster"
+  },
+  "suggest": {
+    "description": "Sunucuyu geliştirmek için bir öneri gönder"
+  },
+  "suggestion": {
+    "description": "Bir öneriyi yönet"
+  },
+  "tag": {
+    "description": "Bilet yanıtlarını hızlandıran hazır yanıtlar"
+  },
+  "temprole": {
+    "description": "Geçici rolleri yönet"
+  },
+  "ticket": {
+    "description": "Bileti yönet (bilet personeli için)"
+  },
+  "ticketstaff": {
+    "description": "Bilet personelini yönet (rolsüz bireysel erişim)"
+  },
+  "translate": {
+    "description": "Metni çevir"
+  },
+  "watchlist": {
+    "description": "Şüpheli üyelerin izleme listesi"
+  },
+  "settings.dm.state#on": {
+    "name": "Aç"
+  },
+  "settings.dm.state#off": {
+    "name": "Kapat"
+  },
+  "apply-toggle.state#open": {
+    "name": "Aç"
+  },
+  "apply-toggle.state#close": {
+    "name": "Kapat"
+  },
+  "result.decision#accept": {
+    "name": "Üyeyi kabul et"
+  },
+  "result.decision#reject": {
+    "name": "Üyeyi reddet"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "İçerir"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Tam eşleşme"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Düşük"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Normal"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 Yüksek"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Acil"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Asım'dan Hafs"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Nafi'den Verş"
+  },
+  "list-reciters.filter#all": {
+    "name": "Tümü"
+  },
+  "azkar.category#all": {
+    "name": "Tümü"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Sabah zikirleri"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Akşam zikirleri"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Uyku zikirleri"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Uyanma zikirleri"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Namaz sonrası zikirler"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Af dileme"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Keder ve üzüntü duası"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Yolculuk duası"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Yemek öncesi dua"
+  },
+  "settings.language.language#default": {
+    "name": "Sunucu varsayılanı"
+  }
+}

@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">📊 <%= t('admin.statChannels.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.statChannels.intro') %></p>
+
+<% if (apiError) { %>
+  <div class="card glass callout-danger">
+    ⚠️ <%= apiError %>
+  </div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.statChannels.addTitle') %></h3>
+  <form method="POST" action="/admin/stat-channels/create" class="grid grid-2 items-end">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div>
+      <label for="sc-channel"><%= t('admin.statChannels.channelLabel') %></label>
+      <select id="sc-channel" name="channel_id" required>
+        <option value="">— <%= t('admin.statChannels.selectChannel') %> —</option>
+        <% channels.forEach(function(c) { %>
+          <option value="<%= c.id %>">#<%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="sc-type"><%= t('admin.statChannels.typeLabel') %></label>
+      <select id="sc-type" name="stat_type" required>
+        <% statTypes.forEach(function(st) { %>
+          <option value="<%= st %>"><%= t('admin.statChannels.type.' + st) %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="span-all">
+      <label for="sc-template"><%= t('admin.statChannels.templateLabel') %></label>
+      <input type="text" id="sc-template" name="name_template" placeholder="👥 <%= t('admin.statChannels.type.member_count') %>: {count}" required>
+      <span class="text-muted text-xs"><%= t('admin.statChannels.templateHint') %></span>
+    </div>
+    <div class="span-all">
+      <button class="btn primary" type="submit"><%= t('admin.statChannels.addBtn') %></button>
+    </div>
+  </form>
+</div>
+
+<div class="grid grid-2">
+  <% rows.forEach(function(row) { %>
+    <div class="card glass">
+      <h3 class="card-title">
+        <%= row.channelName ? '#' + row.channelName : t('admin.statChannels.channelMissing') %>
+        <% if (!row.channelName) { %><span class="badge off"><%= t('admin.statChannels.channelMissing') %></span><% } %>
+      </h3>
+      <p class="text-muted text-sm">
+        <%= t('admin.statChannels.type.' + row.stat_type) %> ·
+        <code dir="ltr"><%= row.name_template %></code>
+        <% if (row.last_value !== null) { %> · <%= t('admin.statChannels.lastValue') %>: <%= row.last_value %><% } %>
+      </p>
+      <form method="POST" action="/admin/stat-channels/<%= row.id %>/delete"
+        data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.statChannels.confirmDelete') %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn small danger" type="submit"><%= t('admin.statChannels.deleteBtn') %></button>
+      </form>
+    </div>
+  <% }); %>
+  <% if (rows.length === 0) { %>
+    <div class="card glass"><p class="text-muted"><%= t('admin.statChannels.noneYet') %></p></div>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

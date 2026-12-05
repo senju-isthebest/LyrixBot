@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">💓 <%= t('admin.jobHealth.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.jobHealth.intro') %>
+</p>
+
+<div class="card glass">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('admin.jobHealth.thJob') %></th>
+        <th scope="col"><%= t('admin.jobHealth.thLastSuccess') %></th>
+        <th scope="col"><%= t('admin.jobHealth.thLastFailure') %></th>
+        <th scope="col"><%= t('admin.jobHealth.thConsecutiveFailures') %></th>
+        <th scope="col"><%= t('admin.jobHealth.thTotalRuns') %></th>
+        <th scope="col"><%= t('admin.jobHealth.thLastError') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (jobs.length === 0) { %>
+        <tr><td colspan="6" class="text-center text-muted">
+          <%= t('admin.jobHealth.noDataYet') %>
+        </td></tr>
+      <% } %>
+      <% jobs.forEach(function(j) { %>
+        <tr>
+          <td class="font-semibold">
+            <% if (j.consecutive_failures >= 3) { %>🔴
+            <% } else if (j.consecutive_failures > 0) { %>🟡
+            <% } else { %>🟢<% } %>
+            <%= j.job_name %>
+          </td>
+          <td><%= j.last_success_at || '—' %></td>
+          <td><%= j.last_failure_at || '—' %></td>
+          <td><%= j.consecutive_failures %></td>
+          <td><%= j.total_runs %> (<%= j.total_failures %> <%= t('admin.jobHealth.failuresSuffix') %>)</td>
+          <td class="cell-note mw-300" title="<%= j.last_error || '' %>">
+            <%= j.last_error || '—' %>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

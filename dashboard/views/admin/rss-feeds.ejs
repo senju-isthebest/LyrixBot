@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.integrations') %></div>
+  <h2 class="card-title">📰 <%= t('admin.rssFeeds.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%- t('admin.rssFeeds.intro') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.rssFeeds.addNewTitle') %></h3>
+  <form method="POST" action="/admin/rss-feeds/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="rss-feed-url"><%= t('admin.rssFeeds.feedUrlLabel') %></label>
+    <input id="rss-feed-url" type="text" name="feed_url" placeholder="https://example.com/feed.xml" required>
+    <label for="rss-channel-id"><%= t('admin.rssFeeds.publishChannelLabel') %></label>
+    <input id="rss-channel-id" type="text" name="channel_id" placeholder="Channel ID" required>
+    <label for="rss-label"><%= t('admin.rssFeeds.labelOptional') %></label>
+    <input id="rss-label" type="text" name="label" placeholder="<%= t('admin.rssFeeds.labelPlaceholder') %>">
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.rssFeeds.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.rssFeeds.thLabel') %></th><th scope="col"><%= t('admin.rssFeeds.thUrl') %></th><th scope="col"><%= t('admin.rssFeeds.thChannel') %></th><th scope="col"><%= t('admin.rssFeeds.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% feeds.forEach(function(f) { %>
+        <tr>
+          <td><%= f.label || '—' %></td>
+          <td class="mw-220 break-all fs-75"><%= f.feed_url %></td>
+          <td>#<%= f.channel_id %></td>
+          <td>
+            <button class="btn small <%= f.enabled ? 'success' : 'danger' %>" onclick="toggleFeed(<%= f.id %>, this)">
+              <%= f.enabled ? t('admin.commands.enabled') : t('admin.commands.disabled') %>
+            </button>
+          </td>
+          <td>
+            <form method="POST" action="/admin/rss-feeds/<%= f.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.rssFeeds.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (feeds.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.rssFeeds.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+async function toggleFeed(id, btn) {
+  const res = await fetch(`/admin/rss-feeds/${id}/toggle`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+  const data = await res.json();
+  btn.textContent = data.enabled ? '<%= t("admin.commands.enabled") %>' : '<%= t("admin.commands.disabled") %>';
+  btn.className = 'btn small ' + (data.enabled ? 'success' : 'danger');
+}
+</script>
+
+<%- include('../partials/foot') %>

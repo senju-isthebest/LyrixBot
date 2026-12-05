@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">📋 <%= t('admin.cases.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.cases.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.cases.thType') %></th><th scope="col"><%= t('admin.cases.thMember') %></th><th scope="col"><%= t('admin.cases.thBy') %></th><th scope="col"><%= t('admin.cases.thReason') %></th><th scope="col"><%= t('admin.cases.thDate') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% cases.forEach(function(c) { %>
+        <tr>
+          <td>#<%= c.case_number %></td>
+          <td><span class="badge">📋 <%= c.action_type %></span></td>
+          <td><a href="/admin/member-timeline?user=<%= encodeURIComponent(c.user_id) %>"><code><%= c.user_id %></code></a></td>
+          <td><code><%= c.moderator_id %></code></td>
+          <td class="mw-220"><%= c.reason || '—' %></td>
+          <td class="text-muted text-xs"><%= c.created_at %></td>
+          <td>
+            <form method="POST" action="/admin/cases/<%= c.case_number %>/reason" class="flex gap-1">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="text" name="reason" placeholder="<%= t('admin.cases.newReasonPlaceholder') %>">
+              <button class="btn small primary" type="submit">✏️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (cases.length === 0) { %><tr><td colspan="7" class="text-muted"><%= t('admin.cases.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

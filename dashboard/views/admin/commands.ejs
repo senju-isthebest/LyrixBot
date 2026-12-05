@@ -1,0 +1,114 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title"><%= t('admin.commands.title') %></h2>
+</div>
+
+<div class="card glass">
+  <div class="flex gap-2 flex-wrap items-end">
+    <div>
+      <label for="cmd-search"><%= t('admin.commands.search') %></label>
+      <input type="search" id="cmd-search" class="m-0" placeholder="/ban">
+    </div>
+    <div>
+      <label for="cmd-category"><%= t('admin.commands.category') %></label>
+      <select id="cmd-category" class="m-0">
+        <option value=""><%= t('admin.commands.allCategories') %></option>
+        <% categories.forEach(function(c) { %><option value="<%= c %>"><%= c %></option><% }); %>
+      </select>
+    </div>
+    <div class="flex gap-2" role="group" aria-label="<%= t('admin.commands.bulk') %>">
+      <button class="btn small success" type="button" data-bulk="enable"><%= t('admin.commands.bulkEnable') %></button>
+      <button class="btn small danger" type="button" data-bulk="disable"><%= t('admin.commands.bulkDisable') %></button>
+      <button class="btn small" type="button" data-bulk="reset"><%= t('admin.commands.bulkReset') %></button>
+    </div>
+  </div>
+  <p class="text-muted text-xs" id="cmd-status" role="status" aria-live="polite"></p>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><input type="checkbox" id="cmd-select-all" aria-label="<%= t('admin.commands.selectVisible') %>"></th><th scope="col"><%= t('admin.commands.thCommand') %></th><th scope="col"><%= t('admin.commands.thStatus') %></th><th scope="col"><%= t('admin.commands.thAllowedChannels') %></th><th scope="col"><%= t('admin.commands.thAllowedRoles') %></th><th scope="col"><%= t('admin.commands.thCooldown') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% commands.forEach(function(c) { %>
+        <tr data-cmd="<%= c.command_name %>" data-category="<%= c.category %>">
+          <td><input type="checkbox" class="cmd-pick" value="<%= c.command_name %>" aria-label="/<%= c.command_name %>"></td>
+          <td><code>/<%= c.command_name %></code><div class="text-muted text-xs"><%= c.category %></div>
+            <div class="text-muted text-xs" data-usage="<%= c.usage.uses %>"><%= c.usage.uses %> <%= t('admin.commands.usesLabel') %><% if (c.usage.uses > 0) { %> · <%= c.usage.errors %> <%= t('admin.commands.errorsLabel') %> · <%= c.usage.avgLatencyMs %> ms<% } %></div></td>
+          <td>
+            <button class="btn small <%= c.enabled ? 'success' : 'danger' %>" onclick="toggleCmd('<%= c.command_name %>', this)">
+              <%= c.enabled ? t('admin.commands.enabled') : t('admin.commands.disabled') %>
+            </button>
+          </td>
+          <td colspan="3">
+            <form onsubmit="return saveRestrict(event, '<%= c.command_name %>')" class="flex gap-2">
+              <input type="text" name="channelIds" placeholder="Channel IDs (,)" aria-label="<%= t('admin.commands.thAllowedChannels') %>" value="<%= c.allowed_channel_ids.join(',') %>" class="m-0">
+              <input type="text" name="roleIds" placeholder="Role IDs (,)" aria-label="<%= t('admin.commands.thAllowedRoles') %>" value="<%= c.allowed_role_ids.join(',') %>" class="m-0">
+              <input type="number" name="cooldown" placeholder="3" aria-label="<%= t('admin.commands.thCooldown') %>" value="<%= c.cooldown_seconds || 3 %>" style="margin:0;width:80px" min="0" max="3600">
+              <button class="btn small primary" type="submit"><%= t('common.save') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+const statusEl = document.getElementById('cmd-status');
+const MSG = <%- JSON.stringify({ saved: t('admin.commands.msgSaved'), failed: t('admin.commands.msgFailed'), bulkDone: t('admin.commands.msgBulkDone'), none: t('admin.commands.msgNoneSelected') }).replace(/</g, '\\u003c') %>;
+function say(msg) { statusEl.textContent = msg; }
+
+async function toggleCmd(name, btn) {
+  try {
+    const res = await fetch(`/admin/commands/${name}/toggle`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    btn.textContent = data.enabled ? '<%= t("admin.commands.enabled") %>' : '<%= t("admin.commands.disabled") %>';
+    btn.className = 'btn small ' + (data.enabled ? 'success' : 'danger');
+  } catch { say(MSG.failed); }
+}
+async function saveRestrict(e, name) {
+  e.preventDefault();
+  try {
+    const res = await fetch(`/admin/commands/${name}/restrict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRF-Token': csrfToken },
+      body: new URLSearchParams(new FormData(e.target)),
+    });
+    say(res.ok ? MSG.saved + ' /' + name : MSG.failed + ' /' + name);
+  } catch { say(MSG.failed); }
+  return false;
+}
+
+const rows = () => Array.from(document.querySelectorAll('tbody tr[data-cmd]'));
+function applyFilter() {
+  const q = document.getElementById('cmd-search').value.trim().toLowerCase().replace(/^\//, '');
+  const cat = document.getElementById('cmd-category').value;
+  rows().forEach(r => { r.hidden = !((!q || r.dataset.cmd.includes(q)) && (!cat || r.dataset.category === cat)); });
+}
+document.getElementById('cmd-search').addEventListener('input', applyFilter);
+document.getElementById('cmd-category').addEventListener('change', applyFilter);
+document.getElementById('cmd-select-all').addEventListener('change', (e) => {
+  rows().filter(r => !r.hidden).forEach(r => { r.querySelector('.cmd-pick').checked = e.target.checked; });
+});
+document.querySelectorAll('[data-bulk]').forEach(btn => btn.addEventListener('click', async () => {
+  const names = rows().filter(r => r.querySelector('.cmd-pick').checked).map(r => r.dataset.cmd);
+  if (!names.length) return say(MSG.none);
+  try {
+    const res = await fetch('/admin/commands/bulk', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+      body: JSON.stringify({ action: btn.dataset.bulk, names }),
+    });
+    if (!res.ok) throw new Error();
+    say(MSG.bulkDone + ' ' + names.length);
+    setTimeout(() => location.reload(), 600);
+  } catch { say(MSG.failed); }
+}));
+</script>
+
+<%- include('../partials/foot') %>

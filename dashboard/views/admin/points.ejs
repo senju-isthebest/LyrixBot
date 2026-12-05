@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title"><%= t('admin.points.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.points.excludedNote').replace('{total}', total) %></p>
+
+<div class="card glass flex gap-10 items-center flex-wrap justify-between">
+  <form method="GET" action="/admin/points" class="flex gap-2">
+    <input type="text" name="q" value="<%= search %>" placeholder="<%= t('admin.points.searchPlaceholder') %>" style="margin:0;width:260px">
+    <button class="btn small" type="submit"><%= t('admin.points.searchBtn') %></button>
+    <% if (search) { %><a class="btn small" href="/admin/points"><%= t('common.cancel') %></a><% } %>
+  </form>
+  <a class="btn small primary" href="/admin/points/export.csv"><%= t('admin.points.exportCsv') %></a>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.points.thMember') %></th><th scope="col"><%= t('profile.points') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% staff.forEach(function(s) { %>
+        <tr>
+          <td>&lt;@<%= s.user_id %>&gt;</td>
+          <td><b><%= s.points.toLocaleString() %></b></td>
+          <td>
+            <form method="POST" action="/admin/points/<%= s.user_id %>/adjust" style="display:inline-flex;gap:6px">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="number" name="amount" placeholder="<%= t('admin.points.amountPlaceholder') %>" style="width:100px;margin:0" required>
+              <input type="text" name="reason" placeholder="<%= t('common.reason') %>">
+              <button class="btn small primary" type="submit"><%= t('common.save') %></button>
+            </form>
+            <form method="POST" action="/admin/points/<%= s.user_id %>/reset" style="display:inline"
+                  data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.points.confirmResetPoints') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.points.reset') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (staff.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.points.noResults') %></td></tr><% } %>
+    </tbody>
+  </table>
+
+  <% if (totalPages > 1) { %>
+    <div class="flex gap-2 justify-center mt-4">
+      <% if (page > 0) { %><a class="btn small" href="?page=<%= page - 1 %>&q=<%= encodeURIComponent(search) %>"><%= t('admin.points.prevPage') %></a><% } %>
+      <span style="color:var(--text-2);font-size:0.85rem;padding:8px"><%= t('admin.points.pageOf').replace('{page}', page + 1).replace('{total}', totalPages) %></span>
+      <% if (page < totalPages - 1) { %><a class="btn small" href="?page=<%= page + 1 %>&q=<%= encodeURIComponent(search) %>"><%= t('admin.points.nextPage') %></a><% } %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

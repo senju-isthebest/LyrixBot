@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🧭 <%= t('admin.timeline.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.timeline.intro') %></p>
+
+<div class="card glass">
+  <form method="GET" action="/admin/member-timeline" class="flex gap-2 flex-wrap items-end">
+    <div>
+      <label for="tl-user"><%= t('admin.timeline.userLabel') %></label>
+      <input id="tl-user" type="text" name="user" value="<%= raw %>" inputmode="numeric" pattern="[0-9]{15,25}" maxlength="25" required>
+    </div>
+    <button class="btn primary" type="submit"><%= t('admin.timeline.search') %></button>
+  </form>
+  <% if (searched && !valid) { %><p class="text-danger mt-3" role="alert"><%= t('admin.timeline.invalid') %></p><% } %>
+</div>
+
+<% if (valid && timeline) { %>
+  <div class="card glass">
+    <% if (timeline.events.length === 0) { %>
+      <p class="text-muted"><%= t('admin.timeline.empty') %></p>
+    <% } else { %>
+      <table class="data-table">
+        <thead><tr><th scope="col"><%= t('admin.timeline.thWhen') %></th><th scope="col"><%= t('admin.timeline.thEvent') %></th><th scope="col"><%= t('admin.timeline.thBy') %></th><th scope="col"><%= t('admin.timeline.thDetails') %></th></tr></thead>
+        <tbody>
+          <% timeline.events.forEach(function(e) {
+               var isCase = e.kind.indexOf('case:') === 0;
+               var label = isCase ? (t('admin.timeline.k.case') + ' #' + e.ref + ' · ' + e.kind.slice(5)) : t('admin.timeline.k.' + e.kind); %>
+            <tr>
+              <td class="text-muted text-sm"><%= e.at %></td>
+              <td><span class="badge"><%= label %></span></td>
+              <td><% if (e.actor) { %><code><%= e.actor %></code><% } else { %>—<% } %></td>
+              <td class="mw-220"><%= e.text || '—' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+<% } %>
+
+<%- include('../partials/foot') %>

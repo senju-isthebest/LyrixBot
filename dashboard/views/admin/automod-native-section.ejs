@@ -1,0 +1,54 @@
+<% if (apiError) { %>
+  <div class="card glass callout-danger">
+    ⚠️ <%= t('admin.automod.apiErrorPrefix') %> <%= apiError %><br>
+    <span class="text-muted text-sm"><%= t('admin.automod.apiErrorHint') %></span>
+  </div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.automod.createRule') %> — <%= t('admin.automod.keywordFilterSuffix') %></h3>
+  <form method="POST" action="/admin/automod/create-keyword">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="am-name"><%= t('admin.automod.ruleNameLabel') %></label>
+    <input id="am-name" type="text" name="name" placeholder="<%= t('admin.automod.ruleNamePlaceholder') %>">
+    <label for="am-keywords"><%= t('admin.automod.keywordsLabel') %></label>
+    <textarea id="am-keywords" name="keywords" rows="3" placeholder="<%= t('admin.automod.keywordsPlaceholder') %>" required></textarea>
+    <button class="btn primary" type="submit"><%= t('admin.automod.createRule') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.automod.currentRulesTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.automod.thName') %></th><th scope="col"><%= t('admin.automod.thType') %></th><th scope="col"><%= t('admin.automod.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% rules.forEach(function(r) { %>
+        <tr>
+          <td><%= r.name %></td>
+          <td><%= r.triggerLabel %></td>
+          <td><span class="badge <%= r.enabled ? 'on' : 'off' %>"><%= r.enabled ? t('admin.automod.enabled') : t('admin.automod.disabled') %></span></td>
+          <td class="flex gap-2">
+            <button class="btn small" onclick="toggleRule('<%= r.id %>', <%= r.enabled %>)"><%= t('admin.automod.toggleBtn') %></button>
+            <form method="POST" action="/admin/automod/<%= r.id %>/delete" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.automod.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit"><%= t('admin.automod.deleteBtn') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (rules.length === 0) { %><tr><td colspan="4" class="text-muted"><%= t('admin.automod.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+async function toggleRule(id, enabled) {
+  const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+  await fetch(`/admin/automod/${id}/toggle`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRF-Token': csrfToken },
+    body: 'enabled=' + enabled,
+  });
+  location.reload();
+}
+</script>

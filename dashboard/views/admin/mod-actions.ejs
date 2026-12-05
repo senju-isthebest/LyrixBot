@@ -1,0 +1,105 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🛡️ <%= t('admin.modActions.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.modActions.note') %></p>
+
+<div class="card glass mt-14">
+  <h3 class="card-title"><%= t('admin.modActions.formTitle') %></h3>
+  <form method="POST" action="/admin/mod-actions/submit" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.modActions.confirmSubmit') %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <div>
+        <label for="ma-action"><%= t('admin.modActions.fieldAction') %></label>
+        <select id="ma-action" name="action" required>
+          <% actions.forEach(function(a) { %><option value="<%= a %>"><%= t('admin.modActions.action.' + a) %></option><% }); %>
+        </select>
+      </div>
+      <div>
+        <label for="ma-target"><%= t('admin.modActions.fieldTarget') %></label>
+        <input id="ma-target" type="text" name="target" required inputmode="numeric" autocomplete="off" placeholder="<%= t('admin.modActions.targetPlaceholder') %>">
+      </div>
+      <div>
+        <label for="ma-duration"><%= t('admin.modActions.fieldDuration') %></label>
+        <input id="ma-duration" type="text" name="duration" maxlength="20" autocomplete="off" placeholder="30m / 12h / 7d">
+        <div class="text-muted text-sm"><%= t('admin.modActions.durationHint') %></div>
+      </div>
+      <div>
+        <label for="ma-delete-days"><%= t('admin.modActions.fieldDeleteDays') %></label>
+        <input id="ma-delete-days" type="number" name="delete_days" min="0" max="7" value="0">
+      </div>
+    </div>
+    <div class="mt-12">
+      <label for="ma-reason"><%= t('admin.modActions.fieldReason') %></label>
+      <input id="ma-reason" type="text" name="reason" maxlength="900" autocomplete="off">
+    </div>
+    <button class="btn primary mt-12" type="submit"><%= t('admin.modActions.submitBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass mt-18">
+  <h3 class="card-title">⏳ <%= t('admin.modActions.tempBansTitle') %></h3>
+  <table class="data-table">
+    <thead><tr>
+      <th scope="col"><%= t('admin.modActions.thUser') %></th>
+      <th scope="col"><%= t('admin.modActions.thUntil') %></th>
+      <th scope="col"><%= t('admin.modActions.thBannedBy') %></th>
+      <th scope="col"><%= t('admin.modActions.thStatus') %></th>
+      <th scope="col"><%= t('admin.modActions.thAction') %></th>
+    </tr></thead>
+    <tbody>
+      <% tempBans.forEach(function(b) { %>
+        <tr>
+          <td><code><%= b.user_id %></code></td>
+          <td><%= new Date(b.expires_at).toISOString().slice(0, 16).replace('T', ' ') %> UTC</td>
+          <td><code><%= b.banned_by %></code></td>
+          <td><%= t('admin.modActions.tb.' + b.status) %><% if (b.status === 'active' && b.attempts > 0) { %> <span class="text-muted text-sm">(<%= b.attempts %>)</span><% } %></td>
+          <td>
+            <% if (b.status === 'active') { %>
+              <form method="POST" action="/admin/mod-actions/tempbans/<%= b.id %>/unban" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.modActions.confirmUnban') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small success" type="submit"><%= t('admin.modActions.unbanNowBtn') %></button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (tempBans.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.modActions.noTempBans') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass mt-18">
+  <h3 class="card-title">📋 <%= t('admin.modActions.requestsTitle') %></h3>
+  <p class="text-muted text-sm"><a href="/admin/mod-actions"><%= t('admin.modActions.refresh') %></a></p>
+  <table class="data-table">
+    <thead><tr>
+      <th scope="col">#</th>
+      <th scope="col"><%= t('admin.modActions.thTime') %></th>
+      <th scope="col"><%= t('admin.modActions.thAction') %></th>
+      <th scope="col"><%= t('admin.modActions.thTarget') %></th>
+      <th scope="col"><%= t('admin.modActions.thBy') %></th>
+      <th scope="col"><%= t('admin.modActions.thStatus') %></th>
+      <th scope="col"><%= t('admin.modActions.thResult') %></th>
+    </tr></thead>
+    <tbody>
+      <% requests.forEach(function(r) { %>
+        <tr>
+          <td>#<%= r.id %></td>
+          <td><%= r.created_at %></td>
+          <td><%= t('admin.modActions.action.' + r.action) %><% if (r.duration_input) { %> <code><%= r.duration_input %></code><% } %></td>
+          <td><code><%= r.target_user_id %></code></td>
+          <td><code><%= r.actor_id %></code></td>
+          <td><%= t('admin.modActions.status.' + r.status) %></td>
+          <td class="mw-280"><%= r.result_text || '' %></td>
+        </tr>
+      <% }); %>
+      <% if (requests.length === 0) { %><tr><td colspan="7" class="text-muted"><%= t('admin.modActions.noRequests') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

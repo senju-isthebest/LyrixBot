@@ -1,0 +1,123 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title"><%= t('audit.title') %></h2>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🌐 <%= t('admin.auditLog.fullServerLogTitle') %></h3>
+  <p class="text-muted text-sm">
+    <% if (retentionDays > 0) { %>
+      🗑️ <%- t('admin.auditLog.retentionActive').replace('{days}', retentionDays) %>
+      <a href="/admin/system-config"><%= t('admin.auditLog.retentionChangeLink') %></a>
+    <% } else { %>
+      ♾️ <%= t('admin.auditLog.retentionDisabled') %>
+      <a href="/admin/system-config"><%= t('admin.auditLog.retentionChangeLink') %></a>
+    <% } %>
+  </p>
+  <form class="mb-18" method="POST" action="/admin/audit-log/settings">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="audit-log-channel"><%= t('admin.auditLog.channelLabel') %></label>
+    <input type="text" id="audit-log-channel" name="audit_log_channel_id" value="<%= auditSettings.channelId || '' %>" placeholder="<%= t('admin.auditLog.channelPlaceholder') %>">
+    <span class="mt-3 block" id="audit-log-events-legend"><%= t('admin.auditLog.enabledEventsLabel') %></span>
+    <div class="flex flex-wrap gap-10 mt-2 mb-14" role="group" aria-labelledby="audit-log-events-legend">
+      <% allAuditEvents.forEach(function(ev) { %>
+        <label class="flex items-center gap-5 m-0 fs-82">
+          <input type="checkbox" name="events" value="<%= ev %>" class="w-auto" <%= auditSettings.enabledEvents.includes(ev) ? 'checked' : '' %>>
+          <%= ev %>
+        </label>
+      <% }); %>
+    </div>
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </form>
+
+  <div class="flex gap-2 flex-wrap mb-3">
+    <a class="btn small <%= !serverEventFilter ? 'primary' : '' %>" href="/admin/audit-log"><%= t('admin.auditLog.filterAll') %></a>
+    <% allAuditEvents.forEach(function(ev) { %>
+      <a class="btn small <%= serverEventFilter === ev ? 'primary' : '' %>" href="/admin/audit-log?event=<%= ev %>"><%= ev %></a>
+    <% }); %>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.auditLog.thType') %></th><th scope="col"><%= t('admin.auditLog.thActor') %></th><th scope="col"><%= t('admin.auditLog.thTarget') %></th><th scope="col"><%= t('admin.auditLog.thDetails') %></th><th scope="col"><%= t('admin.auditLog.thTime') %></th></tr></thead>
+    <tbody>
+      <% serverEvents.forEach(function(e) { %>
+        <tr>
+          <td><span class="badge">📋 <%= e.event_type %></span></td>
+          <td><%= e.actor_id ? '<@' + e.actor_id + '>' : '—' %></td>
+          <td><%= e.target_id ? '<@' + e.target_id + '>' : '—' %></td>
+          <td class="mw-280 text-xs"><%= e.details?.description || '—' %></td>
+          <td class="text-muted text-xs"><%= e.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (serverEvents.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.auditLog.noEventsYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass flex justify-end gap-2">
+  <a class="btn small" href="/admin/audit-log/export-events.csv<%= serverEventFilter ? '?event=' + serverEventFilter : '' %>">⬇️ <%= t('admin.auditLog.exportEventsCsv') %></a>
+  <a class="btn small" href="/admin/audit-log/export-events.json<%= serverEventFilter ? '?event=' + serverEventFilter : '' %>">⬇️ <%= t('admin.auditLog.exportEventsJson') %></a>
+  <a class="btn small primary" href="/admin/audit-log/export.csv"><%= t('admin.auditLog.exportPointsCsv') %></a>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🛡️ <%= t('audit.antinuke') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.auditLog.thExecutor') %></th><th scope="col"><%= t('admin.auditLog.thAction') %></th><th scope="col"><%= t('admin.auditLog.thTarget') %></th><th scope="col"><%= t('admin.auditLog.thResponse') %></th><th scope="col"><%= t('admin.auditLog.thTime') %></th></tr></thead>
+    <tbody>
+      <% antiNuke.forEach(function(a) { %>
+        <tr>
+          <td>&lt;@<%= a.executor_id %>&gt;</td>
+          <td><span class="badge off"><%= a.action_type %></span></td>
+          <td><%= a.target_id ? '<@' + a.target_id + '>' : '—' %></td>
+          <td class="text-muted text-sm"><%= a.response || '—' %></td>
+          <td class="text-muted text-sm"><%= a.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (antiNuke.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('audit.empty') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🎖️ <%= t('audit.promotions') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.auditLog.thMember') %></th><th scope="col"><%= t('admin.auditLog.thFrom') %></th><th scope="col"><%= t('admin.auditLog.thTo') %></th><th scope="col"><%= t('admin.auditLog.thType') %></th><th scope="col"><%= t('admin.auditLog.thTime') %></th></tr></thead>
+    <tbody>
+      <% promotions.forEach(function(p) { %>
+        <tr>
+          <td>&lt;@<%= p.user_id %>&gt;</td>
+          <td><%= p.from_tier || '—' %></td>
+          <td><%= p.to_tier %></td>
+          <td><span class="badge <%= p.action === 'promotion' ? 'on' : 'off' %>"><%= p.action === 'promotion' ? t('admin.auditLog.promotionBadge') : t('admin.auditLog.demotionBadge') %></span></td>
+          <td class="text-muted text-sm"><%= p.notified_at %></td>
+        </tr>
+      <% }); %>
+      <% if (promotions.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('audit.empty') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">💎 <%= t('audit.points') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.auditLog.thMember') %></th><th scope="col"><%= t('admin.auditLog.thChange') %></th><th scope="col"><%= t('admin.auditLog.thReason') %></th><th scope="col"><%= t('admin.auditLog.thBy') %></th><th scope="col"><%= t('admin.auditLog.thTime') %></th></tr></thead>
+    <tbody>
+      <% pointHistory.forEach(function(h) { %>
+        <tr>
+          <td>&lt;@<%= h.user_id %>&gt;</td>
+          <td style="color:<%= h.delta >= 0 ? 'var(--success)' : 'var(--danger)' %>"><%= h.delta >= 0 ? '+' : '' %><%= h.delta %></td>
+          <td><%= h.reason %></td>
+          <td>&lt;@<%= h.by_user_id || 'system' %>&gt;</td>
+          <td class="text-muted text-sm"><%= h.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (pointHistory.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('audit.empty') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

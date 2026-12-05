@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7f5af0">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <title><%= t('brand') %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+  <div class="center-page">
+    <div class="login-card glass">
+      <h1>✨ Lyrix</h1>
+      <p style="color:var(--text-2);margin-bottom:26px">Enterprise Staff & Application Suite</p>
+      <a class="btn primary" style="display:block;padding:14px" href="/auth/discord">
+        🔗 <%= t('nav.login') %>
+      </a>
+      <div class="mt-22">
+        <select class="select-pill" aria-label="<%= t('a11y.languageSelect') %>" onchange="location.href='?lang='+this.value">
+          <% supportedLangs.forEach(function(l) { %>
+            <option value="<%= l %>" lang="<%= l %>" <%= l === lang ? 'selected' : '' %>><%= (typeof languageNames !== 'undefined' && languageNames[l]) || l.toUpperCase() %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+  </div>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

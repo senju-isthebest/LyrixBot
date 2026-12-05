@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">📮 <%= t('admin.appeals.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.appeals.formNote').replace('{path}', '/appeal') %></p>
+
+<div class="flex gap-2 my-14">
+  <a class="btn small <%= !statusFilter ? 'primary' : '' %>" href="/admin/appeals"><%= t('admin.appeals.filterAll') %></a>
+  <a class="btn small <%= statusFilter === 'pending' ? 'primary' : '' %>" href="/admin/appeals?status=pending"><%= t('admin.appeals.filterPending') %></a>
+  <a class="btn small <%= statusFilter === 'approved' ? 'primary' : '' %>" href="/admin/appeals?status=approved"><%= t('admin.appeals.filterApproved') %></a>
+  <a class="btn small <%= statusFilter === 'denied' ? 'primary' : '' %>" href="/admin/appeals?status=denied"><%= t('admin.appeals.filterDenied') %></a>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.appeals.thMember') %></th><th scope="col"><%= t('admin.appeals.thReason') %></th><th scope="col"><%= t('admin.appeals.thStatus') %></th><th scope="col"><%= t('admin.appeals.thAction') %></th></tr></thead>
+    <tbody>
+      <% appeals.forEach(function(a) { %>
+        <tr>
+          <td>#<%= a.id %></td>
+          <td><code><%= a.user_id %></code></td>
+          <td class="mw-280"><%= a.reason %></td>
+          <td>
+            <%= a.status === 'approved' ? t('admin.appeals.filterApproved') : a.status === 'denied' ? t('admin.appeals.filterDenied') : t('admin.appeals.filterPending') %>
+            <% if (a.review_note) { %><div class="fs-72 text-muted"><%= a.review_note %></div><% } %>
+          </td>
+          <td class="minw-220">
+            <% if (a.status === 'pending') { %>
+              <div class="flex gap-1 flex-wrap">
+                <form method="POST" action="/admin/appeals/<%= a.id %>/approve" class="flex gap-1">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="text" name="note" placeholder="<%= t('admin.appeals.notePlaceholder') %>">
+                  <button class="btn small success" type="submit"><%= t('admin.appeals.approveBtn') %></button>
+                </form>
+                <form method="POST" action="/admin/appeals/<%= a.id %>/deny" class="flex gap-1">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="text" name="note" placeholder="<%= t('admin.appeals.denyReasonPlaceholder') %>">
+                  <button class="btn small danger" type="submit"><%= t('admin.appeals.denyBtn') %></button>
+                </form>
+              </div>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (appeals.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.appeals.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

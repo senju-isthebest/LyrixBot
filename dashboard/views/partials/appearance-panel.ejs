@@ -1,0 +1,177 @@
+<%
+  var apThemes = ['system','cyberpunk','void','slate','ocean','sunset','forest','rose','royal','matrix','light','dawn','contrast','custom'];
+  var apBgs = ['classic','aurora','particles','stars','waves','matrix','blobs','none'];
+  var apMoods = ['calm','lofi','space','focus'];
+  var apFonts = ['system','inter','outfit','space-grotesk','nunito','lexend','atkinson','jetbrains-mono','cairo','kufi'];
+  var apScales = [90,100,110,125];
+  var apEmojiSample = ['✅','⚠️','🚀','🏆','🎫','🛡️','🎉','🔔'];
+%>
+<div data-nosnippet>
+<dialog id="appearance-dialog" class="ap-dialog glass" aria-labelledby="ap-title">
+  <div class="ap-head">
+    <h2 id="ap-title" class="card-title">🎨 <%= t('appearance.title') %></h2>
+    <button type="button" class="btn small" id="ap-close" data-ap-silent aria-label="<%= t('appearance.close') %>">✕</button>
+  </div>
+  <p class="text-muted text-xs"><%= t('appearance.intro') %></p>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.theme') %></legend>
+    <div class="ap-grid">
+      <% apThemes.forEach(function(th) { %>
+        <label class="ap-swatch-wrap">
+          <input type="radio" name="ap-theme" value="<%= th %>" class="ap-sr">
+          <span class="ap-swatch" <% if (th !== 'system') { %>data-theme="<%= th %>"<% } else { %>data-system="1"<% } %>>
+            <i class="ap-sw-a"></i><i class="ap-sw-b"></i>
+          </span>
+          <span class="ap-swatch-name"><%= t('theme.' + th) %></span>
+        </label>
+      <% }) %>
+    </div>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.accent') %></legend>
+    <label class="ap-inline"><input type="checkbox" id="ap-hue-default"> <%= t('appearance.accentDefault') %></label>
+    <input type="range" id="ap-hue" class="ap-hue" min="0" max="359" step="1" aria-label="<%= t('appearance.accent') %>">
+    <span class="text-muted text-xs"><%= t('appearance.accentHint') %></span>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.background') %></legend>
+    <div class="ap-chips">
+      <% apBgs.forEach(function(b) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-bg" value="<%= b %>" class="ap-sr"><span class="ap-chip"><%= t('appearance.bg.' + b) %></span></label>
+      <% }) %>
+    </div>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.motion') %></legend>
+    <div class="ap-chips">
+      <% ['full','subtle','off'].forEach(function(a) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-anim" value="<%= a %>" class="ap-sr"><span class="ap-chip"><%= t('appearance.anim.' + a) %></span></label>
+      <% }) %>
+    </div>
+    <p class="text-muted text-xs" id="ap-reduced-note" hidden><%= t('appearance.reducedNote') %></p>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.clickFx') %></legend>
+    <div class="ap-chips">
+      <% ['ripple','burst','none'].forEach(function(f) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-clickfx" value="<%= f %>" class="ap-sr"><span class="ap-chip"><%= t('appearance.fx.' + f) %></span></label>
+      <% }) %>
+    </div>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>🎨 <%= t('appearance.custom') %></legend>
+    <div class="ap-colors">
+      <% [['bg','customBg'],['text','customText'],['accent1','customAccent1'],['accent2','customAccent2']].forEach(function(c) { %>
+        <label class="ap-color"><input type="color" id="ap-c-<%= c[0] %>" data-custom="<%= c[0] %>" aria-label="<%= t('appearance.' + c[1]) %>"><span class="text-xs"><%= t('appearance.' + c[1]) %></span></label>
+      <% }) %>
+    </div>
+    <p class="text-muted text-xs"><%= t('appearance.customHint') %></p>
+    <div class="ap-row">
+      <button type="button" class="btn small" id="ap-custom-export" data-ap-silent><%= t('appearance.customExport') %></button>
+      <button type="button" class="btn small" id="ap-custom-import" data-ap-silent><%= t('appearance.customImport') %></button>
+      <button type="button" class="btn small danger" id="ap-custom-reset" data-ap-silent><%= t('appearance.customReset') %></button>
+    </div>
+    <textarea id="ap-custom-json" class="ap-json" rows="3" dir="ltr" spellcheck="false" aria-label="<%= t('appearance.customJson') %>" placeholder='{"lyrixTheme":1,"colors":{...}}'></textarea>
+    <p class="text-xs" id="ap-custom-msg" role="status" data-invalid="<%= t('appearance.customInvalid') %>" data-imported="<%= t('appearance.customImported') %>" data-exported="<%= t('appearance.customExported') %>"></p>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend><%= t('appearance.density') %></legend>
+    <div class="ap-chips">
+      <% ['comfortable','compact','spacious'].forEach(function(d) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-density" value="<%= d %>" class="ap-sr"><span class="ap-chip"><%= t('appearance.density.' + d) %></span></label>
+      <% }) %>
+    </div>
+    <label class="ap-inline"><input type="checkbox" id="ap-seasonal"> <%= t('appearance.seasonalOn') %></label>
+    <span class="text-muted text-xs"><%= t('appearance.seasonalHint') %></span>
+    <button type="button" class="btn small" id="ap-preset-easy" data-ap-silent><%= t('appearance.presetEasy') %></button>
+    <span class="text-muted text-xs"><%= t('appearance.presetHint') %></span>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>🔤 <%= t('appearance.font') %></legend>
+    <div class="ap-row">
+      <label for="ap-font"><%= t('appearance.fontFamily') %></label>
+      <select id="ap-font" class="select-pill">
+        <% apFonts.forEach(function(f) { %><option value="<%= f %>"><%= t('appearance.font.' + f) %></option><% }) %>
+      </select>
+    </div>
+    <div class="ap-chips" role="radiogroup" aria-label="<%= t('appearance.fontSize') %>">
+      <% apScales.forEach(function(sc) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-fscale" value="<%= sc %>" class="ap-sr"><span class="ap-chip"><%= sc %>%</span></label>
+      <% }) %>
+    </div>
+    <p class="ap-font-preview" data-no-emoji><b><%= t('appearance.fontPreviewTitle') %></b><br><span class="text-muted text-xs"><%= t('appearance.fontPreviewText') %> 0123456789</span></p>
+    <p class="text-muted text-xs"><%= t('appearance.fontHint') %></p>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>✨ <%= t('appearance.emoji') %></legend>
+    <div class="ap-chips">
+      <% ['lyrix','native'].forEach(function(e) { %>
+        <label class="ap-chip-wrap"><input type="radio" name="ap-emoji" value="<%= e %>" class="ap-sr"><span class="ap-chip"><%= t('appearance.emoji.' + e) %></span></label>
+      <% }) %>
+    </div>
+    <div class="ap-emoji-strip" aria-hidden="true"><% apEmojiSample.forEach(function(e) { %><span><%= e %></span><% }) %></div>
+    <p class="text-muted text-xs"><%= t('appearance.emojiHint') %></p>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>🔊 <%= t('appearance.sounds') %></legend>
+    <label class="ap-inline"><input type="checkbox" id="ap-sounds-on"> <%= t('appearance.soundsOn') %></label>
+    <div class="ap-row">
+      <label for="ap-sound-pack"><%= t('appearance.soundPack') %></label>
+      <select id="ap-sound-pack" class="select-pill">
+        <% ['soft','glass','retro'].forEach(function(p) { %><option value="<%= p %>"><%= t('appearance.pack.' + p) %></option><% }) %>
+      </select>
+    </div>
+    <div class="ap-row">
+      <label for="ap-sound-vol"><%= t('appearance.volume') %></label>
+      <input type="range" id="ap-sound-vol" min="0" max="100" step="1">
+    </div>
+    <label class="ap-inline"><input type="checkbox" id="ap-sound-hover"> <%= t('appearance.soundHover') %></label>
+    <button type="button" class="btn small" id="ap-sound-test" data-ap-silent><%= t('appearance.soundTest') %></button>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>🎵 <%= t('appearance.music') %></legend>
+    <label class="ap-inline"><input type="checkbox" id="ap-music-on"> <%= t('appearance.musicOn') %></label>
+    <div class="ap-row">
+      <label for="ap-music-mood"><%= t('appearance.mood') %></label>
+      <select id="ap-music-mood" class="select-pill">
+        <% apMoods.forEach(function(m) { %><option value="<%= m %>"><%= t('appearance.mood.' + m) %></option><% }) %>
+        <option value="custom" hidden disabled><%= t('appearance.mood.custom') %></option>
+      </select>
+    </div>
+    <div class="ap-row">
+      <label for="ap-music-vol"><%= t('appearance.volume') %></label>
+      <input type="range" id="ap-music-vol" min="0" max="100" step="1">
+    </div>
+    <div class="ap-row">
+      <label class="btn small" for="ap-music-file"><%= t('appearance.musicUpload') %></label>
+      <input type="file" id="ap-music-file" class="ap-sr" accept="audio/*">
+      <button type="button" class="btn small danger" id="ap-music-remove" hidden><%= t('appearance.musicRemove') %></button>
+    </div>
+    <p class="text-xs" id="ap-music-msg" role="status" data-invalid="<%= t('appearance.fileInvalid') %>" data-failed="<%= t('appearance.fileFailed') %>"></p>
+    <p class="text-muted text-xs" id="ap-music-status" role="status" data-off="<%= t('appearance.musicStatusOff') %>" data-waiting="<%= t('appearance.musicStatusWaiting') %>" data-playing="<%= t('appearance.musicStatusPlaying') %>"></p>
+    <p class="text-muted text-xs"><%= t('appearance.musicHint') %></p>
+  </fieldset>
+
+  <fieldset class="ap-group">
+    <legend>☁️ <%= t('appearance.sync') %></legend>
+    <label class="ap-inline"><input type="checkbox" id="ap-sync"> <%= t('appearance.syncOn') %></label>
+    <p class="text-muted text-xs"><%= t('appearance.syncHint') %></p>
+  </fieldset>
+
+  <div class="ap-foot">
+    <button type="button" class="btn danger small" id="ap-reset" data-ap-silent><%= t('appearance.reset') %></button>
+    <button type="button" class="btn primary" onclick="document.getElementById('ap-close').click()"><%= t('appearance.done') %></button>
+  </div>
+</dialog>
+</div>

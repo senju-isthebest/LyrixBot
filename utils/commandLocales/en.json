@@ -1,0 +1,1055 @@
+{
+  "absence": {
+    "description": "Staff absence tracking system"
+  },
+  "achievements": {
+    "description": "View your achievements or another member's"
+  },
+  "addpoints": {
+    "description": "Add points to a staff member"
+  },
+  "afk": {
+    "description": "Set your AFK status — the bot auto-replies to mentions"
+  },
+  "appeal-review": {
+    "description": "Review ban appeal requests"
+  },
+  "apply-blacklist": {
+    "description": "Manage the application system blacklist"
+  },
+  "apply-publish": {
+    "description": "Publish a periodic announcement of newly accepted applicants"
+  },
+  "apply-toggle": {
+    "description": "Open or close applications"
+  },
+  "result": {
+    "description": "Accept or reject an application"
+  },
+  "setup-apply": {
+    "description": "Send the application panel to a channel"
+  },
+  "autoresponder": {
+    "description": "Manage auto-responders"
+  },
+  "birthday": {
+    "description": "Your birthday"
+  },
+  "points-bonus-status": {
+    "description": "Show the current points multiplier status"
+  },
+  "points-bonus-stop": {
+    "description": "Stop the current points multiplier immediately"
+  },
+  "points-bonus": {
+    "description": "Activate or schedule a temporary points multiplier"
+  },
+  "case": {
+    "description": "View and edit unified moderation cases"
+  },
+  "confess": {
+    "description": "Send an anonymous confession to the server"
+  },
+  "daily": {
+    "description": "Claim your daily reward and keep your streak"
+  },
+  "demote": {
+    "description": "Demote a staff member by one rank"
+  },
+  "giveaway": {
+    "description": "Manage giveaways"
+  },
+  "help": {
+    "description": "List all bot commands"
+  },
+  "invites": {
+    "description": "Show invite counts"
+  },
+  "azkar": {
+    "description": "Show a random dhikr or dua"
+  },
+  "list-reciters": {
+    "description": "List all available reciters with details"
+  },
+  "play-quran": {
+    "description": "Play a surah in the voice of a famous reciter"
+  },
+  "prayer": {
+    "description": "Show prayer times for any city"
+  },
+  "quran-queue": {
+    "description": "Manage the recitation queue"
+  },
+  "quran-skip": {
+    "description": "Skip the current surah and move to the next in the queue"
+  },
+  "quran-stop": {
+    "description": "Stop the recitation and leave the voice channel"
+  },
+  "quran": {
+    "description": "Show a Quran verse with its tafsir"
+  },
+  "radio": {
+    "description": "Open the Holy Quran radio control panel"
+  },
+  "setup-islamic": {
+    "description": "Set up Islamic features (radio, azkar, adhan)"
+  },
+  "leaderboard": {
+    "description": "Ranking of all staff by points"
+  },
+  "levelroles": {
+    "description": "Manage automatic reward roles at point milestones"
+  },
+  "ban": {
+    "description": "Ban a member from the server"
+  },
+  "kick": {
+    "description": "Kick a member from the server"
+  },
+  "purge": {
+    "description": "Delete several messages from the channel at once"
+  },
+  "timeout": {
+    "description": "Timeout a member"
+  },
+  "unban": {
+    "description": "Unban an account"
+  },
+  "untimeout": {
+    "description": "Remove a member's timeout"
+  },
+  "warn": {
+    "description": "Warn a member"
+  },
+  "warnings": {
+    "description": "Manage member warnings"
+  },
+  "note": {
+    "description": "Private staff notes on a member (hidden from them)"
+  },
+  "points": {
+    "description": "View your points or another staff member's"
+  },
+  "poll": {
+    "description": "Create a poll"
+  },
+  "profile": {
+    "description": "View your profile or another staff member's"
+  },
+  "quests": {
+    "description": "Your daily quest progress"
+  },
+  "rank": {
+    "description": "Your visual rank card"
+  },
+  "reaction-roles": {
+    "description": "Manage reaction roles"
+  },
+  "redeem-admin": {
+    "description": "Manage redeem codes"
+  },
+  "redeem": {
+    "description": "Redeem a points code"
+  },
+  "remind": {
+    "description": "Have the bot remind you of something later"
+  },
+  "removepoints": {
+    "description": "Remove points from a staff member"
+  },
+  "request-promotion": {
+    "description": "Request a promotion if you are eligible"
+  },
+  "resetpoints": {
+    "description": "Fully reset a staff member's points"
+  },
+  "season": {
+    "description": "Manage seasons (seasonal leaderboards)"
+  },
+  "server-backup": {
+    "description": "Back up the server structure (roles and channels) for emergencies"
+  },
+  "setpoints": {
+    "description": "Set a specific number of points for a staff member"
+  },
+  "settings": {
+    "description": "Your personal bot settings"
+  },
+  "setup-ticket-departments": {
+    "description": "Manage ticket departments (support, reports, partnerships…)"
+  },
+  "setup-tickets": {
+    "description": "Send the ticket-opening panel"
+  },
+  "setup-verification": {
+    "description": "Set up the verification gate for new members"
+  },
+  "shop": {
+    "description": "Browse the server shop"
+  },
+  "snipe": {
+    "description": "Show the last deleted message in this channel"
+  },
+  "suggest": {
+    "description": "Submit a suggestion to improve the server"
+  },
+  "suggestion": {
+    "description": "Manage a suggestion"
+  },
+  "tag": {
+    "description": "Canned responses to speed up ticket replies"
+  },
+  "temprole": {
+    "description": "Manage temporary roles"
+  },
+  "ticket": {
+    "description": "Manage the ticket (for ticket staff)"
+  },
+  "ticketstaff": {
+    "description": "Manage ticket staff members (individual access without a role)"
+  },
+  "translate": {
+    "description": "Translate text"
+  },
+  "watchlist": {
+    "description": "Watchlist of suspected members"
+  },
+  "absence.set": {
+    "description": "Register your absence"
+  },
+  "absence.set.duration": {
+    "description": "Number of days (e.g. 7)"
+  },
+  "absence.set.reason": {
+    "description": "Reason for absence"
+  },
+  "absence.end": {
+    "description": "End your current absence early"
+  },
+  "absence.list": {
+    "description": "Show all members currently absent"
+  },
+  "absence.status": {
+    "description": "Show a specific member's absence status"
+  },
+  "absence.status.member": {
+    "description": "Member"
+  },
+  "achievements.member": {
+    "description": "Member (optional)"
+  },
+  "addpoints.user": {
+    "description": "Member"
+  },
+  "addpoints.points": {
+    "description": "Number of points"
+  },
+  "addpoints.reason": {
+    "description": "Reason (optional)"
+  },
+  "afk.reason": {
+    "description": "Reason (optional)"
+  },
+  "appeal-review.list": {
+    "description": "Show pending requests"
+  },
+  "appeal-review.approve": {
+    "description": "Accept an appeal (unbans automatically)"
+  },
+  "appeal-review.approve.id": {
+    "description": "Request number"
+  },
+  "appeal-review.approve.note": {
+    "description": "Note (optional)"
+  },
+  "appeal-review.deny": {
+    "description": "Reject an appeal"
+  },
+  "appeal-review.deny.id": {
+    "description": "Request number"
+  },
+  "appeal-review.deny.note": {
+    "description": "Reason for rejection"
+  },
+  "apply-blacklist.add": {
+    "description": "Ban a member from applying"
+  },
+  "apply-blacklist.add.member": {
+    "description": "Member"
+  },
+  "apply-blacklist.add.reason": {
+    "description": "Reason"
+  },
+  "apply-blacklist.remove": {
+    "description": "Remove a member from the blacklist"
+  },
+  "apply-blacklist.remove.member": {
+    "description": "Member"
+  },
+  "apply-blacklist.list": {
+    "description": "Show the current blacklist"
+  },
+  "apply-toggle.state": {
+    "description": "New status"
+  },
+  "result.member": {
+    "description": "The applicant"
+  },
+  "result.type": {
+    "description": "Application department"
+  },
+  "result.decision": {
+    "description": "Result"
+  },
+  "result.reason": {
+    "description": "Reason for acceptance/rejection (optional)"
+  },
+  "setup-apply.channel": {
+    "description": "Channel to send the application panel in"
+  },
+  "autoresponder.add": {
+    "description": "Add a new auto-response"
+  },
+  "autoresponder.add.trigger": {
+    "description": "Trigger word/phrase"
+  },
+  "autoresponder.add.response": {
+    "description": "Response"
+  },
+  "autoresponder.add.match_type": {
+    "description": "Match type"
+  },
+  "autoresponder.remove": {
+    "description": "Delete an auto-response"
+  },
+  "autoresponder.remove.id": {
+    "description": "Response number (from /autoresponder list)"
+  },
+  "autoresponder.list": {
+    "description": "Show all auto-responses"
+  },
+  "birthday.set": {
+    "description": "Register your birthday"
+  },
+  "birthday.set.month": {
+    "description": "Month (1-12)"
+  },
+  "birthday.set.day": {
+    "description": "Day (1-31)"
+  },
+  "birthday.set.year": {
+    "description": "Year (optional)"
+  },
+  "birthday.remove": {
+    "description": "Delete your registered birthday"
+  },
+  "birthday.upcoming": {
+    "description": "Upcoming birthdays in the server"
+  },
+  "points-bonus.now": {
+    "description": "Activate a points multiplier now for a set duration"
+  },
+  "points-bonus.now.multiplier": {
+    "description": "Desired multiplier, e.g. 3 means x3"
+  },
+  "points-bonus.now.duration": {
+    "description": "Bonus duration like 30m, 12h, 3d"
+  },
+  "points-bonus.schedule": {
+    "description": "Schedule a points multiplier for later"
+  },
+  "points-bonus.schedule.multiplier": {
+    "description": "Desired multiplier, e.g. 3 means x3"
+  },
+  "points-bonus.schedule.duration": {
+    "description": "Bonus duration like 30m, 12h, 3d"
+  },
+  "points-bonus.schedule.start_time": {
+    "description": "Start time as YYYY-MM-DD HH:MM (e.g. 2026-06-02 15:00)"
+  },
+  "case.view": {
+    "description": "Show a single case"
+  },
+  "case.view.number": {
+    "description": "Case number"
+  },
+  "case.reason": {
+    "description": "Edit a case's reason"
+  },
+  "case.reason.number": {
+    "description": "Case number"
+  },
+  "case.reason.reason": {
+    "description": "New reason"
+  },
+  "case.history": {
+    "description": "Show all cases for a specific member"
+  },
+  "case.history.member": {
+    "description": "Member"
+  },
+  "case.recent": {
+    "description": "Latest cases in the server"
+  },
+  "confess.message": {
+    "description": "Your confession"
+  },
+  "demote.member": {
+    "description": "Member to demote"
+  },
+  "demote.reason": {
+    "description": "Reason for demotion"
+  },
+  "giveaway.start": {
+    "description": "Start a new giveaway"
+  },
+  "giveaway.start.prize": {
+    "description": "Prize"
+  },
+  "giveaway.start.duration": {
+    "description": "Duration (e.g. 1h, 3d, 30m)"
+  },
+  "giveaway.start.winners": {
+    "description": "Number of winners"
+  },
+  "giveaway.start.required_role": {
+    "description": "Role required to enter"
+  },
+  "giveaway.start.min_points": {
+    "description": "Minimum points to enter"
+  },
+  "giveaway.end": {
+    "description": "End a giveaway early"
+  },
+  "giveaway.end.id": {
+    "description": "Giveaway number"
+  },
+  "giveaway.reroll": {
+    "description": "Pick new winners for an ended giveaway"
+  },
+  "giveaway.reroll.id": {
+    "description": "Giveaway number"
+  },
+  "invites.check": {
+    "description": "Show a member's invite count (or yours)"
+  },
+  "invites.check.member": {
+    "description": "Member"
+  },
+  "invites.leaderboard": {
+    "description": "Top inviters"
+  },
+  "azkar.category": {
+    "description": "Choose the category"
+  },
+  "list-reciters.filter": {
+    "description": "Filter by narration (riwaya)"
+  },
+  "list-reciters.page": {
+    "description": "Page number"
+  },
+  "play-quran.reciter": {
+    "description": "Reciter name (Arabic or English) — search by name"
+  },
+  "play-quran.surah": {
+    "description": "Surah name or number — search by name or number"
+  },
+  "play-quran.volume": {
+    "description": "Volume (10–200, default: 100)"
+  },
+  "play-quran.loop": {
+    "description": "Repeat the surah automatically?"
+  },
+  "play-quran.queue": {
+    "description": "Add surahs to the queue after this one (comma-separated numbers, e.g. 18,36,67)"
+  },
+  "prayer.country": {
+    "description": "Country name (English)"
+  },
+  "prayer.city": {
+    "description": "City name (English)"
+  },
+  "quran-queue.view": {
+    "description": "Show the current queue"
+  },
+  "quran-queue.add": {
+    "description": "Add one or more surahs to the queue"
+  },
+  "quran-queue.add.surahs": {
+    "description": "Surah numbers separated by commas (e.g. 18,36,67)"
+  },
+  "quran-queue.clear": {
+    "description": "Clear the queue"
+  },
+  "quran.surah": {
+    "description": "Surah number 1-114"
+  },
+  "quran.ayah": {
+    "description": "Verse number"
+  },
+  "setup-islamic.radio": {
+    "description": "Set up the radio voice channel"
+  },
+  "setup-islamic.azkar": {
+    "description": "Set up the automatic azkar channel"
+  },
+  "setup-islamic.prayer": {
+    "description": "Set up prayer time and adhan alerts"
+  },
+  "levelroles.add": {
+    "description": "Add a reward role at a points threshold"
+  },
+  "levelroles.add.points": {
+    "description": "Required points"
+  },
+  "levelroles.add.role": {
+    "description": "Role"
+  },
+  "levelroles.remove": {
+    "description": "Remove a reward role"
+  },
+  "levelroles.remove.role": {
+    "description": "Role"
+  },
+  "levelroles.list": {
+    "description": "Show all configured reward roles"
+  },
+  "ban.member": {
+    "description": "Member (or ID)"
+  },
+  "ban.reason": {
+    "description": "Reason"
+  },
+  "ban.duration": {
+    "description": "Temporary ban: e.g. 7d, 12h or 2w (empty = permanent)"
+  },
+  "ban.delete_days": {
+    "description": "Delete their messages from the last N days (0-7)"
+  },
+  "kick.member": {
+    "description": "Member"
+  },
+  "kick.reason": {
+    "description": "Reason"
+  },
+  "purge.amount": {
+    "description": "Number of messages (1-100)"
+  },
+  "purge.member": {
+    "description": "Delete only this member's messages"
+  },
+  "timeout.member": {
+    "description": "Member"
+  },
+  "timeout.duration": {
+    "description": "Duration — e.g. 10m, 2h, 1d"
+  },
+  "timeout.reason": {
+    "description": "Reason"
+  },
+  "unban.user_id": {
+    "description": "ID of the banned account"
+  },
+  "unban.reason": {
+    "description": "Reason"
+  },
+  "untimeout.member": {
+    "description": "Member"
+  },
+  "untimeout.reason": {
+    "description": "Reason"
+  },
+  "warn.member": {
+    "description": "Member to warn"
+  },
+  "warn.reason": {
+    "description": "Reason for the warning"
+  },
+  "warnings.list": {
+    "description": "Show a member's warnings"
+  },
+  "warnings.list.member": {
+    "description": "Member"
+  },
+  "warnings.remove": {
+    "description": "Delete a single warning by number"
+  },
+  "warnings.remove.id": {
+    "description": "Warning number"
+  },
+  "warnings.clear": {
+    "description": "Clear all of a member's warnings"
+  },
+  "warnings.clear.member": {
+    "description": "Member"
+  },
+  "note.add": {
+    "description": "Add a note"
+  },
+  "note.add.member": {
+    "description": "Member"
+  },
+  "note.add.content": {
+    "description": "Note"
+  },
+  "note.list": {
+    "description": "Show a member's notes"
+  },
+  "note.list.member": {
+    "description": "Member"
+  },
+  "note.remove": {
+    "description": "Delete a note by number"
+  },
+  "note.remove.id": {
+    "description": "Note number"
+  },
+  "points.user": {
+    "description": "Member (optional)"
+  },
+  "poll.question": {
+    "description": "Question"
+  },
+  "poll.options": {
+    "description": "Options separated by commas (max 5)"
+  },
+  "poll.duration": {
+    "description": "Poll duration (e.g. 1h, 1d) — leave empty for an open-ended poll"
+  },
+  "profile.user": {
+    "description": "Staff member (optional)"
+  },
+  "rank.member": {
+    "description": "Member (optional)"
+  },
+  "reaction-roles.add": {
+    "description": "Link a reaction to a role on a specific message"
+  },
+  "reaction-roles.add.message_id": {
+    "description": "Message ID"
+  },
+  "reaction-roles.add.emoji": {
+    "description": "Emoji (Unicode or custom emoji)"
+  },
+  "reaction-roles.add.role": {
+    "description": "Role to grant"
+  },
+  "reaction-roles.add.channel": {
+    "description": "Channel containing the message (optional if it is the current channel)"
+  },
+  "reaction-roles.remove": {
+    "description": "Remove a reaction link from a message"
+  },
+  "reaction-roles.remove.message_id": {
+    "description": "Message ID"
+  },
+  "reaction-roles.remove.emoji": {
+    "description": "Emoji"
+  },
+  "reaction-roles.list": {
+    "description": "Show all active reaction roles in the server"
+  },
+  "redeem-admin.create": {
+    "description": "Create a new code"
+  },
+  "redeem-admin.create.points": {
+    "description": "Number of points"
+  },
+  "redeem-admin.create.max_uses": {
+    "description": "Maximum uses (default 1)"
+  },
+  "redeem-admin.create.custom_code": {
+    "description": "Custom code (optional, otherwise generated automatically)"
+  },
+  "redeem-admin.create.expires_in_days": {
+    "description": "Expires after how many days (optional)"
+  },
+  "redeem-admin.list": {
+    "description": "Show all codes"
+  },
+  "redeem-admin.delete": {
+    "description": "Delete a code"
+  },
+  "redeem-admin.delete.code": {
+    "description": "Code"
+  },
+  "redeem.code": {
+    "description": "Code"
+  },
+  "remind.me": {
+    "description": "Create a new reminder"
+  },
+  "remind.me.duration": {
+    "description": "After how long — e.g. 10m, 2h, 1d"
+  },
+  "remind.me.message": {
+    "description": "Reminder"
+  },
+  "remind.list": {
+    "description": "Show your active reminders"
+  },
+  "remind.cancel": {
+    "description": "Cancel a reminder"
+  },
+  "remind.cancel.id": {
+    "description": "Reminder number (from /remind list)"
+  },
+  "removepoints.user": {
+    "description": "Staff member"
+  },
+  "removepoints.points": {
+    "description": "Number of points"
+  },
+  "removepoints.reason": {
+    "description": "Reason (optional)"
+  },
+  "resetpoints.user": {
+    "description": "Staff member"
+  },
+  "season.end": {
+    "description": "End the current season: archives the leaderboard and resets everyone's points"
+  },
+  "season.list": {
+    "description": "Show all past seasons"
+  },
+  "season.leaderboard": {
+    "description": "Show an archived season's leaderboard"
+  },
+  "season.leaderboard.name": {
+    "description": "Season name (leave empty for the latest archived season)"
+  },
+  "server-backup.create": {
+    "description": "Take a snapshot of the server's roles and channels"
+  },
+  "server-backup.create.label": {
+    "description": "Label (optional)"
+  },
+  "server-backup.list": {
+    "description": "Show available backups"
+  },
+  "server-backup.restore": {
+    "description": "Restore missing roles/channels from a backup"
+  },
+  "server-backup.restore.id": {
+    "description": "Backup number (from /server-backup list)"
+  },
+  "server-backup.restore.roles": {
+    "description": "Restore missing roles? (default: yes)"
+  },
+  "server-backup.restore.channels": {
+    "description": "Restore missing channels? (default: no)"
+  },
+  "server-backup.delete": {
+    "description": "Delete a backup"
+  },
+  "server-backup.delete.id": {
+    "description": "Backup number"
+  },
+  "setpoints.user": {
+    "description": "Staff member"
+  },
+  "setpoints.points": {
+    "description": "New number of points"
+  },
+  "settings.dm": {
+    "description": "Enable/disable DMs from the bot (application results, promotions, etc.)"
+  },
+  "settings.dm.state": {
+    "description": "Status"
+  },
+  "setup-ticket-departments.add": {
+    "description": "Add a new department"
+  },
+  "setup-ticket-departments.add.name": {
+    "description": "Department name"
+  },
+  "setup-ticket-departments.add.category": {
+    "description": "Category under which this department's tickets are created"
+  },
+  "setup-ticket-departments.add.staff_role": {
+    "description": "Role of this department's staff"
+  },
+  "setup-ticket-departments.add.emoji": {
+    "description": "Emoji (optional)"
+  },
+  "setup-ticket-departments.remove": {
+    "description": "Delete a department"
+  },
+  "setup-ticket-departments.remove.id": {
+    "description": "Department number"
+  },
+  "setup-ticket-departments.post": {
+    "description": "Post the department selection panel in this channel"
+  },
+  "setup-tickets.channel": {
+    "description": "Channel to send the panel in"
+  },
+  "setup-tickets.title": {
+    "description": "Custom title (optional)"
+  },
+  "setup-tickets.description": {
+    "description": "Custom description (optional)"
+  },
+  "setup-verification.channel": {
+    "description": "Channel where the verification gate is posted"
+  },
+  "setup-verification.verified_role": {
+    "description": "Role granted after verification"
+  },
+  "setup-verification.unverified_role": {
+    "description": "\"Unverified\" role removed on verification (optional)"
+  },
+  "setup-verification.min_account_age_hours": {
+    "description": "Minimum account age in hours (optional, 0 = no requirement)"
+  },
+  "suggest.content": {
+    "description": "Write your suggestion"
+  },
+  "suggestion.delete": {
+    "description": "Delete a suggestion (owner only if pending, or staff at any time)"
+  },
+  "suggestion.delete.id": {
+    "description": "Suggestion number"
+  },
+  "tag.use": {
+    "description": "Send a canned response"
+  },
+  "tag.use.name": {
+    "description": "Response name"
+  },
+  "tag.create": {
+    "description": "Create/edit a canned response"
+  },
+  "tag.create.name": {
+    "description": "Response name"
+  },
+  "tag.create.content": {
+    "description": "Response content"
+  },
+  "tag.list": {
+    "description": "Show all canned responses"
+  },
+  "tag.delete": {
+    "description": "Delete a canned response"
+  },
+  "tag.delete.name": {
+    "description": "Response name"
+  },
+  "temprole.add": {
+    "description": "Grant a temporary role to a member"
+  },
+  "temprole.add.member": {
+    "description": "Member"
+  },
+  "temprole.add.role": {
+    "description": "Role"
+  },
+  "temprole.add.duration": {
+    "description": "Duration (e.g. 1h, 7d)"
+  },
+  "temprole.remove": {
+    "description": "Remove a temporary role before it expires"
+  },
+  "temprole.remove.member": {
+    "description": "Member"
+  },
+  "temprole.remove.role": {
+    "description": "Role"
+  },
+  "temprole.list": {
+    "description": "Show all active temporary roles"
+  },
+  "ticket.priority": {
+    "description": "Set this ticket's priority (inside the ticket channel)"
+  },
+  "ticket.priority.level": {
+    "description": "Priority"
+  },
+  "ticket.add": {
+    "description": "Add a member to this ticket (inside the ticket channel)"
+  },
+  "ticket.add.member": {
+    "description": "Member"
+  },
+  "ticket.remove": {
+    "description": "Remove a member you added to this ticket (inside the ticket channel)"
+  },
+  "ticket.remove.member": {
+    "description": "Member"
+  },
+  "ticket.reopen": {
+    "description": "Reopen a closed ticket (in a new channel)"
+  },
+  "ticket.reopen.id": {
+    "description": "Ticket number"
+  },
+  "ticketstaff.add": {
+    "description": "Add a member to the ticket staff"
+  },
+  "ticketstaff.add.member": {
+    "description": "Member"
+  },
+  "ticketstaff.remove": {
+    "description": "Remove a member from the ticket staff"
+  },
+  "ticketstaff.remove.member": {
+    "description": "Member"
+  },
+  "ticketstaff.list": {
+    "description": "Show the current ticket staff"
+  },
+  "translate.text": {
+    "description": "Text to translate"
+  },
+  "translate.to": {
+    "description": "Target language (code, e.g. en, ar, fr, es)"
+  },
+  "watchlist.add": {
+    "description": "Add a member to the watchlist"
+  },
+  "watchlist.add.member": {
+    "description": "Member"
+  },
+  "watchlist.add.reason": {
+    "description": "Reason"
+  },
+  "watchlist.remove": {
+    "description": "Remove a member from the watchlist"
+  },
+  "watchlist.remove.member": {
+    "description": "Member"
+  },
+  "watchlist.list": {
+    "description": "Show all watched members"
+  },
+  "settings.dm.state#on": {
+    "name": "Enable"
+  },
+  "settings.dm.state#off": {
+    "name": "Disable"
+  },
+  "apply-toggle.state#open": {
+    "name": "Open"
+  },
+  "apply-toggle.state#close": {
+    "name": "Close"
+  },
+  "result.decision#accept": {
+    "name": "Accept member"
+  },
+  "result.decision#reject": {
+    "name": "Reject member"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "Contains"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Exact match"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Low"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Normal"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 High"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Urgent"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Hafs from Asim"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Warsh from Nafi"
+  },
+  "list-reciters.filter#all": {
+    "name": "All"
+  },
+  "azkar.category#all": {
+    "name": "All"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Morning adhkar"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Evening adhkar"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Sleep adhkar"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Waking-up adhkar"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Adhkar after prayer"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Seeking forgiveness"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Dua for worry and grief"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Travel dua"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Dua before eating"
+  },
+  "settings.language": {
+    "description": "Choose the language the bot replies to you in"
+  },
+  "settings.language.language": {
+    "description": "Language"
+  },
+  "settings.language.language#default": {
+    "name": "Server default"
+  },
+  "settings.language.language#en": {
+    "name": "English"
+  },
+  "settings.language.language#ar": {
+    "name": "العربية"
+  },
+  "settings.language.language#fr": {
+    "name": "Français"
+  },
+  "settings.language.language#es": {
+    "name": "Español"
+  },
+  "settings.language.language#de": {
+    "name": "Deutsch"
+  },
+  "settings.language.language#zh-CN": {
+    "name": "简体中文"
+  },
+  "settings.language.language#zh-TW": {
+    "name": "繁體中文（台灣）"
+  },
+  "settings.language.language#ja": {
+    "name": "日本語"
+  },
+  "settings.language.language#it": {
+    "name": "Italiano"
+  },
+  "settings.language.language#pt": {
+    "name": "Português (Brasil)"
+  },
+  "settings.language.language#ru": {
+    "name": "Русский"
+  },
+  "settings.language.language#tr": {
+    "name": "Türkçe"
+  },
+  "settings.language.language#ko": {
+    "name": "한국어"
+  },
+  "settings.language.language#hi": {
+    "name": "हिन्दी"
+  },
+  "settings.language.language#id": {
+    "name": "Bahasa Indonesia"
+  }
+}

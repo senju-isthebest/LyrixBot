@@ -1,0 +1,14 @@
+  </div>
+</div>
+
+<%- include('confirm-modal') %>
+<script src="/js/confirm-modal.js"></script>
+
+<% if (typeof userTier !== 'undefined' && userTier && userTier.tier === 'admin') { %>
+<%- include('command-palette') %>
+<script src="/js/commandPalette.js"></script>
+<% } %>
+
+<script src="/js/emoji.js"></script>
+</body>
+</html>

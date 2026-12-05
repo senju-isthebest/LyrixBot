@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "员工缺勤追踪系统"
+  },
+  "achievements": {
+    "description": "查看你或其他成员的成就"
+  },
+  "addpoints": {
+    "description": "为员工增加积分"
+  },
+  "afk": {
+    "description": "设置 AFK 状态 —— 机器人会自动回复提及你的消息"
+  },
+  "appeal-review": {
+    "description": "审核封禁申诉请求"
+  },
+  "apply-blacklist": {
+    "description": "管理申请系统黑名单"
+  },
+  "apply-publish": {
+    "description": "发布新通过申请者的定期公告"
+  },
+  "apply-toggle": {
+    "description": "开启或关闭申请"
+  },
+  "result": {
+    "description": "通过或拒绝一份申请"
+  },
+  "setup-apply": {
+    "description": "在频道中发送申请面板"
+  },
+  "autoresponder": {
+    "description": "管理自动回复"
+  },
+  "birthday": {
+    "description": "你的生日"
+  },
+  "points-bonus-status": {
+    "description": "查看当前积分倍率状态"
+  },
+  "points-bonus-stop": {
+    "description": "立即停止当前积分倍率"
+  },
+  "points-bonus": {
+    "description": "启用或定时开启临时积分倍率"
+  },
+  "case": {
+    "description": "查看并编辑统一的管理案件"
+  },
+  "confess": {
+    "description": "向服务器发送匿名告白"
+  },
+  "daily": {
+    "description": "领取每日奖励并保持连续签到"
+  },
+  "demote": {
+    "description": "将一名员工降一级"
+  },
+  "giveaway": {
+    "description": "管理抽奖活动"
+  },
+  "help": {
+    "description": "所有机器人命令列表"
+  },
+  "invites": {
+    "description": "查看邀请人数"
+  },
+  "azkar": {
+    "description": "随机显示一条赞念或祈祷词"
+  },
+  "list-reciters": {
+    "description": "列出所有可用诵读者及其信息"
+  },
+  "play-quran": {
+    "description": "用知名诵读者的声音播放一章古兰经"
+  },
+  "prayer": {
+    "description": "查看任意城市的祷告时间"
+  },
+  "quran-queue": {
+    "description": "管理诵读队列"
+  },
+  "quran-skip": {
+    "description": "跳过当前章节并播放队列中的下一章"
+  },
+  "quran-stop": {
+    "description": "停止诵读并离开语音频道"
+  },
+  "quran": {
+    "description": "查看一节古兰经及其注释"
+  },
+  "radio": {
+    "description": "打开古兰经电台控制面板"
+  },
+  "setup-islamic": {
+    "description": "设置伊斯兰功能（电台、赞念、宣礼）"
+  },
+  "leaderboard": {
+    "description": "按积分排列的全体员工排行榜"
+  },
+  "levelroles": {
+    "description": "管理达到指定积分时自动发放的奖励身份组"
+  },
+  "ban": {
+    "description": "封禁服务器成员"
+  },
+  "kick": {
+    "description": "踢出服务器成员"
+  },
+  "purge": {
+    "description": "一次删除频道中的多条消息"
+  },
+  "timeout": {
+    "description": "禁言成员（超时）"
+  },
+  "unban": {
+    "description": "解封账号"
+  },
+  "untimeout": {
+    "description": "解除成员的禁言"
+  },
+  "warn": {
+    "description": "警告成员"
+  },
+  "warnings": {
+    "description": "管理成员警告"
+  },
+  "note": {
+    "description": "关于成员的员工私密备注（对其不可见）"
+  },
+  "points": {
+    "description": "查看你或其他员工的积分"
+  },
+  "poll": {
+    "description": "创建投票"
+  },
+  "profile": {
+    "description": "查看你或其他员工的个人资料"
+  },
+  "quests": {
+    "description": "你的每日任务进度"
+  },
+  "rank": {
+    "description": "你的可视化等级卡"
+  },
+  "reaction-roles": {
+    "description": "管理反应身份组"
+  },
+  "redeem-admin": {
+    "description": "管理兑换码"
+  },
+  "redeem": {
+    "description": "兑换积分码"
+  },
+  "remind": {
+    "description": "让机器人在一段时间后提醒你"
+  },
+  "removepoints": {
+    "description": "扣除员工积分"
+  },
+  "request-promotion": {
+    "description": "符合条件时申请晋升"
+  },
+  "resetpoints": {
+    "description": "完全重置员工的积分"
+  },
+  "season": {
+    "description": "管理赛季（赛季排行榜）"
+  },
+  "server-backup": {
+    "description": "备份服务器结构（身份组和频道），用于紧急恢复"
+  },
+  "setpoints": {
+    "description": "为员工设置指定积分"
+  },
+  "settings": {
+    "description": "你的个人机器人设置"
+  },
+  "setup-ticket-departments": {
+    "description": "管理工单部门（支持、举报、合作等）"
+  },
+  "setup-tickets": {
+    "description": "发送开启工单的面板"
+  },
+  "setup-verification": {
+    "description": "为新成员设置验证关卡"
+  },
+  "shop": {
+    "description": "浏览服务器商店"
+  },
+  "snipe": {
+    "description": "显示此频道最后被删除的消息"
+  },
+  "suggest": {
+    "description": "提交改进服务器的建议"
+  },
+  "suggestion": {
+    "description": "管理一条建议"
+  },
+  "tag": {
+    "description": "用于加快工单回复的预设回复"
+  },
+  "temprole": {
+    "description": "管理临时身份组"
+  },
+  "ticket": {
+    "description": "管理工单（供工单员工使用）"
+  },
+  "ticketstaff": {
+    "description": "管理工单员工（无需身份组的个人权限）"
+  },
+  "translate": {
+    "description": "翻译文本"
+  },
+  "watchlist": {
+    "description": "可疑成员观察名单"
+  },
+  "settings.language.language#default": {
+    "name": "服务器默认"
+  }
+}

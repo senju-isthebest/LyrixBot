@@ -1,0 +1,70 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<h2 class="card-title"><%= t('nav.staff') %></h2>
+
+<div class="grid grid-3">
+  <div class="stat-box glass">
+    <div class="num"><%= pointsData.points.toLocaleString() %></div>
+    <div class="label"><%= t('staff.pointsTotal') %></div>
+  </div>
+  <div class="stat-box glass">
+    <div class="num"><%= tier ? tier.name : '—' %></div>
+    <div class="label"><%= t('staff.currentRank') %></div>
+  </div>
+  <div class="stat-box glass">
+    <div class="num"><%= nextTier ? nextTier.name : '🏆' %></div>
+    <div class="label"><%= t('staff.nextRank') %></div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('staff.demotionThreshold') %></h3>
+  <div class="progress-bar"><div class="progress-fill" style="width:<%= demotionSafety %>%"></div></div>
+  <p class="text-muted fs-80 mt-2"><%= demotionSafety %><%= t('staff.demotionThresholdNote') %></p>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📈 <%= t('staff.pointsGrowthTitle') %></h3>
+  <div class="flex justify-center">
+    <%- sparklineSVG %>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🏅 <%= t('staff.achievementsTitle') %></h3>
+  <div class="grid grid-3">
+    <% achievements.forEach(function(a) { %>
+      <div class="stat-box glass" style="opacity:<%= a.earned ? '1' : '0.35' %>">
+        <div class="fs-2xl"><%= a.icon %></div>
+        <div class="label font-bold" ><%= t('achievements.' + a.key + '.name') %></div>
+        <div class="label"><%= t('achievements.' + a.key + '.description') %></div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<% if (absence) { %>
+  <div class="card glass" style="border-inline-start:3px solid var(--warning)">
+    🌙 <%= t('staff.activeAbsenceNote') %> <%= absence.reason %>
+  </div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title">📜 <%= t('staff.recentChangesTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('staff.thChange') %></th><th scope="col"><%= t('staff.thReason') %></th><th scope="col"><%= t('staff.thDate') %></th></tr></thead>
+    <tbody>
+      <% history.forEach(function(h) { %>
+        <tr>
+          <td style="color:<%= h.delta >= 0 ? 'var(--success)' : 'var(--danger)' %>"><%= h.delta >= 0 ? '+' : '' %><%= h.delta %></td>
+          <td><%= h.reason %></td>
+          <td><%= h.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (history.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('staff.noHistoryYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">🏗️ <%= t('admin.cloneSettings.title') %></h2>
+</div>
+
+<div class="card glass border-warning" >
+  <p><%- t('admin.cloneSettings.warning') %></p>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.cloneSettings.tablesTitle') %></h3>
+  <p class="text-muted text-sm"><%= tables.join(t('admin.cloneSettings.listSeparator')) %></p>
+</div>
+
+<div class="card glass">
+  <form method="POST" action="/admin/clone-settings" id="clone-settings-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="clone-source-select"><%= t('admin.cloneSettings.sourceLabel') %></label>
+    <select name="sourceGuildId" id="clone-source-select" required>
+      <option value=""><%= t('admin.cloneSettings.loadingServers') %></option>
+    </select>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.cloneSettings.cloneBtn') %></button>
+  </form>
+</div>
+
+<script>
+  let activeGuildName = '';
+  (async () => {
+    const select = document.getElementById('clone-source-select');
+    try {
+      const res = await fetch('/api/my-guilds');
+      const { guilds, activeGuildId } = await res.json();
+      const active = guilds.find(g => g.id === activeGuildId);
+      activeGuildName = active ? active.name : activeGuildId;
+      const others = guilds.filter(g => g.id !== activeGuildId);
+      if (others.length === 0) {
+        select.innerHTML = '<option value=""><%= t('admin.cloneSettings.noOtherServer') %></option>';
+        return;
+      }
+      select.innerHTML = others.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+    } catch {
+      select.innerHTML = '<option value=""><%= t('admin.cloneSettings.loadFailed') %></option>';
+    }
+  })();
+
+  (function () {
+    const form = document.getElementById('clone-settings-form');
+    const select = document.getElementById('clone-source-select');
+    if (!form || !select) return;
+    const confirmBody = <%- JSON.stringify(t('admin.cloneSettings.confirmClone')) %>;
+    const confirmLabel = <%- JSON.stringify(t('admin.cloneSettings.cloneBtn')) %>;
+
+    form.addEventListener('submit', function (e) {
+      if (form.dataset.confirmed === '1') return;
+      e.preventDefault();
+      const sourceName = select.options[select.selectedIndex]?.textContent || select.value;
+      window.LyrixConfirm.ask({
+        title: '⚠️ Clone settings into this server?',
+        body: confirmBody,
+        affected: `From: ${sourceName}  →  Into: ${activeGuildName || 'this server'}`,
+        confirmLabel: confirmLabel,
+      }).then((ok) => {
+        if (ok) { form.dataset.confirmed = '1'; form.requestSubmit ? form.requestSubmit() : form.submit(); }
+      });
+    });
+  })();
+</script>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.automation') %></div>
+  <h2 class="card-title">🐢 <%= t('admin.slowmodeAutomation.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.slowmodeAutomation.intro') %>
+</p>
+
+<div class="card glass">
+  <form method="POST" action="/admin/slowmode-automation/settings">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label class="flex items-center gap-2">
+      <input type="checkbox" name="enabled" <%= settings.enabled ? 'checked' : '' %> class="w-auto">
+      <%= t('admin.slowmodeAutomation.enableLabel') %>
+    </label>
+
+    <div class="grid grid-2 mt-4" >
+      <div>
+        <label for="sa-msg-threshold"><%= t('admin.slowmodeAutomation.msgThresholdLabel') %></label>
+        <input type="number" id="sa-msg-threshold" name="msg_threshold" value="<%= settings.msg_threshold %>" min="3">
+      </div>
+      <div>
+        <label for="sa-window"><%= t('admin.slowmodeAutomation.windowLabel') %></label>
+        <input type="number" id="sa-window" name="window_seconds" value="<%= settings.window_seconds %>" min="3">
+      </div>
+      <div>
+        <label for="sa-slowmode-seconds"><%= t('admin.slowmodeAutomation.slowmodeSecondsLabel') %></label>
+        <input type="number" id="sa-slowmode-seconds" name="slowmode_seconds" value="<%= settings.slowmode_seconds %>" min="1">
+      </div>
+      <div>
+        <label for="sa-revert-after"><%= t('admin.slowmodeAutomation.revertAfterLabel') %></label>
+        <input type="number" id="sa-revert-after" name="revert_after_seconds" value="<%= settings.revert_after_seconds %>" min="10">
+      </div>
+    </div>
+
+    <button class="btn primary mt-4" type="submit" ><%= t('common.save') %></button>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

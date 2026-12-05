@@ -1,0 +1,85 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.overview') %></div>
+  <h2 class="card-title">📟 <%= t('admin.commandUsage.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.commandUsage.subtitle') %></p>
+
+<div class="card glass flex flex-wrap gap-2 items-center">
+  <span class="text-muted text-sm"><%= t('admin.analytics.rangeLabel') %>:</span>
+  <a class="btn small <%= rangeDays === 7 ? 'primary' : '' %>" href="?days=7"><%= t('admin.analytics.range7') %></a>
+  <a class="btn small <%= rangeDays === 30 ? 'primary' : '' %>" href="?days=30"><%= t('admin.analytics.range30') %></a>
+  <a class="btn small <%= rangeDays === 90 ? 'primary' : '' %>" href="?days=90"><%= t('admin.analytics.range90') %></a>
+  <a class="btn small" style="margin-inline-start:auto" href="/admin/command-usage/export.csv?days=<%= rangeDays %>">⬇️ CSV</a>
+</div>
+
+<div class="grid grid-3">
+  <div class="card glass">
+    <div class="stat-label"><%= t('admin.commandUsage.totalUses') %></div>
+    <div class="stat-value"><%= totalUses %></div>
+  </div>
+  <div class="card glass">
+    <div class="stat-label"><%= t('admin.commandUsage.totalErrors') %></div>
+    <div class="stat-value"><%= totalErrors %></div>
+  </div>
+  <div class="card glass">
+    <div class="stat-label"><%= t('admin.commandUsage.overallErrorRate') %></div>
+    <div class="stat-value"><%= overallErrorRate %>%</div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📊 <%= t('admin.commandUsage.byCommandTitle') %></h3>
+  <% if (stats.length === 0) { %>
+    <p class="text-muted"><%= t('admin.commandUsage.noData') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t('admin.commandUsage.commandCol') %></th>
+          <th scope="col"><%= t('admin.commandUsage.usesCol') %></th>
+          <th scope="col"><%= t('admin.commandUsage.errorRateCol') %></th>
+          <th scope="col"><%= t('admin.commandUsage.avgLatencyCol') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% stats.forEach(function(s) { %>
+          <tr>
+            <td><code>/<%= s.command_name %></code></td>
+            <td><%= s.uses %></td>
+            <td>
+              <span class="badge <%= s.errorRate > 10 ? 'off' : (s.errorRate > 0 ? '' : 'on') %>">
+                <%= s.errorRate %>% <% if (s.errors > 0) { %>(<%= s.errors %>)<% } %>
+              </span>
+            </td>
+            <td><%= s.avgLatencyMs %>ms</td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🚨 <%= t('admin.commandUsage.recentErrorsTitle') %></h3>
+  <% if (recentErrors.length === 0) { %>
+    <p class="text-muted"><%= t('admin.commandUsage.noRecentErrors') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.commandUsage.commandCol') %></th><th scope="col"><%= t('admin.commandUsage.errorMessageCol') %></th><th scope="col"><%= t('admin.commandUsage.whenCol') %></th></tr></thead>
+      <tbody>
+        <% recentErrors.forEach(function(e) { %>
+          <tr>
+            <td><code>/<%= e.command_name %></code></td>
+            <td class="text-sm"><%= (e.error_message || '').slice(0, 150) %></td>
+            <td class="text-muted text-sm"><%= e.created_at %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

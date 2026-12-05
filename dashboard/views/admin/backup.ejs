@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.system') %></div>
+  <h2 class="card-title">💾 <%= t('admin.backup.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%- t('admin.backup.scopeNote') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">⬇️ <%= t('admin.backup.exportTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.backup.exportDesc') %></p>
+  <div class="flex flex-wrap gap-6 mb-14">
+    <% tables.forEach(function(t) { %><span class="badge"><%= t %></span><% }); %>
+  </div>
+  <a class="btn primary" href="/admin/backup/export.json"><%= t('admin.backup.downloadBtn') %></a>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">⬆️ <%= t('admin.backup.restoreTitle') %></h3>
+  <p class="text-muted text-sm">
+    <%= t('admin.backup.restoreWarning') %>
+  </p>
+  <form method="POST" action="/admin/backup/import" id="backup-import-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="backup-json-input"><%= t('admin.backup.pasteJsonLabel') %></label>
+    <textarea name="backup_json" id="backup-json-input" rows="8" placeholder='{"tables": {...}}' required></textarea>
+    <button class="btn mt-3" type="submit" name="dry_run" value="1"><%= t('admin.backup.dryRunBtn') %></button>
+    <button class="btn danger mt-3" type="submit"><%= t('admin.backup.restoreNowBtn') %></button>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const form = document.getElementById('backup-import-form');
+    const textarea = document.getElementById('backup-json-input');
+    if (!form || !textarea) return;
+    const confirmTitle = <%- JSON.stringify(t('admin.backup.confirmRestore')) %>;
+    const confirmBody = <%- JSON.stringify(t('admin.backup.restoreWarning')) %>;
+    const confirmLabel = <%- JSON.stringify(t('admin.backup.restoreNowBtn')) %>;
+
+    form.addEventListener('submit', function (e) {
+      if (form.dataset.confirmed === '1') return; // already confirmed once, let it through
+      if (e.submitter && e.submitter.name === 'dry_run') return;
+      e.preventDefault();
+
+      let summary = '';
+      try {
+        const parsed = JSON.parse(textarea.value || '{}');
+        const tables = Object.keys(parsed.tables || {});
+        let totalRows = 0;
+        tables.forEach((t) => { totalRows += Array.isArray(parsed.tables[t]) ? parsed.tables[t].length : 0; });
+        summary = `${tables.length} table(s), ~${totalRows} row(s) will be attempted. Rows belonging to another server are skipped automatically.`;
+      } catch {
+        summary = 'Could not parse this JSON to preview its contents — check the format before restoring.';
+      }
+
+      window.LyrixConfirm.ask({
+        title: confirmTitle,
+        body: confirmBody,
+        affected: summary,
+        confirmLabel: confirmLabel,
+      }).then((ok) => {
+        if (ok) { form.dataset.confirmed = '1'; form.requestSubmit ? form.requestSubmit() : form.submit(); }
+      });
+    });
+  })();
+</script>
+
+<%- include('../partials/foot') %>

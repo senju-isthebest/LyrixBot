@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title"><%= t('nav.welcome') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.welcome.variablesNote') %></p>
+
+<form method="POST" action="/admin/welcome">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="grid grid-2">
+    <div class="card glass">
+      <h3 class="card-title">👋 <%= t('admin.welcome.welcomeMsgTitle') %></h3>
+      <label class="flex items-center gap-2 mb-3">
+        <input type="checkbox" name="welcome_enabled" <%= settings.welcomeEnabled ? 'checked' : '' %> class="w-auto">
+        <%= t('admin.welcome.enabledLabel') %>
+      </label>
+      <label for="wc-channel"><%= t('admin.welcome.welcomeChannelLabel') %></label>
+      <input type="text" id="wc-channel" name="welcome_channel_id" value="<%= settings.welcomeChannelId %>" placeholder="Channel ID">
+      <label for="wc-message"><%= t('admin.welcome.messageTextLabel') %></label>
+      <textarea id="wc-message" name="welcome_message" rows="3"><%= settings.welcomeMessage %></textarea>
+      <label class="flex items-center gap-2 mb-3">
+        <input type="checkbox" name="welcome_dm_enabled" <%= settings.welcomeDmEnabled ? 'checked' : '' %> class="w-auto">
+        <%= t('admin.welcome.alsoSendDm') %>
+      </label>
+    </div>
+
+    <div class="card glass">
+      <h3 class="card-title">🚪 <%= t('admin.welcome.leaveMsgTitle') %></h3>
+      <label class="flex items-center gap-2 mb-3">
+        <input type="checkbox" name="leave_enabled" <%= settings.leaveEnabled ? 'checked' : '' %> class="w-auto">
+        <%= t('admin.welcome.enabledLabel') %>
+      </label>
+      <label for="lv-channel"><%= t('admin.welcome.leaveChannelLabel') %></label>
+      <input type="text" id="lv-channel" name="leave_channel_id" value="<%= settings.leaveChannelId %>" placeholder="Channel ID">
+      <label for="lv-message"><%= t('admin.welcome.messageTextLabel') %></label>
+      <textarea id="lv-message" name="leave_message" rows="3"><%= settings.leaveMessage %></textarea>
+    </div>
+  </div>
+
+  <button class="btn primary" type="submit"><%= t('common.save') %></button>
+</form>
+
+<%- include('../partials/foot') %>

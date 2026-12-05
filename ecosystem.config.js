@@ -1,0 +1,32 @@
+module.exports = {
+  apps: [
+    {
+      name: 'lyrix-bot',
+      script: 'index.js',
+      cwd: __dirname,
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: '400M',
+      node_args: '--report-on-fatalerror --report-exclude-env',
+      kill_timeout: 8000,
+      env: { NODE_ENV: 'production' },
+      error_file: './logs/bot-error.log',
+      out_file: './logs/bot-out.log',
+      time: true,
+    },
+    {
+      name: 'lyrix-dashboard',
+      script: 'dashboard/server.js',
+      cwd: __dirname,
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: '300M',
+      env: { NODE_ENV: 'production' },
+      error_file: './logs/dashboard-error.log',
+      out_file: './logs/dashboard-out.log',
+      time: true,
+    },
+  ],
+};

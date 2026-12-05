@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title"><%= t('admin.formBuilder.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.formBuilder.maxQuestionsNote') %></p>
+
+<% Object.keys(Types).forEach(function(key) { %>
+  <div class="card glass">
+    <h3 class="card-title"><%= Types[key].label %></h3>
+    <form method="POST" action="/admin/form-builder/<%= key %>" id="form-<%= key %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div id="questions-<%= key %>">
+        <% questionsByType[key].forEach(function(q, i) { %>
+          <div class="q-row flex gap-2 mb-10">
+            <input type="text" name="question_key" value="<%= q.question_key %>" placeholder="key" required>
+            <input type="text" name="label" value="<%= q.label %>" placeholder="<%= t('admin.formBuilder.questionPlaceholder') %>" class="flex-1 m-0" required>
+            <button type="button" class="btn small danger" onclick="this.parentElement.remove()">🗑️</button>
+          </div>
+        <% }); %>
+      </div>
+      <div class="flex gap-2 mt-10">
+        <button type="button" class="btn small" onclick="addQuestionRow('<%= key %>')">➕ <%= t('admin.formBuilder.addQuestion') %></button>
+        <button type="submit" class="btn primary"><%= t('admin.formBuilder.save') %></button>
+      </div>
+    </form>
+  </div>
+<% }); %>
+
+<script>
+function addQuestionRow(type) {
+  const container = document.getElementById('questions-' + type);
+  if (container.children.length >= 5) { alert('<%= t('admin.formBuilder.maxQuestionsAlert') %>'); return; }
+  const row = document.createElement('div');
+  row.className = 'q-row';
+  row.style.cssText = 'display:flex;gap:8px;margin-bottom:10px';
+  row.innerHTML = `
+    <input class="w-120 m-0" type="text" name="question_key" placeholder="key" required>
+    <input type="text" name="label" placeholder="<%= t('admin.formBuilder.questionPlaceholder') %>" class="flex-1 m-0" required>
+    <button type="button" class="btn small danger" onclick="this.parentElement.remove()">🗑️</button>
+  `;
+  container.appendChild(row);
+}
+</script>
+
+<%- include('../partials/foot') %>

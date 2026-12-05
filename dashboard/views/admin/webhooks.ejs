@@ -1,0 +1,70 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.integrations') %></div>
+  <h2 class="card-title">📡 <%= t('nav.webhooks') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%= t('admin.webhooks.intro') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.webhooks.addNewTitle') %></h3>
+  <form method="POST" action="/admin/webhooks/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="wh-url"><%= t('admin.webhooks.urlLabel') %></label>
+    <input id="wh-url" type="text" name="url" required placeholder="https://example.com/webhook">
+    <label for="wh-label"><%= t('admin.webhooks.labelLabel') %></label>
+    <input id="wh-label" type="text" name="label" maxlength="60" placeholder="<%= t('admin.webhooks.labelPlaceholder') %>">
+    <span class="block text-sm text-muted fw-600" id="wh-events-legend"><%= t('admin.webhooks.eventsLabel') %></span>
+    <div class="flex flex-wrap gap-3 mt-2 mb-14" role="group" aria-labelledby="wh-events-legend">
+      <% eventTypes.forEach(function(ev) { %>
+        <label class="flex items-center gap-2 m-0">
+          <input type="checkbox" name="events" value="<%= ev %>" class="w-auto"> <%= ev %>
+        </label>
+      <% }); %>
+    </div>
+    <button class="btn primary" type="submit"><%= t('common.save') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.webhooks.thLabel') %></th><th scope="col"><%= t('admin.webhooks.thUrl') %></th><th scope="col"><%= t('admin.webhooks.thEvents') %></th><th scope="col"><%= t('admin.webhooks.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% relays.forEach(function(r) { %>
+        <tr>
+          <td><%= r.label || '—' %></td>
+          <td class="mw-280 break-all text-xs"><%= r.url %></td>
+          <td><%= r.events.length ? r.events.join(', ') : t('admin.webhooks.allEvents') %></td>
+          <td>
+            <button class="btn small <%= r.enabled ? 'success' : 'danger' %>" onclick="toggleRelay(<%= r.id %>, this)">
+              <%= r.enabled ? t('admin.commands.enabled') : t('admin.commands.disabled') %>
+            </button>
+          </td>
+          <td>
+            <form method="POST" action="/admin/webhooks/<%= r.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.webhooks.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (relays.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.webhooks.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+async function toggleRelay(id, btn) {
+  const res = await fetch(`/admin/webhooks/${id}/toggle`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+  const data = await res.json();
+  btn.textContent = data.enabled ? '<%= t("admin.commands.enabled") %>' : '<%= t("admin.commands.disabled") %>';
+  btn.className = 'btn small ' + (data.enabled ? 'success' : 'danger');
+}
+</script>
+
+<%- include('../partials/foot') %>

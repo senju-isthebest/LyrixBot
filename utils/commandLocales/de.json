@@ -1,0 +1,296 @@
+{
+  "absence": {
+    "description": "Abwesenheitssystem für das Team"
+  },
+  "achievements": {
+    "description": "Eigene Erfolge oder die eines anderen Mitglieds ansehen"
+  },
+  "addpoints": {
+    "description": "Einem Teammitglied Punkte hinzufügen"
+  },
+  "afk": {
+    "description": "AFK-Status setzen — der Bot antwortet automatisch auf Erwähnungen"
+  },
+  "appeal-review": {
+    "description": "Entbannungsanträge prüfen"
+  },
+  "apply-blacklist": {
+    "description": "Die Sperrliste des Bewerbungssystems verwalten"
+  },
+  "apply-publish": {
+    "description": "Regelmäßige Ankündigung neu angenommener Bewerber veröffentlichen"
+  },
+  "apply-toggle": {
+    "description": "Bewerbungen öffnen oder schließen"
+  },
+  "result": {
+    "description": "Eine Bewerbung annehmen oder ablehnen"
+  },
+  "setup-apply": {
+    "description": "Das Bewerbungspanel in einen Kanal senden"
+  },
+  "autoresponder": {
+    "description": "Automatische Antworten verwalten"
+  },
+  "birthday": {
+    "description": "Dein Geburtstag"
+  },
+  "points-bonus-status": {
+    "description": "Status des aktuellen Punkte-Multiplikators anzeigen"
+  },
+  "points-bonus-stop": {
+    "description": "Den aktuellen Punkte-Multiplikator sofort stoppen"
+  },
+  "points-bonus": {
+    "description": "Einen temporären Punkte-Multiplikator aktivieren oder planen"
+  },
+  "case": {
+    "description": "Einheitliche Moderationsfälle ansehen und bearbeiten"
+  },
+  "confess": {
+    "description": "Ein anonymes Geständnis an den Server senden"
+  },
+  "daily": {
+    "description": "Tägliche Belohnung abholen und die Serie halten"
+  },
+  "demote": {
+    "description": "Ein Teammitglied um einen Rang herabstufen"
+  },
+  "giveaway": {
+    "description": "Gewinnspiele verwalten"
+  },
+  "help": {
+    "description": "Liste aller Bot-Befehle"
+  },
+  "invites": {
+    "description": "Einladungsanzahl anzeigen"
+  },
+  "azkar": {
+    "description": "Ein zufälliges Dhikr oder Bittgebet anzeigen"
+  },
+  "list-reciters": {
+    "description": "Alle verfügbaren Rezitatoren mit Details auflisten"
+  },
+  "play-quran": {
+    "description": "Eine Sure mit der Stimme eines bekannten Rezitators abspielen"
+  },
+  "prayer": {
+    "description": "Gebetszeiten für jede Stadt anzeigen"
+  },
+  "quran-queue": {
+    "description": "Die Rezitationswarteschlange verwalten"
+  },
+  "quran-skip": {
+    "description": "Aktuelle Sure überspringen und zur nächsten springen"
+  },
+  "quran-stop": {
+    "description": "Rezitation stoppen und den Sprachkanal verlassen"
+  },
+  "quran": {
+    "description": "Einen Koranvers mit Tafsir anzeigen"
+  },
+  "radio": {
+    "description": "Das Steuerpanel des Koran-Radios öffnen"
+  },
+  "setup-islamic": {
+    "description": "Islamische Funktionen einrichten (Radio, Azkar, Adhan)"
+  },
+  "leaderboard": {
+    "description": "Rangliste aller Teammitglieder nach Punkten"
+  },
+  "levelroles": {
+    "description": "Automatische Belohnungsrollen bei Punktemeilensteinen verwalten"
+  },
+  "ban": {
+    "description": "Ein Mitglied vom Server bannen"
+  },
+  "kick": {
+    "description": "Ein Mitglied vom Server kicken"
+  },
+  "purge": {
+    "description": "Mehrere Nachrichten im Kanal auf einmal löschen"
+  },
+  "timeout": {
+    "description": "Ein Mitglied in den Timeout schicken"
+  },
+  "unban": {
+    "description": "Einen Account entbannen"
+  },
+  "untimeout": {
+    "description": "Den Timeout eines Mitglieds aufheben"
+  },
+  "warn": {
+    "description": "Ein Mitglied verwarnen"
+  },
+  "warnings": {
+    "description": "Verwarnungen von Mitgliedern verwalten"
+  },
+  "note": {
+    "description": "Private Team-Notizen zu einem Mitglied (für es unsichtbar)"
+  },
+  "points": {
+    "description": "Eigene Punkte oder die eines anderen Teammitglieds ansehen"
+  },
+  "poll": {
+    "description": "Eine Umfrage erstellen"
+  },
+  "profile": {
+    "description": "Eigenes Profil oder das eines anderen Teammitglieds ansehen"
+  },
+  "quests": {
+    "description": "Dein Fortschritt bei den täglichen Quests"
+  },
+  "rank": {
+    "description": "Deine visuelle Rangkarte"
+  },
+  "reaction-roles": {
+    "description": "Reaktionsrollen verwalten"
+  },
+  "redeem-admin": {
+    "description": "Einlösecodes verwalten"
+  },
+  "redeem": {
+    "description": "Einen Punkte-Code einlösen"
+  },
+  "remind": {
+    "description": "Den Bot dich später an etwas erinnern lassen"
+  },
+  "removepoints": {
+    "description": "Einem Teammitglied Punkte abziehen"
+  },
+  "request-promotion": {
+    "description": "Eine Beförderung beantragen, wenn du berechtigt bist"
+  },
+  "resetpoints": {
+    "description": "Die Punkte eines Teammitglieds vollständig zurücksetzen"
+  },
+  "season": {
+    "description": "Saisons verwalten (Saison-Ranglisten)"
+  },
+  "server-backup": {
+    "description": "Serverstruktur (Rollen und Kanäle) für Notfälle sichern"
+  },
+  "setpoints": {
+    "description": "Eine bestimmte Punktzahl für ein Teammitglied festlegen"
+  },
+  "settings": {
+    "description": "Deine persönlichen Bot-Einstellungen"
+  },
+  "setup-ticket-departments": {
+    "description": "Ticket-Abteilungen verwalten (Support, Meldungen, Partnerschaften …)"
+  },
+  "setup-tickets": {
+    "description": "Das Panel zum Öffnen von Tickets senden"
+  },
+  "setup-verification": {
+    "description": "Das Verifizierungs-Gate für neue Mitglieder einrichten"
+  },
+  "shop": {
+    "description": "Den Server-Shop durchstöbern"
+  },
+  "snipe": {
+    "description": "Die zuletzt gelöschte Nachricht in diesem Kanal anzeigen"
+  },
+  "suggest": {
+    "description": "Einen Verbesserungsvorschlag für den Server einreichen"
+  },
+  "suggestion": {
+    "description": "Einen Vorschlag verwalten"
+  },
+  "tag": {
+    "description": "Vorgefertigte Antworten für schnellere Ticket-Antworten"
+  },
+  "temprole": {
+    "description": "Temporäre Rollen verwalten"
+  },
+  "ticket": {
+    "description": "Das Ticket verwalten (für das Ticket-Team)"
+  },
+  "ticketstaff": {
+    "description": "Ticket-Teammitglieder verwalten (Einzelzugriff ohne Rolle)"
+  },
+  "translate": {
+    "description": "Text übersetzen"
+  },
+  "watchlist": {
+    "description": "Beobachtungsliste verdächtiger Mitglieder"
+  },
+  "settings.dm.state#on": {
+    "name": "Aktivieren"
+  },
+  "settings.dm.state#off": {
+    "name": "Deaktivieren"
+  },
+  "apply-toggle.state#open": {
+    "name": "Öffnen"
+  },
+  "apply-toggle.state#close": {
+    "name": "Schließen"
+  },
+  "result.decision#accept": {
+    "name": "Mitglied annehmen"
+  },
+  "result.decision#reject": {
+    "name": "Mitglied ablehnen"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "Enthält"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Exakte Übereinstimmung"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Niedrig"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Normal"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 Hoch"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Dringend"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Hafs von Asim"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Warsh von Nafi"
+  },
+  "list-reciters.filter#all": {
+    "name": "Alle"
+  },
+  "azkar.category#all": {
+    "name": "Alle"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Morgen-Adhkar"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Abend-Adhkar"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Schlaf-Adhkar"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Aufwach-Adhkar"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Adhkar nach dem Gebet"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Um Vergebung bitten"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Dua gegen Sorge und Trauer"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Reise-Dua"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Dua vor dem Essen"
+  },
+  "settings.language.language#default": {
+    "name": "Server-Standard"
+  }
+}

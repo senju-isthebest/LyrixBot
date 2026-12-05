@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.integrations') %></div>
+  <h2 class="card-title">🔑 <%= t('admin.apiKeys.title') %></h2>
+</div>
+<p class="text-muted text-sm">
+  <%- t('admin.apiKeys.intro') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.apiKeys.issueNewTitle') %></h3>
+  <form method="POST" action="/admin/api-keys/create">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="ak-label"><%= t('admin.apiKeys.labelLabel') %></label>
+    <input id="ak-label" type="text" name="label" placeholder="<%= t('admin.apiKeys.labelPlaceholder') %>">
+    <span class="mt-3 block text-sm text-muted fw-600" id="ak-scopes-legend"><%= t('admin.apiKeys.permissionsLabel') %></span>
+    <div class="flex gap-14" role="group" aria-labelledby="ak-scopes-legend">
+      <label class="flex items-center gap-2 m-0">
+        <input type="checkbox" name="scopes" value="read" checked class="w-auto"> <%= t('admin.apiKeys.readScope') %>
+      </label>
+      <label class="flex items-center gap-2 m-0">
+        <input type="checkbox" name="scopes" value="write" class="w-auto"> <%= t('admin.apiKeys.writeScope') %>
+      </label>
+    </div>
+    <button class="btn primary mt-4" type="submit" ><%= t('admin.apiKeys.issueBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.apiKeys.thLabel') %></th><th scope="col"><%= t('admin.apiKeys.thScopes') %></th><th scope="col"><%= t('admin.apiKeys.thLastUsed') %></th><th scope="col"><%= t('admin.apiKeys.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% keys.forEach(function(k) { %>
+        <tr>
+          <td><%= k.label || '—' %></td>
+          <td><%= k.scopes.join(', ') %></td>
+          <td class="text-xs text-muted"><%= k.last_used_at || t('admin.apiKeys.neverUsed') %></td>
+          <td><%= k.revoked ? t('admin.apiKeys.revoked') : t('admin.apiKeys.active') %></td>
+          <td>
+            <% if (!k.revoked) { %>
+              <form method="POST" action="/admin/api-keys/<%= k.id %>/revoke" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.apiKeys.confirmRevoke') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit"><%= t('admin.apiKeys.revokeBtn') %></button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (keys.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.apiKeys.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

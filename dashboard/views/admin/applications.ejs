@@ -1,0 +1,94 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title"><%= t('admin.applications.title') %></h2>
+</div>
+
+<div class="card glass flex gap-3 flex-wrap items-center">
+  <form method="POST" action="/admin/applications/publish">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn primary" type="submit">📢 <%= t('admin.applications.publish') %> (<%= unpublished.length %>)</button>
+  </form>
+  <form method="POST" action="/admin/applications/toggle">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="state" value="<%= applySettings.is_open ? 'close' : 'open' %>">
+    <button class="btn <%= applySettings.is_open ? 'danger' : 'success' %>" type="submit">
+      <%= applySettings.is_open ? '🔒 ' + t('admin.applications.toggleClose') : '🔓 ' + t('admin.applications.toggleOpen') %>
+    </button>
+  </form>
+  <span class="badge <%= applySettings.is_open ? 'on' : 'off' %>"><%= applySettings.is_open ? t('admin.applications.statusOpen') : t('admin.applications.statusClosed') %></span>
+</div>
+
+<% Object.keys(Types).forEach(function(key) { %>
+  <div class="card glass">
+    <h3 class="card-title"><%= Types[key].label %> — <%= pendingByType[key].length %> <%= t('admin.applications.pendingSuffix') %></h3>
+    <% if (pendingByType[key].length === 0) { %>
+      <p class="text-muted"><%= t('admin.applications.noPending') %></p>
+    <% } %>
+    <% pendingByType[key].forEach(function(app) { %>
+      <div class="notif-item info mb-3">
+        <b>&lt;@<%= app.user_id %>&gt; — <%= t('admin.applications.requestHash') %><%= app.id %></b>
+        <div class="my-8">
+          <% Object.entries(app.answers).forEach(function(entry) { %>
+            <div class="fs-82 text-muted"><%= entry[1] %></div>
+          <% }); %>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn small success" onclick="openDecide(<%= app.id %>, 'accept')"><%= t('admin.applications.accept') %></button>
+          <button class="btn small danger" onclick="openDecide(<%= app.id %>, 'reject')"><%= t('admin.applications.reject') %></button>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% }); %>
+
+<div class="card glass">
+  <h3 class="card-title">⛔ <%= t('admin.applications.blacklistTitle') %></h3>
+  <form method="POST" action="/admin/applications/blacklist" class="flex gap-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="text" name="userId" placeholder="User ID" class="m-0">
+    <input type="text" name="reason" placeholder="<%= t('common.reason') %>" class="m-0">
+    <button class="btn small danger" type="submit"><%= t('admin.applications.banBtn') %></button>
+  </form>
+  <% blacklist.forEach(function(b) { %>
+    <div class="notif-item error row-between">
+      <span>&lt;@<%= b.user_id %>&gt; — <%= b.reason %></span>
+      <form method="POST" action="/admin/applications/blacklist/<%= b.user_id %>/remove">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn small" type="submit"><%= t('admin.applications.removeBtn') %></button>
+      </form>
+    </div>
+  <% }); %>
+</div>
+
+<!-- Reason Modal -->
+<div id="decide-modal" class="glass" style="display:none;position:fixed;inset:0;margin:auto;width:min(400px, calc(100vw - 32px));height:fit-content;max-height:calc(100vh - 32px);overflow-y:auto;top:0;bottom:0;padding:24px;z-index:100">
+  <h3><%= t('common.reason') %></h3>
+  <form id="decide-form" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="decision" id="decide-decision">
+    <textarea name="reason" rows="4" placeholder="<%= t('common.reason') %> (<%= t('admin.applications.optional') %>)"></textarea>
+    <div class="flex gap-2">
+      <button class="btn primary" type="submit"><%= t('common.confirm') %></button>
+      <button class="btn" type="button" onclick="closeDecide()"><%= t('common.cancel') %></button>
+    </div>
+  </form>
+</div>
+<div id="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99" onclick="closeDecide()"></div>
+
+<script>
+function openDecide(appId, decision) {
+  document.getElementById('decide-form').action = `/admin/applications/${appId}/decide`;
+  document.getElementById('decide-decision').value = decision;
+  document.getElementById('decide-modal').style.display = 'block';
+  document.getElementById('modal-backdrop').style.display = 'block';
+}
+function closeDecide() {
+  document.getElementById('decide-modal').style.display = 'none';
+  document.getElementById('modal-backdrop').style.display = 'none';
+}
+</script>
+
+<%- include('../partials/foot') %>

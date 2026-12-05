@@ -1,0 +1,68 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">😀 <%= t('admin.emojis.title') %></h2>
+</div>
+
+<% if (apiError) { %>
+<div class="card glass border-danger" >
+  <p>⚠️ <%= apiError %> — <%= t('admin.emojis.apiErrorSuffix') %></p>
+</div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.emojis.addEmojiTitle') %></h3>
+  <form method="POST" action="/admin/emojis/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="em-name"><%= t('admin.emojis.nameLabel') %></label>
+        <input id="em-name" type="text" name="name" placeholder="my_emoji" required>
+      </div>
+      <div>
+        <label for="em-image-url"><%= t('admin.emojis.imageUrlLabel') %></label>
+        <input id="em-image-url" type="text" name="image_url" placeholder="https://..." required>
+      </div>
+    </div>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.emojis.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">😀 <%= t('admin.emojis.currentEmojisTitle') %> (<%= emojis.length %>)</h3>
+  <div class="flex flex-wrap gap-14">
+    <% emojis.forEach(function(e) { %>
+      <div class="text-center">
+        <img src="https://cdn.discordapp.com/emojis/<%= e.id %>.<%= e.animated ? 'gif' : 'png' %>" alt="<%= e.name %>" style="width:48px;height:48px;border-radius:8px">
+        <div class="text-2xs text-muted">:<%= e.name %>:</div>
+        <form method="POST" action="/admin/emojis/<%= e.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.emojis.confirmDeleteEmoji') %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small danger mt-1" type="submit" >🗑️</button>
+        </form>
+      </div>
+    <% }); %>
+    <% if (emojis.length === 0) { %><p class="text-muted"><%= t('admin.emojis.noneYet') %></p><% } %>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🏷️ <%= t('admin.emojis.currentStickersTitle') %> (<%= stickers.length %>)</h3>
+  <p class="text-muted text-xs"><%= t('admin.emojis.uploadNote') %></p>
+  <div class="flex flex-wrap gap-14 mt-10">
+    <% stickers.forEach(function(s) { %>
+      <div class="text-center">
+        <div class="fs-80 fw-600"><%= s.name %></div>
+        <div class="text-2xs text-muted"><%= s.description || '' %></div>
+        <form method="POST" action="/admin/stickers/<%= s.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.emojis.confirmDeleteSticker') %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small danger mt-1" type="submit" >🗑️</button>
+        </form>
+      </div>
+    <% }); %>
+    <% if (stickers.length === 0) { %><p class="text-muted"><%= t('admin.emojis.noStickersYet') %></p><% } %>
+  </div>
+</div>
+
+<%- include('../partials/foot') %>

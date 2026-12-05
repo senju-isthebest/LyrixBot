@@ -1,0 +1,153 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">🛡️ <%= t('nav.moderation') %></h2>
+</div>
+
+<div class="grid grid-2">
+  <div class="card glass">
+    <h3 class="card-title">⚙️ <%= t('admin.moderation.settingsTitle') %></h3>
+    <form method="POST" action="/admin/moderation/settings">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="mod-mod-log-channel-id"><%= t('admin.moderation.modLogLabel') %></label>
+      <input id="mod-mod-log-channel-id" type="text" name="mod_log_channel_id" value="<%= modSettings.modLogChannelId || '' %>" placeholder="<%= t('admin.moderation.modLogPlaceholder') %>">
+
+      <label class="flex items-center gap-2 my-14">
+        <input type="checkbox" name="text_commands_enabled" <%= modSettings.textCommandsEnabled ? 'checked' : '' %> class="w-auto">
+        <%= t('admin.moderation.enableTextCommands') %>
+      </label>
+
+      <label for="mod-text-command-prefix"><%= t('admin.moderation.prefixLabel') %></label>
+      <input id="mod-text-command-prefix" type="text" name="text_command_prefix" value="<%= modSettings.textCommandPrefix %>" maxlength="5" placeholder="!">
+
+      <label class="flex items-center gap-2 my-14">
+        <input type="checkbox" name="invite_tracking_enabled" <%= modSettings.inviteTrackingEnabled ? 'checked' : '' %> class="w-auto">
+        <%= t('admin.moderation.enableInviteTracking') %>
+      </label>
+
+      <label for="mod-suggestion-cooldown-seconds"><%= t('admin.moderation.suggestionCooldownLabel') %></label>
+      <input id="mod-suggestion-cooldown-seconds" type="number" name="suggestion_cooldown_seconds" min="0" value="<%= modSettings.suggestionCooldownSeconds %>">
+
+      <button class="btn primary" type="submit"><%= t('common.save') %></button>
+    </form>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">🔤 <%= t('admin.moderation.aliasesTitle') %></h3>
+    <p class="text-muted fs-82 mb-3">
+      <%- t('admin.moderation.aliasesDesc') %>
+    </p>
+    <form class="flex gap-2 mb-14 flex-wrap" method="POST" action="/admin/moderation/aliases/add">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <select class="flex-1 minw-140" name="command_key">
+        <% aliasCommandKeys.forEach(function(k) { %><option value="<%= k %>"><%= k %></option><% }); %>
+      </select>
+      <input type="text" name="alias" placeholder="<%= t('admin.moderation.aliasPlaceholder') %>" required style="flex:2;min-width:160px">
+      <button class="btn primary" type="submit"><%= t('admin.moderation.addBtn') %></button>
+    </form>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.moderation.thAlias') %></th><th scope="col"><%= t('admin.moderation.thCommand') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+      <tbody>
+        <% aliases.forEach(function(a) { %>
+          <tr>
+            <td><code><%= a.alias %></code></td>
+            <td><%= a.command_key %></td>
+            <td>
+              <form method="POST" action="/admin/moderation/aliases/<%= a.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.moderation.confirmDeleteAlias') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit">🗑️</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+        <% if (aliases.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.moderation.noAliasesYet') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card glass">
+    <h3 class="card-title">📝 <%= t('admin.moderation.textCommandsTitle') %></h3>
+    <p class="text-muted fs-82 mb-3">
+      <%- t('admin.moderation.textCommandsDesc') %>
+    </p>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.moderation.thTextCommand') %></th><th scope="col"><%= t('admin.moderation.thStatus') %></th></tr></thead>
+      <tbody>
+        <% textCommandStates.forEach(function(c) { %>
+          <tr>
+            <td><code><%= modSettings.textCommandPrefix %><%= c.name %></code></td>
+            <td>
+              <button class="btn small <%= c.enabled ? 'success' : 'danger' %>" onclick="toggleTextCmd('<%= c.name %>', this)">
+                <%= c.enabled ? t('admin.commands.enabled') : t('admin.commands.disabled') %>
+              </button>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">⚠️ <%= t('admin.moderation.recentWarningsTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.moderation.thMember') %></th><th scope="col"><%= t('admin.moderation.thBy') %></th><th scope="col"><%= t('admin.moderation.thReason') %></th><th scope="col"><%= t('admin.moderation.thDate') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% recentWarnings.forEach(function(w) { %>
+        <tr>
+          <td>#<%= w.id %></td>
+          <td><%= w.user_id %></td>
+          <td><%= w.moderator_id %></td>
+          <td class="max-w-sm"><%= w.reason %></td>
+          <td class="text-xs text-muted"><%= w.created_at %></td>
+          <td>
+            <% if (w.active) { %>
+              <form method="POST" action="/admin/moderation/warnings/<%= w.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.moderation.confirmDeleteWarning') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit">🗑️</button>
+              </form>
+            <% } else { %>
+              <span class="badge off"><%= t('admin.moderation.cancelled') %></span>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (recentWarnings.length === 0) { %><tr><td colspan="6" class="text-muted"><%= t('admin.moderation.noWarningsYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📜 <%= t('admin.moderation.actionLogTitle') %></h3>
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.moderation.thType') %></th><th scope="col"><%= t('admin.moderation.thMember') %></th><th scope="col"><%= t('admin.moderation.thBy') %></th><th scope="col"><%= t('admin.moderation.thReason') %></th><th scope="col"><%= t('admin.moderation.thDate') %></th></tr></thead>
+    <tbody>
+      <% recentActions.forEach(function(a) { %>
+        <tr>
+          <td><span class="badge on"><%= a.action_type %></span></td>
+          <td><%= a.user_id || '—' %></td>
+          <td><%= a.moderator_id %></td>
+          <td class="max-w-sm"><%= a.reason || '—' %></td>
+          <td class="text-xs text-muted"><%= a.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (recentActions.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.moderation.noActionsYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+async function toggleTextCmd(name, btn) {
+  const res = await fetch(`/admin/moderation/text-commands/${name}/toggle`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+  const data = await res.json();
+  btn.textContent = data.enabled ? '<%= t("admin.commands.enabled") %>' : '<%= t("admin.commands.disabled") %>';
+  btn.className = 'btn small ' + (data.enabled ? 'success' : 'danger');
+}
+</script>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7f5af0">
+  <meta name="description" content="<%= t('public.leaderboard.metaDescription') %>">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <%- include('../partials/public-head') %>
+</head>
+<body>
+<div id="aurora-bg" aria-hidden="true"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+<div class="mw-720 mx-auto pad-page">
+  <div class="text-center mb-3">
+    <h1 class="gradient-text-animated stat-number-xl" >🏆 <%= t('public.leaderboard.heading') %></h1>
+    <p class="text-muted"><%= t('public.leaderboard.subtitle') %></p>
+  </div>
+
+  <div class="card glass">
+    <table class="data-table">
+      <thead><tr><th scope="col">#</th><th scope="col"><%= t('public.leaderboard.thMember') %></th><th scope="col"><%= t('public.leaderboard.thPoints') %></th></tr></thead>
+      <tbody>
+        <% entries.forEach(function(e, i) { %>
+          <tr>
+            <td class="fw-800">
+              <%= i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1) %>
+            </td>
+            <td><code><%= e.user_id %></code></td>
+            <td class="fw-700"><%= e.points %></td>
+          </tr>
+        <% }); %>
+        <% if (entries.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('public.leaderboard.noneYet') %></td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-center mt-6 text-muted text-xs"><%= t('public.leaderboard.poweredBy') %></p>
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [], width, height;
+  function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const COUNT = Math.min(50, Math.floor((window.innerWidth * window.innerHeight) / 25000));
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2, r: Math.random() * 1.5 + 0.4 });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(127, 90, 240, 0.5)';
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<%- include('../partials/public-studio') %>
+</body>
+</html>

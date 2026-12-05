@@ -1,0 +1,85 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="card glass">
+  <div class="flex items-center gap-16 mb-5">
+    <img class="avatar" style="width:64px;height:64px" src="<%= currentUser.avatar %>">
+    <div>
+      <h2 class="m-0"><%= currentUser.globalName || currentUser.username %></h2>
+      <span class="text-muted">@<%= currentUser.username %></span>
+    </div>
+  </div>
+
+  <% if (!member) { %>
+    <p class="text-warning">⚠️ <%= t('profile.membershipNotFound') %></p>
+  <% } else { %>
+    <div class="grid grid-3">
+      <div class="stat-box glass">
+        <div class="num"><%= pointsData.points.toLocaleString() %></div>
+        <div class="label"><%= t('profile.points') %></div>
+      </div>
+      <div class="stat-box glass">
+        <div class="num"><%= rank ? '#' + rank : t('profile.notRanked') %></div>
+        <div class="label"><%= t('profile.rank') %></div>
+      </div>
+      <div class="stat-box glass">
+        <div class="num"><%= pointsData.message_count %></div>
+        <div class="label"><%= t('profile.messages') %></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-18">
+      <div>
+        <div class="text-muted text-sm font-bold mb-1"><%= t('profile.joined') %></div>
+        <p><%= joinedAt ? new Date(joinedAt).toLocaleDateString(lang) : '—' %></p>
+      </div>
+      <div>
+        <div class="text-muted text-sm font-bold mb-1"><%= t('profile.voiceMinutes') %></div>
+        <p><%= pointsData.voice_minutes %></p>
+      </div>
+    </div>
+
+    <div class="text-muted text-sm font-bold mb-1"><%= t('profile.topRoles') %></div>
+    <div>
+      <% if (topRoleNames.length === 0) { %>
+        <span class="text-muted">—</span>
+      <% } else { %>
+        <% topRoleNames.forEach(function(r) { %>
+          <span class="badge on me-6"><%= r %></span>
+        <% }); %>
+      <% } %>
+    </div>
+  <% } %>
+
+  <p class="text-muted text-xs mt-5">
+    🔒 <%= t('profile.liveProfileNote') %>
+  </p>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🏅 <%= t('profile.achievementsTitle') %></h3>
+  <div class="grid grid-3">
+    <% achievements.forEach(function(a) { %>
+      <div class="stat-box glass" style="opacity:<%= a.earned ? '1' : '0.35' %>">
+        <div class="fs-2xl"><%= a.icon %></div>
+        <div class="label font-bold" ><%= t('achievements.' + a.key + '.name') %></div>
+        <div class="label"><%= t('achievements.' + a.key + '.description') %></div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<div class="card glass text-center" >
+  <p class="text-muted text-sm mb-2">📦 <%= t('profile.downloadDataNote') %></p>
+  <a class="btn primary" href="/profile/my-data.json"><%= t('profile.downloadDataBtn') %></a>
+</div>
+
+<div class="card glass" style="text-align:center;border-color:var(--danger)">
+  <p class="text-muted text-sm mb-2">🗑️ <%= t('profile.deleteDataNote') %></p>
+  <form method="POST" action="/profile/delete-my-data" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('profile.confirmDeleteData') %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn danger" type="submit"><%= t('profile.deleteDataBtn') %></button>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

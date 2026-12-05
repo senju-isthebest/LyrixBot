@@ -1,0 +1,114 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+<%
+  function fmtMinutes(m) {
+    if (m === null || m === undefined) return '—';
+    if (m < 60) return Math.round(m) + ' ' + t('admin.tickets.minShort');
+    if (m < 1440) return (Math.round(m / 6) / 10) + ' ' + t('admin.tickets.hourShort');
+    return (Math.round(m / 144) / 10) + ' ' + t('admin.tickets.dayShort');
+  }
+%>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.tickets') %></div>
+  <h2 class="card-title"><%= t('nav.tickets') %></h2>
+</div>
+
+<div class="grid grid-3">
+  <div class="stat-box glass"><div class="num"><%= stats.open %></div><div class="label"><%= t('admin.tickets.openTickets') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= stats.closed %></div><div class="label"><%= t('admin.tickets.closedTickets') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= stats.total %></div><div class="label"><%= t('admin.tickets.total') %></div></div>
+</div>
+
+<div class="card glass mt-14">
+  <h3 class="card-title">📈 <%= t('admin.tickets.metricsTitle') %></h3>
+  <div class="grid grid-3">
+    <div class="stat-box glass"><div class="num"><%= fmtMinutes(metrics.avgFirstResponse) %></div><div class="label"><%= t('admin.tickets.avgFirstResponse') %></div></div>
+    <div class="stat-box glass"><div class="num"><%= fmtMinutes(metrics.avgResolution) %></div><div class="label"><%= t('admin.tickets.avgResolution') %></div></div>
+    <div class="stat-box glass"><div class="num"><%= metrics.awaitingFirstResponse %></div><div class="label"><%= t('admin.tickets.awaitingFirstResponse') %></div></div>
+  </div>
+  <p class="text-muted text-sm mt-10">
+    <% if (metrics.slaMinutes) { %>
+      <%= t('admin.tickets.slaTarget') %>: <strong><%= fmtMinutes(metrics.slaMinutes) %></strong> —
+      <%= t('admin.tickets.slaBreached') %>: <strong><%= metrics.slaBreached %></strong>
+    <% } else { %>
+      <%= t('admin.tickets.slaOff') %>
+    <% } %>
+    · <%= t('admin.tickets.openByPriority') %>:
+    <% priorities.forEach(function(p) { %><span class="badge <%= p === 'urgent' ? 'off' : p === 'high' ? 'warn' : 'on' %>"><%= t('admin.tickets.priority.' + p) %> <%= metrics.openByPriority[p] %></span> <% }); %>
+  </p>
+</div>
+
+<nav class="card glass mt-14" aria-label="<%= t('admin.tickets.filterLabel') %>">
+  <a href="/admin/tickets" <%- !priorityFilter ? 'aria-current="page"' : '' %>><%= t('admin.tickets.filterAll') %></a>
+  <% priorities.forEach(function(p) { %>
+    · <a href="/admin/tickets?priority=<%= p %>" <%- priorityFilter === p ? 'aria-current="page"' : '' %>><%= t('admin.tickets.priority.' + p) %></a>
+  <% }); %>
+  · <a href="/admin/tickets/export.csv<%= priorityFilter ? '?priority=' + priorityFilter : '' %>" download><%= t('admin.tickets.exportCsv') %></a>
+  · <a href="/admin/tickets/ratings"><%= t('admin.ticketRatings.title') %></a>
+</nav>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr>
+      <th scope="col">#</th>
+      <th scope="col"><%= t('admin.tickets.thMember') %></th>
+      <th scope="col"><%= t('admin.tickets.thStatus') %></th>
+      <th scope="col"><%= t('admin.tickets.thPriority') %></th>
+      <th scope="col"><%= t('admin.tickets.thClaimedBy') %></th>
+      <th scope="col"><%= t('admin.tickets.thFirstResponse') %></th>
+      <th scope="col"><%= t('admin.tickets.thOpened') %></th>
+    </tr></thead>
+    <tbody>
+      <% tickets.forEach(function(tk) { %>
+        <tr>
+          <td>#<%= tk.id %><% if (tk.reopen_count > 0) { %> <span class="text-muted text-sm" title="<%= t('admin.tickets.reopened') %>">🔓×<%= tk.reopen_count %></span><% } %></td>
+          <td>&lt;@<%= tk.user_id %>&gt;</td>
+          <td>
+            <span class="badge <%= tk.status === 'closed' ? 'off' : 'on' %>">
+              <%= tk.status === 'open' ? t('admin.tickets.statusOpen') : tk.status === 'claimed' ? t('admin.tickets.statusClaimed') : t('admin.tickets.statusClosed') %>
+            </span>
+          </td>
+          <td>
+            <span class="badge <%= tk.priority === 'urgent' ? 'off' : tk.priority === 'high' ? 'warn' : 'on' %>"><%= t('admin.tickets.priority.' + tk.priority) %></span>
+            <% if (tk.status !== 'closed') { %>
+              <form method="POST" action="/admin/tickets/<%= tk.id %>/priority" style="display:inline-flex;gap:4px;margin-inline-start:6px">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <label class="sr-only" for="pr-<%= tk.id %>"><%= t('admin.tickets.thPriority') %> #<%= tk.id %></label>
+                <select id="pr-<%= tk.id %>" name="priority">
+                  <% priorities.forEach(function(p) { %><option value="<%= p %>" <%= tk.priority === p ? 'selected' : '' %>><%= t('admin.tickets.priority.' + p) %></option><% }); %>
+                </select>
+                <button class="btn small" type="submit"><%= t('admin.tickets.setPriorityBtn') %></button>
+              </form>
+            <% } else if (reopenEnabled) { var rq = latestRequests.get(tk.id); var pendingRq = rq && (rq.status === 'pending' || rq.status === 'processing'); %>
+              <% if (pendingRq) { %>
+                <span class="badge warn"><%= t('admin.tickets.reopenPending') %></span>
+              <% } else { %>
+                <form method="POST" action="/admin/tickets/<%= tk.id %>/reopen" style="display:inline-flex;margin-inline-start:6px">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="btn small" type="submit"><%= t('admin.tickets.reopenBtn') %></button>
+                </form>
+              <% } %>
+              <% if (rq && (rq.status === 'failed' || rq.status === 'denied')) { %>
+                <div class="text-muted text-sm"><%= t('admin.tickets.reopenLastFailed') %>: <%= rq.result_text || rq.status %></div>
+              <% } %>
+            <% } %>
+          </td>
+          <td><%= tk.claimed_by ? '<@' + tk.claimed_by + '>' : '—' %></td>
+          <td>
+            <% if (tk.firstResponseMinutes !== null) { %>
+              <%= fmtMinutes(tk.firstResponseMinutes) %>
+            <% } else if (tk.waitingMinutes !== null) { %>
+              <span class="text-muted"><%= t('admin.tickets.waiting') %> <%= fmtMinutes(tk.waitingMinutes) %></span>
+            <% } else { %>—<% } %>
+            <% if (tk.slaBreached) { %> <span class="badge off"><%= t('admin.tickets.slaBreachedBadge') %></span><% } %>
+          </td>
+          <td class="text-muted text-sm"><%= tk.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (tickets.length === 0) { %><tr><td colspan="7" class="text-muted"><%= t('admin.tickets.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

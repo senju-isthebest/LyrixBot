@@ -1,0 +1,84 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+<div class="page-header"><div class="page-header-crumb"><%= t('owner.multiGuild.crumb') %></div><h2 class="card-title">✦ <%= t('owner.multiGuild.title') %></h2></div>
+
+<div class="grid grid-3">
+  <div class="stat-box glass"><div class="num"><%= guilds.length %></div><div class="label"><%= t('owner.multiGuild.connectedServers') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= guilds.filter(g => g.branded).length %></div><div class="label"><%= t('owner.multiGuild.brandedServers') %></div></div>
+  <div class="stat-box glass"><div class="num"><%= guilds.reduce((n,g) => n + g.totalPending, 0) %></div><div class="label"><%= t('owner.multiGuild.pendingItems') %></div></div>
+</div>
+
+<div class="card glass mt-4">
+  <h3 class="card-title"><%= t('owner.multiGuild.serviceHealth') %></h3>
+  <p class="text-muted">
+    <span class="badge <%= status.online ? 'on' : 'off' %>"><%= status.online ? t('owner.multiGuild.online') : t('owner.multiGuild.offline') %></span>
+    <%= t('owner.multiGuild.pingLabel') %>: <%= status.ping ?? '—' %>ms · <%= t('owner.multiGuild.uptimeLabel') %>: <%= status.uptime %> · <%= t('owner.multiGuild.databaseLabel') %>: <%= status.dbConnected ? t('owner.multiGuild.dbConnected') : t('owner.multiGuild.dbUnavailable') %>
+    <% if (failingJobsCount > 0) { %>
+      · <span class="badge off"><%= failingJobsCount %> <%= t('owner.multiGuild.jobsFailingSuffix') %></span>
+      <a href="/admin/job-health" class="text-xs"><%= t('owner.multiGuild.viewJobHealth') %></a>
+    <% } %>
+  </p>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('owner.multiGuild.connectedCommunities') %></h3>
+  <div class="overflow-auto">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t('owner.multiGuild.thServer') %></th><th scope="col"><%= t('owner.multiGuild.thMembers') %></th><th scope="col"><%= t('owner.multiGuild.thSetup') %></th><th scope="col"><%= t('owner.multiGuild.thBranding') %></th>
+          <th scope="col"><%= t('owner.multiGuild.thPendingQueue') %></th><th scope="col"><%= t('owner.multiGuild.thIntegrations') %></th><th scope="col"><%= t('owner.multiGuild.thActivity') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% guilds.forEach(function(guild) { %>
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <% if (guild.icon) { %><img class="avatar" style="width:28px;height:28px" src="https://cdn.discordapp.com/icons/<%= guild.id %>/<%= guild.icon %>.png" alt=""><% } %>
+                <b><%= guild.name %></b>
+              </div>
+            </td>
+            <td><%= guild.approximate_member_count ?? '—' %></td>
+            <td>
+              <span class="badge <%= guild.setupPercent === 100 ? 'on' : 'off' %>" <% if (guild.setupMissing.length > 0) { %>title="<%= t('owner.multiGuild.missingPrefix') %><%= guild.setupMissing.join(', ') %>"<% } %>>
+                <%= guild.setupPercent %>%
+              </span>
+            </td>
+            <td><span class="badge <%= guild.branded ? 'on' : 'off' %>"><%= guild.branded ? t('owner.multiGuild.configured') : t('owner.multiGuild.default') %></span></td>
+            <td>
+              <% if (guild.totalPending === 0) { %>
+                <span class="text-muted text-xs"><%= t('owner.multiGuild.none') %></span>
+              <% } else { %>
+                <span class="badge off" title="<%= t('owner.multiGuild.brandingLabel') %>: <%= guild.pendingBranding %> · <%= t('owner.multiGuild.dataDeletionLabel') %>: <%= guild.pendingDeletion %> · <%= t('owner.multiGuild.applicationsLabel') %>: <%= guild.pendingApplications %>">
+                  <%= guild.totalPending %> <%= t('owner.multiGuild.pendingSuffix') %>
+                </span>
+              <% } %>
+            </td>
+            <td>
+              <% if (guild.integrationsFailing > 0) { %>
+                <span class="badge off"><%= guild.integrationsFailing %> <%= t('owner.multiGuild.integrationsFailingSuffix') %></span>
+              <% } else { %>
+                <span class="badge on"><%= t('owner.multiGuild.integrationsHealthy') %></span>
+              <% } %>
+            </td>
+            <td class="text-muted text-sm"><%= guild.recentActivityCount %> <%= guild.recentActivityCount === 1 ? t('owner.multiGuild.eventSingular') : t('owner.multiGuild.eventPlural') %></td>
+            <td>
+              <% if (guild.canEnterWorkspace) { %>
+                <form class="d-inline" method="POST" action="/switch-guild">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="guildId" value="<%= guild.id %>">
+                  <button class="btn small primary" type="submit"><%= t('owner.multiGuild.enterWorkspace') %> →</button>
+                </form>
+              <% } else { %>
+                <span class="text-muted text-xs" title="<%= t('owner.multiGuild.noDiscordAccessTooltip') %>"><%= t('owner.multiGuild.noDiscordAccess') %></span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/foot') %>

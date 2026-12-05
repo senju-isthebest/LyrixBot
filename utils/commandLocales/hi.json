@@ -1,0 +1,221 @@
+{
+  "absence": {
+    "description": "स्टाफ़ की अनुपस्थिति ट्रैक करने की प्रणाली"
+  },
+  "achievements": {
+    "description": "अपनी या किसी अन्य सदस्य की उपलब्धियाँ देखें"
+  },
+  "addpoints": {
+    "description": "स्टाफ़ सदस्य को पॉइंट जोड़ें"
+  },
+  "afk": {
+    "description": "AFK स्थिति सेट करें — बॉट मेंशन पर अपने-आप जवाब देगा"
+  },
+  "appeal-review": {
+    "description": "बैन अपील अनुरोधों की समीक्षा करें"
+  },
+  "apply-blacklist": {
+    "description": "आवेदन प्रणाली की ब्लैकलिस्ट प्रबंधित करें"
+  },
+  "apply-publish": {
+    "description": "नए स्वीकृत आवेदकों की नियमित घोषणा प्रकाशित करें"
+  },
+  "apply-toggle": {
+    "description": "आवेदन खोलें या बंद करें"
+  },
+  "result": {
+    "description": "किसी आवेदन को स्वीकार या अस्वीकार करें"
+  },
+  "setup-apply": {
+    "description": "आवेदन पैनल को चैनल में भेजें"
+  },
+  "autoresponder": {
+    "description": "ऑटो-रिस्पॉन्डर प्रबंधित करें"
+  },
+  "birthday": {
+    "description": "आपका जन्मदिन"
+  },
+  "points-bonus-status": {
+    "description": "मौजूदा पॉइंट मल्टीप्लायर की स्थिति दिखाएँ"
+  },
+  "points-bonus-stop": {
+    "description": "मौजूदा पॉइंट मल्टीप्लायर तुरंत रोकें"
+  },
+  "points-bonus": {
+    "description": "अस्थायी पॉइंट मल्टीप्लायर चालू या शेड्यूल करें"
+  },
+  "case": {
+    "description": "एकीकृत मॉडरेशन केस देखें और संपादित करें"
+  },
+  "confess": {
+    "description": "सर्वर को गुमनाम कन्फ़ेशन भेजें"
+  },
+  "daily": {
+    "description": "रोज़ाना का इनाम लें और स्ट्रीक बनाए रखें"
+  },
+  "demote": {
+    "description": "स्टाफ़ सदस्य को एक रैंक नीचे करें"
+  },
+  "giveaway": {
+    "description": "गिवअवे प्रबंधित करें"
+  },
+  "help": {
+    "description": "बॉट के सभी कमांड की सूची"
+  },
+  "invites": {
+    "description": "इन्वाइट की संख्या दिखाएँ"
+  },
+  "azkar": {
+    "description": "कोई यादृच्छिक ज़िक्र या दुआ दिखाएँ"
+  },
+  "list-reciters": {
+    "description": "सभी उपलब्ध क़ारी और उनकी जानकारी सूचीबद्ध करें"
+  },
+  "play-quran": {
+    "description": "किसी प्रसिद्ध क़ारी की आवाज़ में सूरह चलाएँ"
+  },
+  "prayer": {
+    "description": "किसी भी शहर के नमाज़ के समय देखें"
+  },
+  "quran-queue": {
+    "description": "तिलावत की कतार प्रबंधित करें"
+  },
+  "quran-skip": {
+    "description": "मौजूदा सूरह छोड़कर कतार की अगली सूरह पर जाएँ"
+  },
+  "quran-stop": {
+    "description": "तिलावत रोकें और वॉइस चैनल छोड़ें"
+  },
+  "quran": {
+    "description": "क़ुरआन की आयत तफ़सीर के साथ दिखाएँ"
+  },
+  "radio": {
+    "description": "क़ुरआन रेडियो का कंट्रोल पैनल खोलें"
+  },
+  "setup-islamic": {
+    "description": "इस्लामी सुविधाएँ सेट करें (रेडियो, अज़कार, अज़ान)"
+  },
+  "leaderboard": {
+    "description": "पॉइंट के अनुसार सभी स्टाफ़ की रैंकिंग"
+  },
+  "levelroles": {
+    "description": "तय पॉइंट पर अपने-आप मिलने वाले इनाम रोल प्रबंधित करें"
+  },
+  "ban": {
+    "description": "सदस्य को सर्वर से बैन करें"
+  },
+  "kick": {
+    "description": "सदस्य को सर्वर से किक करें"
+  },
+  "purge": {
+    "description": "चैनल के कई संदेश एक साथ हटाएँ"
+  },
+  "timeout": {
+    "description": "सदस्य को टाइमआउट दें"
+  },
+  "unban": {
+    "description": "अकाउंट का बैन हटाएँ"
+  },
+  "untimeout": {
+    "description": "सदस्य का टाइमआउट हटाएँ"
+  },
+  "warn": {
+    "description": "सदस्य को चेतावनी दें"
+  },
+  "warnings": {
+    "description": "सदस्यों की चेतावनियाँ प्रबंधित करें"
+  },
+  "note": {
+    "description": "सदस्य पर स्टाफ़ के निजी नोट (उसे दिखाई नहीं देते)"
+  },
+  "points": {
+    "description": "अपने या किसी अन्य स्टाफ़ के पॉइंट देखें"
+  },
+  "poll": {
+    "description": "पोल बनाएँ"
+  },
+  "profile": {
+    "description": "अपनी या किसी अन्य स्टाफ़ की प्रोफ़ाइल देखें"
+  },
+  "quests": {
+    "description": "आपके दैनिक क्वेस्ट की प्रगति"
+  },
+  "rank": {
+    "description": "आपका विज़ुअल रैंक कार्ड"
+  },
+  "reaction-roles": {
+    "description": "रिएक्शन रोल प्रबंधित करें"
+  },
+  "redeem-admin": {
+    "description": "रिडीम कोड प्रबंधित करें"
+  },
+  "redeem": {
+    "description": "पॉइंट कोड रिडीम करें"
+  },
+  "remind": {
+    "description": "बॉट से कुछ समय बाद याद दिलवाएँ"
+  },
+  "removepoints": {
+    "description": "स्टाफ़ सदस्य के पॉइंट घटाएँ"
+  },
+  "request-promotion": {
+    "description": "योग्य होने पर पदोन्नति का अनुरोध करें"
+  },
+  "resetpoints": {
+    "description": "स्टाफ़ सदस्य के पॉइंट पूरी तरह रीसेट करें"
+  },
+  "season": {
+    "description": "सीज़न (सीज़न लीडरबोर्ड) प्रबंधित करें"
+  },
+  "server-backup": {
+    "description": "आपातकाल के लिए सर्वर संरचना (रोल और चैनल) का बैकअप"
+  },
+  "setpoints": {
+    "description": "स्टाफ़ सदस्य के लिए निश्चित पॉइंट सेट करें"
+  },
+  "settings": {
+    "description": "बॉट की आपकी निजी सेटिंग"
+  },
+  "setup-ticket-departments": {
+    "description": "टिकट विभाग (सहायता, रिपोर्ट, साझेदारी…) प्रबंधित करें"
+  },
+  "setup-tickets": {
+    "description": "टिकट खोलने का पैनल भेजें"
+  },
+  "setup-verification": {
+    "description": "नए सदस्यों के लिए वेरिफ़िकेशन गेट सेट करें"
+  },
+  "shop": {
+    "description": "सर्वर की दुकान देखें"
+  },
+  "snipe": {
+    "description": "इस चैनल का आख़िरी हटाया गया संदेश दिखाएँ"
+  },
+  "suggest": {
+    "description": "सर्वर सुधारने का सुझाव दें"
+  },
+  "suggestion": {
+    "description": "किसी सुझाव को प्रबंधित करें"
+  },
+  "tag": {
+    "description": "टिकट के जवाब तेज़ करने वाले तैयार जवाब"
+  },
+  "temprole": {
+    "description": "अस्थायी रोल प्रबंधित करें"
+  },
+  "ticket": {
+    "description": "टिकट प्रबंधित करें (टिकट स्टाफ़ के लिए)"
+  },
+  "ticketstaff": {
+    "description": "टिकट स्टाफ़ प्रबंधित करें (बिना रोल के व्यक्तिगत पहुँच)"
+  },
+  "translate": {
+    "description": "टेक्स्ट का अनुवाद करें"
+  },
+  "watchlist": {
+    "description": "संदिग्ध सदस्यों की वॉचलिस्ट"
+  },
+  "settings.language.language#default": {
+    "name": "सर्वर डिफ़ॉल्ट"
+  }
+}

@@ -1,0 +1,208 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">🛒 <%= t('admin.shop.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.shop.intro') %></p>
+
+<div class="grid grid-3">
+  <div class="card glass">
+    <div class="stat-label">✅ <%= t('admin.shop.confirmedSales') %></div>
+    <div class="stat-value"><%= stats.confirmedCount %></div>
+  </div>
+  <div class="card glass">
+    <div class="stat-label">⏳ <%= t('admin.shop.pendingOrders') %></div>
+    <div class="stat-value"><%= stats.pendingCount %></div>
+  </div>
+  <div class="card glass">
+    <div class="stat-label">💰 <%= t('admin.shop.revenue') %></div>
+    <div class="stat-value fs-100">
+      <% if (stats.revenueByCurrency.length === 0) { %>—<% } %>
+      <% stats.revenueByCurrency.forEach(function(r, i) { %><%= i > 0 ? ' · ' : '' %><%= r.total %> <%= r.currency %><% }); %>
+    </div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.shop.addProduct') %></h3>
+  <form method="POST" action="/admin/shop/create">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid grid-2">
+      <div>
+        <label for="shop-name"><%= t('admin.shop.nameLabel') %></label>
+        <input type="text" id="shop-name" name="name" required maxlength="100">
+      </div>
+      <div>
+        <label for="shop-price"><%= t('admin.shop.priceLabel') %></label>
+        <div class="flex gap-6">
+          <input class="flex-1" type="number" id="shop-price" name="price" min="0" step="0.01" required>
+          <input class="w-px-140" type="text" name="currency_label" placeholder="USD" maxlength="20" list="currencyPresets">
+          <datalist id="currencyPresets">
+            <option value="USD"><option value="EUR"><option value="GBP">
+            <option value="ProBot Credits"><option value="UnbelievaBoat Cash"><option value="Dank Memer Coins">
+            <option value="Crypto (manual)"><option value="Robux">
+          </datalist>
+        </div>
+        <p class="text-muted text-sm mt-1">مجرد تسمية عرض — لا تكامل حقيقي مع بوتات ثانية (ما فيه API عام لقراءة أرصدتهم). تأكيد الدفع يدوي من موظف، إلا لو فعّلت PayPal بصفحة بوابات الدفع، أو علّمت المنتج "قبول كريديت ProBot" وضبطت حساب الاستلام بإعدادات النظام (يراقب البوت رسالة تأكيد ProBot نفسه — لا يقرأ الأرصدة).</p>
+      </div>
+    </div>
+    <label for="shop-desc" class="mt-3 block"><%= t('admin.shop.descriptionLabel') %></label>
+    <textarea id="shop-desc" name="description" rows="2"></textarea>
+    <label for="shop-payment-instructions" class="mt-3 block"><%= t('admin.shop.paymentInstructionsLabel') %></label>
+    <textarea id="shop-payment-instructions" name="payment_instructions" rows="2" placeholder="<%= t('admin.shop.paymentInstructionsPlaceholder') %>"></textarea>
+    <div class="grid grid-2 mt-3">
+      <div>
+        <label for="shop-reward-type"><%= t('admin.shop.rewardTypeLabel') %></label>
+        <select id="shop-reward-type" name="reward_type" onchange="document.getElementById('newProductRoleField').style.display = this.value === 'add_role' ? 'block' : 'none'">
+          <option value="manual"><%= t('admin.shop.rewardManual') %></option>
+          <option value="add_role"><%= t('admin.shop.rewardAddRole') %></option>
+        </select>
+      </div>
+      <div id="newProductRoleField" style="display:none">
+        <label for="shop-reward-role"><%= t('admin.shop.roleIdLabel') %></label>
+        <input type="text" id="shop-reward-role" name="reward_role_id" placeholder="Role ID">
+      </div>
+    </div>
+    <label class="mt-3 flex items-center gap-2">
+      <input type="checkbox" name="enabled" checked class="w-auto"> <%= t('admin.shop.enabledLabel') %>
+    </label>
+    <label class="mt-3 flex items-center gap-2">
+      <input type="checkbox" name="probot_enabled" class="w-auto"> <%= t('admin.shop.probotLabel') %>
+    </label>
+    <label for="shop-stock" class="mt-3 block"><%= t('admin.shop.stockLabel') %></label>
+    <input type="number" id="shop-stock" name="stock" min="0" placeholder="<%= t('admin.shop.stockPlaceholder') %>">
+    <button class="btn primary mt-3" type="submit"><%= t('admin.shop.addProduct') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">📦 <%= t('admin.shop.productsTitle') %></h3>
+  <% if (products.length === 0) { %>
+    <p class="text-muted"><%= t('admin.shop.noProducts') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead><tr><th scope="col"><%= t('admin.shop.nameLabel') %></th><th scope="col"><%= t('admin.shop.priceLabel') %></th><th scope="col"><%= t('admin.shop.rewardTypeLabel') %></th><th scope="col"><%= t('admin.shop.stockLabel') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+      <tbody>
+        <% products.forEach(function(p) { %>
+          <tr>
+            <td><%= p.name %> <% if (!p.enabled) { %><span class="badge off"><%= t('admin.shop.disabledBadge') %></span><% } %><% if (p.probot_enabled) { %> <span class="badge"><%= t('admin.shop.probotBadge') %></span><% } %></td>
+            <td><%= p.price %> <%= p.currency_label %></td>
+            <td><%= p.reward_type === 'add_role' ? t('admin.shop.rewardAddRole') : t('admin.shop.rewardManual') %></td>
+            <td><%= p.stock == null ? '∞' : p.stock %></td>
+            <td>
+              <form method="POST" action="/admin/shop/<%= p.id %>/update" style="display:flex;gap:4px;align-items:center">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="name" value="<%= p.name %>">
+                <input type="hidden" name="price" value="<%= p.price %>">
+                <input type="hidden" name="currency_label" value="<%= p.currency_label %>">
+                <input type="hidden" name="description" value="<%= p.description %>">
+                <input type="hidden" name="payment_instructions" value="<%= p.payment_instructions %>">
+                <input type="hidden" name="reward_type" value="<%= p.reward_type %>">
+                <input type="hidden" name="reward_role_id" value="<%= p.reward_role_id || '' %>">
+                <input type="hidden" name="stock" value="<%= p.stock == null ? '' : p.stock %>">
+                <input type="hidden" name="enabled" value="<%= p.enabled ? 'on' : '' %>">
+                <input type="hidden" name="probot_enabled" value="<%= p.probot_enabled ? 'on' : '' %>">
+                <button class="btn small <%= p.enabled ? '' : 'primary' %>" type="submit" onclick="this.form.enabled.value = this.form.enabled.value ? '' : 'on'">
+                  <%= p.enabled ? t('admin.shop.disableBtn') : t('admin.shop.enableBtn') %>
+                </button>
+              </form>
+            </td>
+            <td>
+              <form method="POST" action="/admin/shop/<%= p.id %>/delete" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.shop.confirmDelete') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn small danger" type="submit"><%= t('admin.shop.deleteBtn') %></button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🎟️ <%= t('admin.shop.couponsTitle') %></h3>
+  <form method="POST" action="/admin/shop/coupons/create" class="grid grid-2 gap-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div><label for="cp-code"><%= t('admin.shop.couponCode') %></label><input type="text" id="cp-code" name="code" required minlength="3" maxlength="20" pattern="[A-Za-z0-9]{3,20}"></div>
+    <div><label for="cp-pct"><%= t('admin.shop.couponPercent') %></label><input type="number" id="cp-pct" name="percent_off" required min="1" max="90"></div>
+    <div><label for="cp-uses"><%= t('admin.shop.couponMaxUses') %></label><input type="number" id="cp-uses" name="max_uses" min="1" placeholder="<%= t('admin.shop.stockPlaceholder') %>"></div>
+    <div><label for="cp-exp"><%= t('admin.shop.couponExpires') %></label><input type="datetime-local" id="cp-exp" name="expires_at"></div>
+    <div><label for="cp-prod"><%= t('admin.shop.couponProduct') %></label>
+      <select id="cp-prod" name="product_id"><option value=""><%= t('admin.shop.couponAllProducts') %></option>
+        <% products.forEach(function(p) { %><option value="<%= p.id %>"><%= p.name %></option><% }); %></select></div>
+    <div class="self-end"><button class="btn primary" type="submit"><%= t('admin.shop.couponCreate') %></button></div>
+  </form>
+  <% if (coupons.length === 0) { %>
+    <div class="empty-state"><div class="empty-state-icon" aria-hidden="true">🎟️</div><div class="empty-state-title"><%= t('admin.shop.couponsEmpty') %></div></div>
+  <% } else { %>
+  <table class="data-table mt-3">
+    <thead><tr><th scope="col"><%= t('admin.shop.couponCode') %></th><th scope="col">%</th><th scope="col"><%= t('admin.shop.couponUses') %></th><th scope="col"><%= t('admin.shop.couponExpires') %></th><th scope="col"><%= t('admin.shop.statusLabel') %></th></tr></thead>
+    <tbody>
+      <% coupons.forEach(function(c) { %>
+        <tr>
+          <td><code><%= c.code %></code></td><td><%= c.percent_off %></td>
+          <td><%= c.uses %><%= c.max_uses != null ? ' / ' + c.max_uses : '' %></td>
+          <td class="text-sm"><%= c.expires_at ? c.expires_at.slice(0, 16).replace('T', ' ') : '—' %></td>
+          <td>
+            <form method="POST" action="/admin/shop/coupons/<%= c.id %>/toggle">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small <%= c.active ? 'success' : 'danger' %>" type="submit"><%= c.active ? t('admin.commands.enabled') : t('admin.commands.disabled') %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title">🧾 <%= t('admin.shop.recentOrders') %></h3>
+  <p class="text-sm">
+    <a class="btn small <%= orderStatus === '' ? 'primary' : '' %>" href="/admin/shop"><%= t('admin.shop.filterAll') %></a>
+    <a class="btn small <%= orderStatus === 'pending' ? 'primary' : '' %>" href="/admin/shop?status=pending"><%= t('admin.shop.statusPending') %></a>
+    <a class="btn small <%= orderStatus === 'confirmed' ? 'primary' : '' %>" href="/admin/shop?status=confirmed"><%= t('admin.shop.statusConfirmed') %></a>
+    <a class="btn small <%= orderStatus === 'cancelled' ? 'primary' : '' %>" href="/admin/shop?status=cancelled"><%= t('admin.shop.statusCancelled') %></a>
+    <a class="btn small <%= orderStatus === 'refunded' ? 'primary' : '' %>" href="/admin/shop?status=refunded"><%= t('admin.shop.statusRefunded') %></a>
+    <a class="btn small" href="/admin/shop/orders.csv<%= orderStatus ? '?status=' + orderStatus : '' %>">⬇ <%= t('admin.shop.exportCsv') %></a>
+  </p>
+  <p class="text-muted text-xs"><%= t('admin.shop.oversoldNote') %></p>
+  <% if (orders.length === 0) { %>
+    <p class="text-muted"><%= t('admin.shop.noOrders') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead><tr><th scope="col">#</th><th scope="col"><%= t('admin.shop.nameLabel') %></th><th scope="col"><%= t('admin.shop.priceLabel') %></th><th scope="col"><%= t('admin.shop.buyerLabel') %></th><th scope="col"><%= t('admin.shop.statusLabel') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+      <tbody>
+        <% orders.forEach(function(o) { %>
+          <tr>
+            <td>#<%= o.id %></td>
+            <td><%= o.product_name_snapshot %></td>
+            <td><%= o.price_snapshot %> <%= o.currency_label_snapshot %><% if (o.coupon_code_snapshot) { %><div class="text-muted text-xs">🎟️ <%= o.coupon_code_snapshot %> −<%= o.discount_percent_snapshot %>%</div><% } %></td>
+            <td><code><%= o.buyer_user_id %></code></td>
+            <td>
+              <span class="badge <%= o.status === 'confirmed' ? 'on' : (o.status === 'cancelled' ? 'off' : '') %>">
+                <%= o.status === 'confirmed' ? t('admin.shop.statusConfirmed') : (o.status === 'cancelled' ? t('admin.shop.statusCancelled') : (o.status === 'refunded' ? t('admin.shop.statusRefunded') : t('admin.shop.statusPending'))) %>
+              </span>
+              <% if (o.status === 'refunded' && o.refund_reason) { %><div class="text-muted text-xs"><%= o.refund_reason %></div><% } %>
+            </td>
+            <td>
+              <% if (o.status === 'confirmed') { %>
+              <form method="POST" action="/admin/shop/orders/<%= o.id %>/refund" class="flex gap-2" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.shop.confirmRefund') %>">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <label class="sr-only" for="refund-reason-<%= o.id %>"><%= t('admin.shop.refundReason') %></label>
+                <input type="text" id="refund-reason-<%= o.id %>" name="reason" maxlength="200" required placeholder="<%= t('admin.shop.refundReason') %>" class="m-0">
+                <button class="btn small danger" type="submit">↩️ <%= t('admin.shop.refundBtn') %></button>
+              </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

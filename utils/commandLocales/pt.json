@@ -1,0 +1,296 @@
+{
+  "absence": {
+    "description": "Sistema de acompanhamento de ausências da equipe"
+  },
+  "achievements": {
+    "description": "Veja suas conquistas ou as de outro membro"
+  },
+  "addpoints": {
+    "description": "Adicionar pontos a um membro da equipe"
+  },
+  "afk": {
+    "description": "Ativar seu status AFK — o bot responde automaticamente às menções"
+  },
+  "appeal-review": {
+    "description": "Analisar pedidos de apelação de banimento"
+  },
+  "apply-blacklist": {
+    "description": "Gerenciar a lista negra do sistema de candidaturas"
+  },
+  "apply-publish": {
+    "description": "Publicar o anúncio periódico dos novos aceitos"
+  },
+  "apply-toggle": {
+    "description": "Abrir ou fechar as candidaturas"
+  },
+  "result": {
+    "description": "Aceitar ou recusar uma candidatura"
+  },
+  "setup-apply": {
+    "description": "Enviar o painel de candidaturas para um canal"
+  },
+  "autoresponder": {
+    "description": "Gerenciar respostas automáticas"
+  },
+  "birthday": {
+    "description": "Seu aniversário"
+  },
+  "points-bonus-status": {
+    "description": "Mostrar o status do multiplicador de pontos atual"
+  },
+  "points-bonus-stop": {
+    "description": "Parar imediatamente o multiplicador de pontos atual"
+  },
+  "points-bonus": {
+    "description": "Ativar ou agendar um multiplicador de pontos temporário"
+  },
+  "case": {
+    "description": "Ver e editar os casos de moderação unificados"
+  },
+  "confess": {
+    "description": "Enviar uma confissão anônima para o servidor"
+  },
+  "daily": {
+    "description": "Resgatar sua recompensa diária e manter a sequência"
+  },
+  "demote": {
+    "description": "Rebaixar um membro da equipe em um nível"
+  },
+  "giveaway": {
+    "description": "Gerenciar sorteios"
+  },
+  "help": {
+    "description": "Lista de todos os comandos do bot"
+  },
+  "invites": {
+    "description": "Mostrar a contagem de convites"
+  },
+  "azkar": {
+    "description": "Mostrar um zikr ou dua aleatório"
+  },
+  "list-reciters": {
+    "description": "Listar todos os recitadores disponíveis com detalhes"
+  },
+  "play-quran": {
+    "description": "Tocar uma sura com a voz de um recitador famoso"
+  },
+  "prayer": {
+    "description": "Mostrar os horários de oração de qualquer cidade"
+  },
+  "quran-queue": {
+    "description": "Gerenciar a fila de recitação"
+  },
+  "quran-skip": {
+    "description": "Pular a sura atual e ir para a próxima da fila"
+  },
+  "quran-stop": {
+    "description": "Parar a recitação e sair do canal de voz"
+  },
+  "quran": {
+    "description": "Mostrar um versículo do Alcorão com o tafsir"
+  },
+  "radio": {
+    "description": "Abrir o painel de controle da rádio do Alcorão"
+  },
+  "setup-islamic": {
+    "description": "Configurar os recursos islâmicos (rádio, azkar, adhan)"
+  },
+  "leaderboard": {
+    "description": "Ranking de toda a equipe por pontos"
+  },
+  "levelroles": {
+    "description": "Gerenciar cargos de recompensa automáticos por pontos"
+  },
+  "ban": {
+    "description": "Banir um membro do servidor"
+  },
+  "kick": {
+    "description": "Expulsar um membro do servidor"
+  },
+  "purge": {
+    "description": "Apagar várias mensagens do canal de uma vez"
+  },
+  "timeout": {
+    "description": "Aplicar timeout a um membro"
+  },
+  "unban": {
+    "description": "Desbanir uma conta"
+  },
+  "untimeout": {
+    "description": "Remover o timeout de um membro"
+  },
+  "warn": {
+    "description": "Advertir um membro"
+  },
+  "warnings": {
+    "description": "Gerenciar as advertências dos membros"
+  },
+  "note": {
+    "description": "Notas privadas da equipe sobre um membro (ocultas para ele)"
+  },
+  "points": {
+    "description": "Ver seus pontos ou os de outro membro da equipe"
+  },
+  "poll": {
+    "description": "Criar uma enquete"
+  },
+  "profile": {
+    "description": "Ver seu perfil ou o de outro membro da equipe"
+  },
+  "quests": {
+    "description": "Seu progresso nas missões diárias"
+  },
+  "rank": {
+    "description": "Seu cartão de rank visual"
+  },
+  "reaction-roles": {
+    "description": "Gerenciar cargos por reação"
+  },
+  "redeem-admin": {
+    "description": "Gerenciar códigos de resgate"
+  },
+  "redeem": {
+    "description": "Resgatar um código de pontos"
+  },
+  "remind": {
+    "description": "Peça ao bot para lembrar você de algo mais tarde"
+  },
+  "removepoints": {
+    "description": "Remover pontos de um membro da equipe"
+  },
+  "request-promotion": {
+    "description": "Solicitar promoção se você for elegível"
+  },
+  "resetpoints": {
+    "description": "Zerar totalmente os pontos de um membro da equipe"
+  },
+  "season": {
+    "description": "Gerenciar temporadas (rankings sazonais)"
+  },
+  "server-backup": {
+    "description": "Backup da estrutura do servidor (cargos e canais) para emergências"
+  },
+  "setpoints": {
+    "description": "Definir uma quantidade exata de pontos para um membro da equipe"
+  },
+  "settings": {
+    "description": "Suas configurações pessoais com o bot"
+  },
+  "setup-ticket-departments": {
+    "description": "Gerenciar departamentos de tickets (suporte, denúncias, parcerias…)"
+  },
+  "setup-tickets": {
+    "description": "Enviar o painel de abertura de tickets"
+  },
+  "setup-verification": {
+    "description": "Configurar o portão de verificação para novos membros"
+  },
+  "shop": {
+    "description": "Explorar a loja do servidor"
+  },
+  "snipe": {
+    "description": "Mostrar a última mensagem apagada neste canal"
+  },
+  "suggest": {
+    "description": "Enviar uma sugestão para melhorar o servidor"
+  },
+  "suggestion": {
+    "description": "Gerenciar uma sugestão"
+  },
+  "tag": {
+    "description": "Respostas prontas para agilizar os tickets"
+  },
+  "temprole": {
+    "description": "Gerenciar cargos temporários"
+  },
+  "ticket": {
+    "description": "Gerenciar o ticket (para a equipe de tickets)"
+  },
+  "ticketstaff": {
+    "description": "Gerenciar a equipe de tickets (acesso individual sem cargo)"
+  },
+  "translate": {
+    "description": "Traduzir um texto"
+  },
+  "watchlist": {
+    "description": "Lista de observação de membros suspeitos"
+  },
+  "settings.dm.state#on": {
+    "name": "Ativar"
+  },
+  "settings.dm.state#off": {
+    "name": "Desativar"
+  },
+  "apply-toggle.state#open": {
+    "name": "Abrir"
+  },
+  "apply-toggle.state#close": {
+    "name": "Fechar"
+  },
+  "result.decision#accept": {
+    "name": "Aceitar membro"
+  },
+  "result.decision#reject": {
+    "name": "Recusar membro"
+  },
+  "autoresponder.add.match_type#contains": {
+    "name": "Contém"
+  },
+  "autoresponder.add.match_type#exact": {
+    "name": "Correspondência exata"
+  },
+  "ticket.priority.level#low": {
+    "name": "🟢 Baixa"
+  },
+  "ticket.priority.level#normal": {
+    "name": "⚪ Normal"
+  },
+  "ticket.priority.level#high": {
+    "name": "🟠 Alta"
+  },
+  "ticket.priority.level#urgent": {
+    "name": "🔴 Urgente"
+  },
+  "list-reciters.filter#حفص": {
+    "name": "Hafs de Asim"
+  },
+  "list-reciters.filter#ورش": {
+    "name": "Warsh de Nafi"
+  },
+  "list-reciters.filter#all": {
+    "name": "Todos"
+  },
+  "azkar.category#all": {
+    "name": "Todos"
+  },
+  "azkar.category#أذكار الصباح": {
+    "name": "🌅 Adhkar da manhã"
+  },
+  "azkar.category#أذكار المساء": {
+    "name": "🌆 Adhkar da noite"
+  },
+  "azkar.category#أذكار النوم": {
+    "name": "🌙 Adhkar para dormir"
+  },
+  "azkar.category#أذكار الاستيقاظ من النوم": {
+    "name": "☀️ Adhkar ao acordar"
+  },
+  "azkar.category#الأذكار بعد السلام من الصلاة": {
+    "name": "🕌 Adhkar após a oração"
+  },
+  "azkar.category#الاستغفار و التوبة": {
+    "name": "🙏 Pedir perdão"
+  },
+  "azkar.category#دعاء الهم والحزن": {
+    "name": "💚 Dua para preocupação e tristeza"
+  },
+  "azkar.category#دعاء السفر": {
+    "name": "✈️ Dua de viagem"
+  },
+  "azkar.category#الدعاء قبل الطعام": {
+    "name": "🍽️ Dua antes de comer"
+  },
+  "settings.language.language#default": {
+    "name": "Padrão do servidor"
+  }
+}

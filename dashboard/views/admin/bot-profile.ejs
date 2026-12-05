@@ -1,0 +1,134 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title"><%= t('admin.botProfile.srvTitle') %></h2>
+</div>
+
+<div class="card glass border-warning" >
+  <p><%- t('admin.botProfile.srvNotice') %></p>
+</div>
+
+<% if (currentProfile) { %>
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.discordIdentity') %></h3>
+  <div class="flex items-center gap-14">
+    <img src="https://cdn.discordapp.com/avatars/<%= currentProfile.id %>/<%= currentProfile.avatar %>.png" alt="<%= t('admin.botProfile.avatarAlt') %>" style="width:64px;height:64px;border-radius:50%">
+    <div>
+      <div class="font-semibold"><%= currentProfile.username %></div>
+      <div class="fs-75 text-muted">ID: <%= currentProfile.id %></div>
+    </div>
+  </div>
+</div>
+<% } else { %>
+<div class="card glass border-danger" >
+  <p><%- t('admin.botProfile.fetchFailed') %></p>
+</div>
+<% } %>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.srvIdentityTitle') %></h3>
+  <div class="guild-brand-preview" style="border-color:<%= guildProfile?.accent_color || 'var(--glass-border)' %>;<% if (guildProfile?.banner_data) { %>background-image:linear-gradient(90deg,rgba(5,6,15,.8),rgba(5,6,15,.45)),url('<%= guildProfile.banner_data %>')<% } %>">
+    <% if (guildProfile?.avatar_data) { %><img src="<%= guildProfile.avatar_data %>" alt="<%= t('admin.botProfile.srvAvatarAlt') %>"><% } else { %><span class="brand-fallback">✦</span><% } %>
+    <div><b><%= guildProfile?.display_name || currentProfile?.username || 'Lyrix' %></b><small><%= t('admin.botProfile.srvScopedDisplay') %></small></div>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.styleReqTitle') %></h3>
+  <p class="text-muted text-sm"><%= t('admin.botProfile.reviewedNote') %></p>
+  <div class="grid grid-3">
+    <form method="POST" action="/admin/bot-profile/request"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="field" value="guild_accent"><label for="bp-accent"><%= t('admin.botProfile.accentLabel') %></label><input type="text" id="bp-accent" name="value" value="<%= guildProfile?.accent_color || '#7f5af0' %>" pattern="#[0-9A-Fa-f]{6}" required><button class="btn primary" type="submit"><%= t('admin.botProfile.reqColorBtn') %></button></form>
+    <form method="POST" action="/admin/bot-profile/request"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="field" value="guild_footer"><label for="bp-footer"><%= t('admin.botProfile.footerLabel') %></label><input type="text" id="bp-footer" name="value" maxlength="128" value="<%= guildProfile?.embed_footer || '' %>" placeholder="<%= t('admin.botProfile.footerPlaceholder') %>"><button class="btn primary" type="submit"><%= t('admin.botProfile.reqFooterBtn') %></button></form>
+    <form method="POST" action="/admin/bot-profile/request"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="field" value="guild_welcome_style"><label for="bp-welcome-style"><%= t('admin.botProfile.welcomeStyleLabel') %></label><select id="bp-welcome-style" name="value"><% ['classic', 'minimal', 'celebration'].forEach(function(style) { %><option value="<%= style %>" <%= (guildProfile?.welcome_style || 'classic') === style ? 'selected' : '' %>><%= style %></option><% }) %></select><button class="btn primary" type="submit"><%= t('admin.botProfile.reqStyleBtn') %></button></form>
+  </div>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.reqNameTitle') %></h3>
+  <form method="POST" action="/admin/bot-profile/request">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="field" value="guild_name">
+    <div class="grid grid-2">
+      <div>
+        <label for="bp-display-name"><%= t('admin.botProfile.newNameLabel') %></label>
+        <input type="text" id="bp-display-name" name="value" minlength="2" maxlength="32" required>
+      </div>
+    </div>
+    <button class="btn primary mt-3" type="submit"><%= t('admin.botProfile.sendApprovalBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.reqAvatarTitle') %></h3>
+  <form method="POST" action="/admin/bot-profile/request">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="field" value="guild_avatar">
+    <div class="grid grid-2">
+      <div>
+        <label for="bp-avatar-url"><%= t('admin.botProfile.imageUrlLabel') %></label>
+        <input type="text" id="bp-avatar-url" name="image_url" placeholder="https://..." required>
+      </div>
+    </div>
+    <button class="btn primary mt-3" type="submit"><%= t('admin.botProfile.sendApprovalBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.reqBannerTitle') %></h3>
+  <form method="POST" action="/admin/bot-profile/request">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="field" value="guild_banner">
+    <div class="grid grid-2">
+      <div>
+        <label for="bp-banner-url"><%= t('admin.botProfile.imageUrlLabel') %></label>
+        <input type="text" id="bp-banner-url" name="image_url" placeholder="https://..." required>
+      </div>
+    </div>
+    <button class="btn primary mt-3" type="submit"><%= t('admin.botProfile.sendApprovalBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <h3 class="card-title"><%= t('admin.botProfile.historyTitle') %></h3>
+  <% if (!requestHistory || requestHistory.length === 0) { %>
+    <p class="text-muted text-sm"><%= t('admin.botProfile.noRequests') %></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr><th scope="col"><%= t('admin.botProfile.thField') %></th><th scope="col"><%= t('admin.botProfile.thOldNew') %></th><th scope="col"><%= t('admin.botProfile.thRequestedBy') %></th><th scope="col"><%= t('admin.botProfile.thStatus') %></th><th scope="col"><%= t('admin.botProfile.thWhen') %></th></tr>
+      </thead>
+      <tbody>
+        <% requestHistory.forEach(function(r) { %>
+          <tr>
+            <td><%= ({guild_name:t('admin.botProfile.fieldName'), guild_avatar:t('admin.botProfile.fieldAvatar'), guild_banner:t('admin.botProfile.fieldBanner'), guild_accent:t('admin.botProfile.fieldAccent'), guild_footer:t('admin.botProfile.fieldFooter'), guild_welcome_style:t('admin.botProfile.fieldWelcome')})[r.field] || r.field %></td>
+            <td>
+              <% if (r.field === 'guild_avatar' || r.field === 'guild_banner') { %>
+                <span class="text-muted text-xs"><%= t('admin.botProfile.imageSeeTicket') %></span>
+              <% } else if (r.field === 'guild_accent') { %>
+                <span class="inline-flex items-center gap-6">
+                  <% if (r.old_value) { %><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:<%= r.old_value %>"></span><code><%= r.old_value %></code>→<% } %>
+                  <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:<%= r.new_value %>"></span><code><%= r.new_value %></code>
+                </span>
+              <% } else { %>
+                <code><%= r.old_value || '—' %></code> → <code><%= r.new_value %></code>
+              <% } %>
+            </td>
+            <td>&lt;@<%= r.requested_by %>&gt;</td>
+            <td>
+              <% if (r.status === 'pending' || r.status === 'processing') { %><span class="badge off"><%= r.status === 'pending' ? t('admin.botProfile.statusPending') : t('admin.botProfile.statusProcessing') %></span>
+              <% } else if (r.status === 'approved') { %><span class="badge on"><%= t('admin.botProfile.statusApproved') %></span>
+              <% } else if (r.status === 'rejected') { %><span class="badge off"><%= t('admin.botProfile.statusRejected') %></span>
+              <% } else if (r.status === 'failed') { %><span class="badge off" title="<%= r.error_message || '' %>"><%= t('admin.botProfile.statusFailed') %></span>
+              <% } %>
+            </td>
+            <td class="text-muted text-xs"><%= r.resolved_at || r.created_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/foot') %>

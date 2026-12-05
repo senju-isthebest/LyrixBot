@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.integrations') %></div>
+  <h2 class="card-title">🔴 <%= t('admin.streamWatchers.title') %></h2>
+</div>
+
+<% if (!twitchConfigured) { %>
+<div class="card glass border-danger" >
+  <p><%- t('admin.streamWatchers.needConfig') %></p>
+</div>
+<% } %>
+
+<p class="text-muted text-sm">
+  <%- t('admin.streamWatchers.youtubeHint') %>
+</p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.streamWatchers.addChannelTitle') %></h3>
+  <form method="POST" action="/admin/stream-watchers/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="sw-handle"><%= t('admin.streamWatchers.twitchUsernameLabel') %></label>
+    <input type="text" id="sw-handle" name="channel_handle" placeholder="mystreamer" required>
+    <label for="sw-announce-channel"><%= t('admin.streamWatchers.announceChannelLabel') %></label>
+    <input type="text" id="sw-announce-channel" name="announce_channel_id" placeholder="Channel ID" required>
+    <label for="sw-role"><%= t('admin.streamWatchers.mentionRoleLabel') %></label>
+    <input type="text" id="sw-role" name="role_id" placeholder="Role ID">
+    <label for="sw-template"><%= t('admin.streamWatchers.messageTemplateLabel') %></label>
+    <input type="text" id="sw-template" name="message_template" placeholder="<%= t('admin.streamWatchers.messagePlaceholder') %>">
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.streamWatchers.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.streamWatchers.thChannel') %></th><th scope="col"><%= t('admin.streamWatchers.thAnnounceChannel') %></th><th scope="col"><%= t('admin.streamWatchers.thStatus') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% watchers.forEach(function(w) { %>
+        <tr>
+          <td>🎮 <%= w.channel_handle %></td>
+          <td>#<%= w.announce_channel_id %></td>
+          <td><%= w.is_live ? t('admin.streamWatchers.liveNow') : t('admin.streamWatchers.offline') %></td>
+          <td>
+            <form method="POST" action="/admin/stream-watchers/<%= w.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.streamWatchers.confirmRemove') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (watchers.length === 0) { %><tr><td colspan="4" class="text-muted"><%= t('admin.streamWatchers.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

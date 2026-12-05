@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.community') %></div>
+  <h2 class="card-title">⭐ <%= t('nav.starboard') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.starboard.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.starboard.thOriginalChannel') %></th><th scope="col"><%= t('admin.starboard.thStarCount') %></th><th scope="col"><%= t('admin.starboard.thLink') %></th></tr></thead>
+    <tbody>
+      <% posts.forEach(function(p) { %>
+        <tr>
+          <td>&lt;#<%= p.original_channel_id %>&gt;</td>
+          <td>⭐ <%= p.star_count %></td>
+          <td>
+            <% if (p.starboard_message_id) { %>
+              <a class="btn small" href="https://discord.com/channels/<%= p.guild_id %>/<%= p.original_channel_id %>/<%= p.original_message_id %>"><%= t('admin.starboard.openMessageBtn') %></a>
+            <% } else { %>—<% } %>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (posts.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.starboard.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

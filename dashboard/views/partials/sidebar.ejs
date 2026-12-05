@@ -1,0 +1,163 @@
+<%
+const adminGroups = [
+  {
+    key: 'overview', icon: '🛡️',
+    items: [
+      { href: '/admin', icon: '🛡️', label: t('nav.admin') },
+      { href: '/admin/setup-wizard', icon: '🧭', label: t('nav.setupWizard') },
+      { href: '/admin/search', icon: '🔍', label: t('nav.search') },
+      { href: '/admin/inbox', icon: '🔔', label: t('admin.inbox.title') },
+      { href: '/admin/analytics', icon: '📊', label: t('nav.analytics') },
+      { href: '/admin/command-usage', icon: '📟', label: t('nav.commandUsage') },
+      { href: '/admin/audit-log', icon: '📜', label: t('nav.auditLog') },
+    ],
+  },
+  {
+    key: 'moderation', icon: '🚨',
+    items: [
+      { href: '/admin/moderation', icon: '🛡️', label: t('nav.moderation') },
+      { href: '/admin/mod-actions', icon: '⚖️', label: t('nav.modActions') },
+      { href: '/admin/cases', icon: '📋', label: t('nav.cases') },
+      { href: '/admin/member-timeline', icon: '🧭', label: t('nav.memberTimeline') },
+      { href: '/admin/automod', icon: '🚨', label: t('nav.automod') },
+      { href: '/admin/automations', icon: '⚡', label: t('nav.automations') },
+      { href: '/admin/antiraid', icon: '🚨', label: t('nav.antiraid') },
+      { href: '/admin/watchlist', icon: '👁️', label: t('nav.watchlist') },
+      { href: '/admin/appeals', icon: '📮', label: t('nav.appeals') },
+      { href: '/admin/data-retention', icon: '🗄️', label: t('nav.dataRetention') },
+    ],
+  },
+  {
+    key: 'community', icon: '💬',
+    items: [
+      { href: '/admin/welcome', icon: '👋', label: t('nav.welcome') },
+      { href: '/admin/suggestions', icon: '💡', label: t('nav.suggestions') },
+      { href: '/admin/giveaways', icon: '🎉', label: t('nav.giveaways') },
+      { href: '/admin/starboard', icon: '⭐', label: t('nav.starboard') },
+      { href: '/admin/polls', icon: '📊', label: t('nav.polls') },
+      { href: '/admin/birthdays', icon: '🎂', label: t('nav.birthdays') },
+      { href: '/admin/confessions', icon: '🤫', label: t('nav.confessions') },
+      { href: '/admin/points', icon: '💎', label: t('nav.points') },
+      { href: '/admin/promotion-tiers', icon: '⬆️', label: t('nav.promotionTiers') },
+      { href: '/admin/levelroles', icon: '🏆', label: t('nav.levelroles') },
+      { href: '/admin/temproles', icon: '⏱️', label: t('nav.temproles') },
+      { href: '/leaderboard', icon: '🏆', label: t('nav.leaderboard'), external: true },
+    ],
+  },
+  {
+    key: 'tickets', icon: '🎫',
+    items: [
+      { href: '/admin/tickets', icon: '🎫', label: t('nav.tickets') },
+      { href: '/admin/tickets/ratings', icon: '⭐', label: t('nav.ticketRatings') },
+      { href: '/admin/applications', icon: '📥', label: t('nav.applications') },
+      { href: '/admin/application-types', icon: '🗂️', label: t('nav.applicationTypes') },
+      { href: '/admin/form-builder', icon: '🧩', label: t('nav.formBuilder') },
+      { href: '/admin/redeem-codes', icon: '🎁', label: t('nav.redeemCodes') },
+    ],
+  },
+  {
+    key: 'customization', icon: '🎨',
+    items: [
+      { href: '/admin/canned-responses', icon: '🏷️', label: t('nav.cannedResponses') },
+      { href: '/admin/autoresponders', icon: '🤖', label: t('nav.autoresponders') },
+      { href: '/admin/custom-commands', icon: '🧩', label: t('nav.customCommands') },
+      { href: '/admin/sticky-messages', icon: '📌', label: t('nav.stickyMessages') },
+      { href: '/admin/announcements', icon: '📢', label: t('nav.announcements') },
+      { href: '/admin/panels', icon: '🧩', label: t('nav.panels') },
+      { href: '/admin/stat-channels', icon: '📊', label: t('nav.statChannels') },
+      { href: '/admin/shop', icon: '🛒', label: t('nav.shop') },
+      { href: '/admin/quests', icon: '🏆', label: t('nav.quests') },
+      { href: '/admin/payment-gateways', icon: '💳', label: t('nav.paymentGateways') },
+      { href: '/admin/emojis', icon: '😀', label: t('nav.emojis') },
+      { href: '/admin/bot-profile', icon: '🤖', label: t('nav.botProfile') },
+      { href: '/admin/status-rotation', icon: '🎮', label: t('nav.statusRotation') },
+    ],
+  },
+  {
+    key: 'automation', icon: '🎧',
+    items: [
+      { href: '/admin/join-to-create', icon: '🎧', label: t('nav.joinToCreate') },
+      { href: '/admin/slowmode-automation', icon: '🐢', label: t('nav.slowmodeAutomation') },
+    ],
+  },
+  {
+    key: 'integrations', icon: '🔗',
+    items: [
+      { href: '/admin/rss-feeds', icon: '📰', label: t('nav.rssFeeds') },
+      { href: '/admin/stream-watchers', icon: '🔴', label: t('nav.streamWatchers') },
+      { href: '/admin/webhooks', icon: '📡', label: t('nav.webhooks') },
+      { href: '/admin/integrations-health', icon: '🩺', label: t('nav.integrationsHealth') },
+      { href: '/admin/invites', icon: '🔗', label: t('nav.invites') },
+      { href: '/admin/api-keys', icon: '🔑', label: t('nav.apiKeys') },
+      { href: '/status', icon: '📡', label: t('nav.statusPage'), external: true },
+    ],
+  },
+  {
+    key: 'system', icon: '⚙️',
+    items: [
+      { href: '/admin/system-config', icon: '⚙️', label: t('nav.systemConfig') },
+      { href: '/admin/commands', icon: '⚙️', label: t('nav.commands') },
+      { href: '/admin/maintenance', icon: '🛠️', label: t('nav.maintenance') },
+      { href: '/admin/job-health', icon: '💓', label: t('nav.jobHealth'), ownerOnly: true },
+      { href: '/admin/backup', icon: '💾', label: t('nav.backup') },
+      { href: '/admin/templates', icon: '📦', label: t('nav.templates') },
+      { href: '/admin/server-backup', icon: '🏗️', label: t('nav.serverBackup') },
+      { href: '/admin/clone-settings', icon: '🏗️', label: t('nav.cloneSettings') },
+      { href: '/admin/style-guide', icon: '🎨', label: t('nav.styleGuide') },
+    ],
+  },
+];
+%>
+<nav class="sidebar glass" id="app-sidebar">
+  <div class="brand">✨ <%= t('brand') %></div>
+
+  <% if (currentUser) { %>
+    <% if (userTier && userTier.tier === 'admin') { %>
+      <div class="nav-filter-wrap">
+        <input type="text" id="sidebar-filter" class="nav-filter" placeholder="<%= t('nav.filterPlaceholder') %>" autocomplete="off">
+      </div>
+    <% } %>
+
+    <div class="nav-scroll">
+      <div class="nav-section">
+        <a class="nav-link" href="/profile" data-label="<%= t('nav.profile') %>">👤 <%= t('nav.profile') %></a>
+        <a class="nav-link" href="/apply" data-label="<%= t('nav.apply') %>">📋 <%= t('nav.apply') %></a>
+
+        <% if (userTier && (userTier.tier === 'staff' || userTier.tier === 'admin')) { %>
+          <a class="nav-link" href="/staff" data-label="<%= t('nav.staff') %>">📊 <%= t('nav.staff') %></a>
+          <a class="nav-link" href="/absence" data-label="<%= t('nav.absence') %>">🌙 <%= t('nav.absence') %></a>
+        <% } %>
+      </div>
+
+      <% if (userTier && userTier.tier === 'admin') { %>
+        <% adminGroups.forEach(function(group, gi) { %>
+          <div class="nav-group" data-group="<%= group.key %>">
+            <button type="button" class="nav-group-header" data-target="group-<%= group.key %>" aria-expanded="true">
+              <span><%= group.icon %> <%= t('nav.group.' + group.key) %></span>
+              <span class="nav-group-chevron">▾</span>
+            </button>
+            <div class="nav-group-items" id="group-<%= group.key %>">
+              <% group.items.forEach(function(item) { %>
+                <% if (item.ownerOnly && !isOwner) return; %>
+                <a class="nav-link<%= item.external ? ' nav-link-external' : '' %>"
+                   href="<%= item.href %>"
+                   data-label="<%= item.label %>"
+                   data-path="<%= item.href %>"
+                   <% if (item.external) { %>target="_blank" rel="noopener"<% } %>>
+                  <%= item.icon %> <%= item.label %><% if (item.external) { %><span class="nav-ext-badge" title="<%= t('nav.external') %>">↗</span><% } %>
+                </a>
+              <% }); %>
+            </div>
+          </div>
+        <% }); %>
+      <% } %>
+
+      <p class="nav-empty-state hidden" id="nav-empty-state"><%= t('nav.noResults') %></p>
+    </div>
+
+    <div class="nav-section nav-section-bottom">
+      <form method="POST" action="/auth/logout" class="logout-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="nav-link logout-btn" data-label="<%= t('nav.logout') %>">🚪 <%= t('nav.logout') %></button></form>
+    </div>
+  <% } %>
+</nav>
+<script src="/js/sidebar.js"></script>

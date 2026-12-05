@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.moderation') %></div>
+  <h2 class="card-title">👁️ <%= t('admin.watchlist.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%- t('admin.watchlist.intro') %></p>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.watchlist.thMember') %></th><th scope="col"><%= t('admin.watchlist.thReason') %></th><th scope="col"><%= t('admin.watchlist.thBy') %></th><th scope="col"><%= t('admin.watchlist.thDate') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% watchlist.forEach(function(w) { %>
+        <tr>
+          <td><code><%= w.user_id %></code></td>
+          <td class="max-w-sm"><%= w.reason || '—' %></td>
+          <td><code><%= w.added_by %></code></td>
+          <td class="text-muted text-xs"><%= w.created_at %></td>
+          <td>
+            <form method="POST" action="/admin/watchlist/<%= w.user_id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.watchlist.confirmRemove') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (watchlist.length === 0) { %><tr><td colspan="5" class="text-muted"><%= t('admin.watchlist.empty') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

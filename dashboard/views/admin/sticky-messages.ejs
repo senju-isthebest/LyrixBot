@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="page-header">
+  <div class="page-header-crumb"><%= t('nav.group.customization') %></div>
+  <h2 class="card-title">📌 <%= t('admin.stickyMessages.title') %></h2>
+</div>
+<p class="text-muted text-sm"><%= t('admin.stickyMessages.intro') %></p>
+
+<div class="card glass">
+  <h3 class="card-title">➕ <%= t('admin.stickyMessages.addNewTitle') %></h3>
+  <form method="POST" action="/admin/sticky-messages/add">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="sm-channel-id"><%= t('admin.stickyMessages.channelLabel') %></label>
+    <input id="sm-channel-id" type="text" name="channel_id" placeholder="Channel ID" required>
+    <label for="sm-content"><%= t('admin.stickyMessages.contentLabel') %></label>
+    <textarea id="sm-content" name="content" rows="4" required></textarea>
+    <button class="btn primary mt-3" type="submit" ><%= t('admin.stickyMessages.addBtn') %></button>
+  </form>
+</div>
+
+<div class="card glass">
+  <table class="data-table">
+    <thead><tr><th scope="col"><%= t('admin.stickyMessages.thChannel') %></th><th scope="col"><%= t('admin.stickyMessages.thContent') %></th><th scope="col"><span class="sr-only"><%= t('a11y.actionsColumn') %></span></th></tr></thead>
+    <tbody>
+      <% stickies.forEach(function(s) { %>
+        <tr>
+          <td>#<%= s.channel_id %></td>
+          <td class="mw-350"><%= s.content %></td>
+          <td>
+            <form method="POST" action="/admin/sticky-messages/<%= s.id %>/remove" data-confirm-title="<%= t('common.confirm') %>" data-confirm-body="<%= t('admin.stickyMessages.confirmDelete') %>">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn small danger" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <% if (stickies.length === 0) { %><tr><td colspan="3" class="text-muted"><%= t('admin.stickyMessages.noneYet') %></td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/foot') %>

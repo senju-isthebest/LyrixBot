@@ -1,0 +1,16 @@
+{
+  "ignore": [
+    "*.json",
+    "*.log",
+    "logs/*",
+    "data/*",
+    ".env*"
+  ],
+  "watch": [
+    "index.js",
+    "dashboard/",
+    "commands/",
+    "events/",
+    "src/"
+  ]
+}
